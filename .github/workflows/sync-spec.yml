@@ -1,0 +1,57 @@
+name: Sync API document
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Fetch the live OpenAPI document and regenerate
+        run: |
+          curl -fsS --retry 3 https://clickambassador.com/api/v1/openapi.json -o /tmp/openapi.json
+          python3 -c 'import json,sys; json.dump(json.load(open("/tmp/openapi.json")), open("openapi/openapi.json","w"), indent=2, ensure_ascii=False); open("openapi/openapi.json","a").write("\n")'
+          python3 scripts/generate.py
+      - name: See whether anything changed
+        id: diff
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "changed=false" >> "$GITHUB_OUTPUT"; else echo "changed=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-java@v6
+        if: steps.diff.outputs.changed == 'true'
+        with:
+          distribution: temurin
+          java-version: 17
+      - uses: gradle/actions/setup-gradle@v6
+        if: steps.diff.outputs.changed == 'true'
+      - name: Build and test the regenerated code
+        id: build
+        if: steps.diff.outputs.changed == 'true'
+        continue-on-error: true
+        run: ./gradlew build --no-daemon --console=plain
+      - name: Open or update the pull request
+        if: steps.diff.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BUILD: ${{ steps.build.outcome }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B sync-spec
+          git commit -m "Regenerate from the live API document"
+          git push --force origin sync-spec
+          body="The live API document at https://clickambassador.com/api/v1/openapi.json changed. This is the regenerated SDK.
+
+          Build and tests on the regenerated code: **$BUILD**. Pull requests opened by a workflow do not start CI by themselves: close and reopen this one to run it. Add a CHANGELOG entry and bump the version before merging."
+          if [ -z "$(gh pr list --head sync-spec --state open --json number --jq '.[].number')" ]; then
+            gh pr create --base main --head sync-spec --title "Regenerate from the live API document" --body "$body"
+          else
+            gh pr edit sync-spec --body "$body"
+          fi
