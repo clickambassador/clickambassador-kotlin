@@ -64,10 +64,10 @@ class CampaignsResource internal constructor(private val transport: Transport) {
     /**
      * Create a draft campaign.
      *
-     * Creates a draft clipping or ambassador campaign. Nothing is visible to creators and no money moves until the draft is funded and published with campaigns.publish. Fill the rest of the draft with campaigns.update.
+     * Creates a draft clipping or ambassador campaign. Nothing is visible to creators and no money moves until the draft is funded and published with campaigns.publish. Fill the rest of the draft with campaigns.update. A draft may be incomplete, but a value that could never publish (a rate of zero, an unknown commission model) is refused here. Use dry_run to check the input without creating anything.
      *
      * Operation `campaigns.create`; audience business; scopes campaigns:write.
-     * Flags: mutates.
+     * Flags: mutates, dryRun.
      */
     suspend fun create(
         options: RequestOptions = RequestOptions.Default,
@@ -196,7 +196,7 @@ class CampaignsResource internal constructor(private val transport: Transport) {
     /**
      * Return a finished campaign's unspent budget to the business.
      *
-     * For a completed or cancelled campaign: sends the money paid in and not earned by creators back to the original payment methods, newest payment first, and lowers the budget by the same amount. Answers refundedCents 0 when nothing is left. Money returns to the business, so nothing counts against the daily spending cap, but money:write is still required.
+     * For a completed or cancelled campaign: sends the money paid in and not earned by creators back to the original payment methods, newest payment first, and lowers the budget by the same amount. This also happens by itself once no earning of the campaign is still waiting out its hold, so calling it is only needed to get the money sooner. Answers refundedCents 0 when nothing is left. Money returns to the business, so nothing counts against the daily spending cap, but money:write is still required.
      *
      * Operation `campaigns.refund`; audience business; scopes finance:write, money:write.
      * Flags: mutates, moneyMovement.

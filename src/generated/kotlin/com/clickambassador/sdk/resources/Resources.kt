@@ -34,6 +34,9 @@ abstract class Resources internal constructor(transport: Transport) {
     /** Operations under `invitations`. */
     val invitations: InvitationsResource = InvitationsResource(transport)
 
+    /** Operations under `drafts`. */
+    val drafts: DraftsResource = DraftsResource(transport)
+
     /** Operations under `publications`. */
     val publications: PublicationsResource = PublicationsResource(transport)
 
@@ -66,6 +69,9 @@ abstract class Resources internal constructor(transport: Transport) {
 
     /** Operations under `rules`. */
     val rules: RulesResource = RulesResource(transport)
+
+    /** Operations under `webhooks`. */
+    val webhooks: WebhooksResource = WebhooksResource(transport)
 
     /** Operations under `assets`. */
     val assets: AssetsResource = AssetsResource(transport)

@@ -21,7 +21,7 @@ class AssetsCreateParams : Params() {
     var kind: String by body("kind")
 
     /**
-     * The file's address. Files are linked, not uploaded: host the file first (uploading through the dashboard is the only way to store one with Click Ambassador) Format: uri.
+     * The file's address: one you host, or the `url` assets.upload_url returned after you sent the file there Format: uri.
      */
     var url: String by body("url")
 

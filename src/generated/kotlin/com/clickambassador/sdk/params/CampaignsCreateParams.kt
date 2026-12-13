@@ -39,22 +39,25 @@ class CampaignsCreateParams : Params() {
 
     var platforms: List<String> by body("platforms")
 
+    /**
+     * A category slug from public.categories.list, like `ecommerce`; other text is kept as written
+     */
     var industry: String? by body("industry")
 
     /**
-     * Who may join: countries, platforms, minFollowers, categories, requireVerifiedAccount, requireApproval, autoApprove
+     * Who may join. Every field is optional; an empty object lets anyone in
      */
-    var eligibility: Map<String, JsonElement> by body("eligibility")
+    var eligibility: CampaignsCreateParams.Eligibility by body("eligibility")
 
     /**
-     * Clipping: cpmCents, tiers, caps, bonuses, holdDays. Ambassador: destinationUrl, conversionEvent, model, product
+     * Pay rules, by campaign type. Clipping: `cpmCents` is required to publish. Ambassador: `destinationUrl`, `conversionEvent`, `model` and `product.name` are; its `program` is set with campaigns.program.connect, not here. Amounts are integer cents, rates basis points (2000 = 20%)
      */
-    var config: Map<String, JsonElement> by body("config")
+    var config: JsonElement by body("config")
 
     /**
-     * Creative brief: objective, messaging, requiredMentions, hashtags, prohibitedClaims, disclosure
+     * The creative brief creators work from. Publishing needs `objective`
      */
-    var brief: Map<String, JsonElement> by body("brief")
+    var brief: CampaignsCreateParams.Brief by body("brief")
 
     var currency: String by body("currency")
 
@@ -72,4 +75,94 @@ class CampaignsCreateParams : Params() {
      * Start the draft from the organization's campaign defaults (brief sections, eligibility preset, hold period); fields sent here win
      */
     var useDefaults: Boolean by body("useDefaults")
+
+    /**
+     * Who may join. Every field is optional; an empty object lets anyone in
+     */
+    @Serializable
+    data class Eligibility(
+        /**
+         * ISO 3166-1 alpha-2 codes creators must be in; empty means worldwide
+         */
+        val countries: List<String>? = null,
+        /**
+         * Platforms a creator needs a connected account on; empty means the campaign's platforms
+         */
+        val platforms: List<String>? = null,
+        /**
+         * Followers needed on one connected account; 0, null or absent means no minimum
+         */
+        val minFollowers: Long? = null,
+        /**
+         * Category slugs from public.categories.list the creator must work in; empty means any
+         */
+        val categories: List<String>? = null,
+        /**
+         * Only creators with a verified social account
+         */
+        val requireVerifiedAccount: Boolean? = null,
+        /**
+         * Public campaigns: hold joiners until a member approves them
+         */
+        val requireApproval: Boolean? = null,
+        /**
+         * Application campaigns: accept eligible applicants without review
+         */
+        val autoApprove: Boolean? = null,
+    )
+
+    /**
+     * The creative brief creators work from. Publishing needs `objective`
+     */
+    @Serializable
+    data class Brief(
+        /**
+         * Required to publish. What the content should achieve
+         */
+        val objective: String? = null,
+        /**
+         * Key points to get across
+         */
+        val messaging: String? = null,
+        /**
+         * Accounts or names every publication must mention
+         */
+        val requiredMentions: List<String>? = null,
+        /**
+         * Hashtags every publication must carry
+         */
+        val hashtags: List<String>? = null,
+        /**
+         * Things creators must not say
+         */
+        val prohibitedClaims: List<String>? = null,
+        /**
+         * Content angles creators can pick from, like "before and after" or "day in the life"
+         */
+        val angles: List<String>? = null,
+        /**
+         * How long a clip should be, like 15 to 45 seconds
+         */
+        val lengthGuidance: String? = null,
+        /**
+         * Captions, format, watermark and similar rules
+         */
+        val editingRequirements: String? = null,
+        /**
+         * A note per platform, keyed by platform name
+         */
+        val platformNotes: Map<String, String>? = null,
+        /**
+         * The ad disclosure creators must use, like #ad
+         */
+        val disclosure: String? = null,
+        /**
+         * How and when to post
+         */
+        val publicationInstructions: String? = null,
+        /**
+         * Links to content that shows the style wanted
+         */
+        val exampleUrls: List<String>? = null,
+    )
 }

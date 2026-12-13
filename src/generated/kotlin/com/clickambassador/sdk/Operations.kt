@@ -5,6 +5,7 @@ import com.clickambassador.sdk.models.AccountOrganization
 import com.clickambassador.sdk.models.AnalyticsOrganizationGetResult
 import com.clickambassador.sdk.models.ApiToken
 import com.clickambassador.sdk.models.Asset
+import com.clickambassador.sdk.models.AssetUpload
 import com.clickambassador.sdk.models.AssetsDeleteResult
 import com.clickambassador.sdk.models.AutomationRule
 import com.clickambassador.sdk.models.Brand
@@ -21,6 +22,7 @@ import com.clickambassador.sdk.models.CampaignsGetResult
 import com.clickambassador.sdk.models.CampaignsProgramImportPartnersResponse
 import com.clickambassador.sdk.models.CampaignsProgramReconcileResult
 import com.clickambassador.sdk.models.CampaignsRefundResult
+import com.clickambassador.sdk.models.ContentDraft
 import com.clickambassador.sdk.models.Conversation
 import com.clickambassador.sdk.models.ConversationsBlockResult
 import com.clickambassador.sdk.models.ConversationsListResponse
@@ -42,6 +44,7 @@ import com.clickambassador.sdk.models.CreatorConversationsMarkReadResult
 import com.clickambassador.sdk.models.CreatorConversationsReportResult
 import com.clickambassador.sdk.models.CreatorCreatedReview
 import com.clickambassador.sdk.models.CreatorDispute
+import com.clickambassador.sdk.models.CreatorDraft
 import com.clickambassador.sdk.models.CreatorInvitationPreview
 import com.clickambassador.sdk.models.CreatorLedgerEntry
 import com.clickambassador.sdk.models.CreatorList
@@ -80,6 +83,7 @@ import com.clickambassador.sdk.models.CreatorSearchResult
 import com.clickambassador.sdk.models.CreatorSentMessage
 import com.clickambassador.sdk.models.CreatorSocialAccount
 import com.clickambassador.sdk.models.CreatorTrustProfile
+import com.clickambassador.sdk.models.CreatorUpload
 import com.clickambassador.sdk.models.CreatorsSaveResult
 import com.clickambassador.sdk.models.CreatorsSavedListResult
 import com.clickambassador.sdk.models.Dispute
@@ -138,6 +142,9 @@ import com.clickambassador.sdk.models.SocialAccountsVerificationStartResult
 import com.clickambassador.sdk.models.TaxFormSubmitResult
 import com.clickambassador.sdk.models.Thread
 import com.clickambassador.sdk.models.TokensCreateResult
+import com.clickambassador.sdk.models.WebhookWithSecret
+import com.clickambassador.sdk.models.WebhooksDeleteResult
+import com.clickambassador.sdk.models.WebhooksListResult
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.serializer
 
@@ -226,7 +233,7 @@ object Operations {
         Operation(
             "campaigns.create", "POST", "/api/v1/campaigns", serializer(),
             unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("campaigns:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
         )
 
@@ -498,6 +505,51 @@ object Operations {
             unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
             dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("invitations:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** The drafts creators sent for review before posting. */
+    val DRAFTS_LIST: Operation<Page<ContentDraft>> =
+        Operation(
+            "drafts.list", "GET", "/api/v1/drafts", serializer(),
+            unwrap = false, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("publications:read"), pathParams = emptyList(), queryParams = listOf("limit", "offset", "campaignId", "status"), pageParam = "offset",
+        )
+
+    /** One draft with every version and answer. */
+    val DRAFTS_GET: Operation<ContentDraft> =
+        Operation(
+            "drafts.get", "GET", "/api/v1/drafts/{id}", serializer(),
+            unwrap = true, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("publications:read"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Approve a draft for posting. */
+    val DRAFTS_APPROVE: Operation<ContentDraft> =
+        Operation(
+            "drafts.approve", "POST", "/api/v1/drafts/{id}/approve", serializer(),
+            unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("publications:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Ask the creator to change a draft. */
+    val DRAFTS_REQUEST_CHANGES: Operation<ContentDraft> =
+        Operation(
+            "drafts.request_changes", "POST", "/api/v1/drafts/{id}/request-changes", serializer(),
+            unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("publications:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Reject a draft. */
+    val DRAFTS_REJECT: Operation<ContentDraft> =
+        Operation(
+            "drafts.reject", "POST", "/api/v1/drafts/{id}/reject", serializer(),
+            unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("publications:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
     /** List the publications submitted to a clipping campaign. */
@@ -851,6 +903,33 @@ object Operations {
             scopes = listOf("campaigns:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
+    /** The addresses the organization's events are sent to. */
+    val WEBHOOKS_LIST: Operation<List<WebhooksListResult>> =
+        Operation(
+            "webhooks.list", "GET", "/api/v1/webhooks", serializer(),
+            unwrap = true, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("organization:read"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Send the organization's events to an address. */
+    val WEBHOOKS_CREATE: Operation<WebhookWithSecret> =
+        Operation(
+            "webhooks.create", "POST", "/api/v1/webhooks", serializer(),
+            unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("organization:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Stop sending events to an address. */
+    val WEBHOOKS_DELETE: Operation<WebhooksDeleteResult> =
+        Operation(
+            "webhooks.delete", "DELETE", "/api/v1/webhooks/{id}", serializer(),
+            unwrap = true, mutates = true, idempotent = true, destructive = true, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("organization:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
     /** The content library and campaign assets. */
     val ASSETS_LIST: Operation<Page<Asset>> =
         Operation(
@@ -864,6 +943,15 @@ object Operations {
     val ASSETS_CREATE: Operation<Asset> =
         Operation(
             "assets.create", "POST", "/api/v1/assets", serializer(),
+            unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("content:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Get an address to upload a file to. */
+    val ASSETS_UPLOAD_URL: Operation<AssetUpload> =
+        Operation(
+            "assets.upload_url", "POST", "/api/v1/assets/upload-url", serializer(),
             unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
             dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("content:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
@@ -1535,6 +1623,51 @@ object Operations {
             scopes = listOf("applications:read"), pathParams = listOf("participationId"), queryParams = emptyList(), pageParam = null,
         )
 
+    /** The creator's drafts and what the business answered. */
+    val CREATOR_DRAFTS_LIST: Operation<Page<CreatorDraft>> =
+        Operation(
+            "creator.drafts.list", "GET", "/api/v1/creator/drafts", serializer(),
+            unwrap = false, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "creator",
+            scopes = listOf("content:read"), pathParams = emptyList(), queryParams = listOf("limit", "offset", "campaignId"), pageParam = "offset",
+        )
+
+    /** Send a draft for approval before posting. */
+    val CREATOR_DRAFTS_SUBMIT: Operation<CreatorDraft> =
+        Operation(
+            "creator.drafts.submit", "POST", "/api/v1/creator/drafts", serializer(),
+            unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = true, csv = false, audience = "creator",
+            scopes = listOf("content:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** One draft with every version and answer. */
+    val CREATOR_DRAFTS_GET: Operation<CreatorDraft> =
+        Operation(
+            "creator.drafts.get", "GET", "/api/v1/creator/drafts/{id}", serializer(),
+            unwrap = true, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "creator",
+            scopes = listOf("content:read"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Answer a change request with a new version. */
+    val CREATOR_DRAFTS_REVISE: Operation<CreatorDraft> =
+        Operation(
+            "creator.drafts.revise", "POST", "/api/v1/creator/drafts/{id}/revise", serializer(),
+            unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = true, csv = false, audience = "creator",
+            scopes = listOf("content:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Get an address to upload a file to. */
+    val CREATOR_UPLOADS_CREATE: Operation<CreatorUpload> =
+        Operation(
+            "creator.uploads.create", "POST", "/api/v1/creator/uploads", serializer(),
+            unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = true, csv = false, audience = "creator",
+            scopes = listOf("content:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
     /** The creator's submitted publications with their views. */
     val CREATOR_PUBLICATIONS_LIST: Operation<Page<CreatorPublication>> =
         Operation(
@@ -2063,6 +2196,11 @@ object Operations {
             INVITATIONS_CREATE,
             INVITATIONS_REVOKE,
             INVITATIONS_RESEND,
+            DRAFTS_LIST,
+            DRAFTS_GET,
+            DRAFTS_APPROVE,
+            DRAFTS_REQUEST_CHANGES,
+            DRAFTS_REJECT,
             PUBLICATIONS_LIST,
             PUBLICATIONS_REVIEW,
             PUBLICATIONS_GET,
@@ -2102,8 +2240,12 @@ object Operations {
             RULES_CREATE,
             RULES_UPDATE,
             RULES_DELETE,
+            WEBHOOKS_LIST,
+            WEBHOOKS_CREATE,
+            WEBHOOKS_DELETE,
             ASSETS_LIST,
             ASSETS_CREATE,
+            ASSETS_UPLOAD_URL,
             ASSETS_UPDATE,
             ASSETS_DELETE,
             CONVERSATIONS_LIST,
@@ -2178,6 +2320,11 @@ object Operations {
             CREATOR_INVITATIONS_ACCEPT,
             REFERRAL_LINKS_LIST,
             REFERRAL_LINKS_GET,
+            CREATOR_DRAFTS_LIST,
+            CREATOR_DRAFTS_SUBMIT,
+            CREATOR_DRAFTS_GET,
+            CREATOR_DRAFTS_REVISE,
+            CREATOR_UPLOADS_CREATE,
             CREATOR_PUBLICATIONS_LIST,
             CREATOR_PUBLICATIONS_SUBMIT,
             CREATOR_PUBLICATIONS_GET,
