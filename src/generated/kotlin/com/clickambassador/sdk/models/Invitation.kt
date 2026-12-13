@@ -24,6 +24,8 @@ data class Invitation(
     val creatorId: String? = null,
     val email: String? = null,
     val message: String? = null,
+    val followUpDays: List<Long>,
+    val followUpsSent: Long,
     /**
      * One of: pending, accepted, revoked, expired.
      */

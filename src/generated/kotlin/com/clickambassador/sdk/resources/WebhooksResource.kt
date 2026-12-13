@@ -8,6 +8,8 @@ import com.clickambassador.sdk.Transport
 import com.clickambassador.sdk.models.WebhookWithSecret
 import com.clickambassador.sdk.models.WebhooksDeleteResult
 import com.clickambassador.sdk.models.WebhooksListResult
+import com.clickambassador.sdk.models.WebhooksTestResult
+import com.clickambassador.sdk.models.WebhooksUpdateResult
 import com.clickambassador.sdk.params.*
 import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.json.JsonElement
@@ -16,6 +18,9 @@ import kotlinx.serialization.json.JsonElement
  * Operations under `webhooks`.
  */
 class WebhooksResource internal constructor(private val transport: Transport) {
+    /** Operations under `webhooks.deliveries`. */
+    val deliveries: WebhooksDeliveriesResource = WebhooksDeliveriesResource(transport)
+
     /**
      * The addresses the organization's events are sent to.
      *
@@ -42,6 +47,20 @@ class WebhooksResource internal constructor(private val transport: Transport) {
     ): WebhookWithSecret = transport.execute(Operations.WEBHOOKS_CREATE, emptyList(), WebhooksCreateParams().apply(block), options)
 
     /**
+     * Change, pause or resume a webhook address.
+     *
+     * Another https address, other event types (an empty list means all), or `enabled`: false pauses the address, true resumes it and starts its failure count again. An address is paused by itself after 25 failed attempts in a row (`disabledAt`, `disabledReason`); events that happened while it was paused are not sent later.
+     *
+     * Operation `webhooks.update`; audience business; scopes organization:write.
+     * Flags: mutates.
+     */
+    suspend fun update(
+        id: String,
+        options: RequestOptions = RequestOptions.Default,
+        block: WebhooksUpdateParams.() -> Unit = {},
+    ): WebhooksUpdateResult = transport.execute(Operations.WEBHOOKS_UPDATE, listOf(id), WebhooksUpdateParams().apply(block), options)
+
+    /**
      * Stop sending events to an address.
      *
      * Removes the address; events already queued for it are dropped. 404 when it is not the organization's.
@@ -53,4 +72,30 @@ class WebhooksResource internal constructor(private val transport: Transport) {
         id: String,
         options: RequestOptions = RequestOptions.Default,
     ): WebhooksDeleteResult = transport.execute(Operations.WEBHOOKS_DELETE, listOf(id), null, options)
+
+    /**
+     * Replace a webhook address's signing secret.
+     *
+     * The answer carries the new secret, once. The old one stops verifying immediately, so update the receiver straight away.
+     *
+     * Operation `webhooks.rotate_secret`; audience business; scopes organization:write.
+     * Flags: mutates.
+     */
+    suspend fun rotateSecret(
+        id: String,
+        options: RequestOptions = RequestOptions.Default,
+    ): WebhookWithSecret = transport.execute(Operations.WEBHOOKS_ROTATE_SECRET, listOf(id), null, options)
+
+    /**
+     * Send a test event to a webhook address.
+     *
+     * Posts `{id, type: "webhook.test", data}` to the address now, signed like every delivery, and answers with what came back: `ok` (a 2xx status), `status`, or `error` when the address did not answer. Works on a paused address too; it is not counted as a delivery or a failure.
+     *
+     * Operation `webhooks.test`; audience business; scopes organization:write.
+     * Flags: mutates.
+     */
+    suspend fun test(
+        id: String,
+        options: RequestOptions = RequestOptions.Default,
+    ): WebhooksTestResult = transport.execute(Operations.WEBHOOKS_TEST, listOf(id), null, options)
 }

@@ -31,6 +31,18 @@ class CreatorDraftsSubmitParams : Params() {
     var note: String by body("note")
 
     /**
+     * Length of the video in seconds; needed when the brief sets minSeconds or maxSeconds
+     */
+    var durationSeconds: Double by body("durationSeconds")
+
+    /**
+     * Frame width in pixels; with height, needed when the brief sets aspectRatio
+     */
+    var width: Long by body("width")
+
+    var height: Long by body("height")
+
+    /**
      * Format: uuid.
      */
     var campaignId: String by body("campaignId")

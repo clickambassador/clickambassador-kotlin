@@ -60,4 +60,8 @@ data class PublicationWithCreator(
     val creatorName: String,
     val creatorUsername: String,
     val accountHandle: String? = null,
+    /**
+     * In the library listing
+     */
+    val campaignName: String? = null,
 )

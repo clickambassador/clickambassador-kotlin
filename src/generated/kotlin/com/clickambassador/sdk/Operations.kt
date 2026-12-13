@@ -87,12 +87,14 @@ import com.clickambassador.sdk.models.CreatorUpload
 import com.clickambassador.sdk.models.CreatorsSaveResult
 import com.clickambassador.sdk.models.CreatorsSavedListResult
 import com.clickambassador.sdk.models.Dispute
+import com.clickambassador.sdk.models.DraftsBulkReviewResult
 import com.clickambassador.sdk.models.EarningsListResponse
 import com.clickambassador.sdk.models.FavoritesAddResult
 import com.clickambassador.sdk.models.FavoritesListResult
 import com.clickambassador.sdk.models.FavoritesRemoveResult
 import com.clickambassador.sdk.models.Invitation
 import com.clickambassador.sdk.models.InvitationsCreateResponse
+import com.clickambassador.sdk.models.Invoices
 import com.clickambassador.sdk.models.Me
 import com.clickambassador.sdk.models.Member
 import com.clickambassador.sdk.models.MembersInviteResult
@@ -140,11 +142,15 @@ import com.clickambassador.sdk.models.SocialAccountsRemoveResult
 import com.clickambassador.sdk.models.SocialAccountsVerificationCheckResult
 import com.clickambassador.sdk.models.SocialAccountsVerificationStartResult
 import com.clickambassador.sdk.models.TaxFormSubmitResult
+import com.clickambassador.sdk.models.TestCreator
 import com.clickambassador.sdk.models.Thread
 import com.clickambassador.sdk.models.TokensCreateResult
+import com.clickambassador.sdk.models.WebhookDelivery
 import com.clickambassador.sdk.models.WebhookWithSecret
 import com.clickambassador.sdk.models.WebhooksDeleteResult
 import com.clickambassador.sdk.models.WebhooksListResult
+import com.clickambassador.sdk.models.WebhooksTestResult
+import com.clickambassador.sdk.models.WebhooksUpdateResult
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.serializer
 
@@ -552,13 +558,22 @@ object Operations {
             scopes = listOf("publications:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
-    /** List the publications submitted to a clipping campaign. */
+    /** Give several drafts the same answer. */
+    val DRAFTS_BULK_REVIEW: Operation<DraftsBulkReviewResult> =
+        Operation(
+            "drafts.bulk_review", "POST", "/api/v1/drafts/bulk-review", serializer(),
+            unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("publications:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** List the clips creators posted: one campaign's, or the organization's whole library. */
     val PUBLICATIONS_LIST: Operation<Page<PublicationWithCreator>> =
         Operation(
             "publications.list", "GET", "/api/v1/publications", serializer(),
             unwrap = false, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
             dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
-            scopes = listOf("publications:read"), pathParams = emptyList(), queryParams = listOf("limit", "offset", "campaignId", "status"), pageParam = "offset",
+            scopes = listOf("publications:read"), pathParams = emptyList(), queryParams = listOf("limit", "offset", "campaignId", "status", "platform", "minViews", "sort"), pageParam = "offset",
         )
 
     /** Approve, reject, flag or send back a publication. */
@@ -660,6 +675,15 @@ object Operations {
             scopes = listOf("finance:write", "money:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
+    /** The organization's invoices and its credit. */
+    val INVOICES_LIST: Operation<Invoices> =
+        Operation(
+            "invoices.list", "GET", "/api/v1/invoices", serializer(),
+            unwrap = true, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("finance:read"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
     /** Disputes that involve the organization. */
     val DISPUTES_LIST: Operation<Page<Dispute>> =
         Operation(
@@ -711,7 +735,7 @@ object Operations {
             "creators.search", "GET", "/api/v1/creators", serializer(),
             unwrap = false, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
             dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
-            scopes = listOf("creators:read"), pathParams = emptyList(), queryParams = listOf("platform", "username", "category", "minFollowers", "maxFollowers", "verifiedFollowersOnly", "country", "language", "verified", "minVerifiedViews", "minCompletedCampaigns", "page", "pageSize"), pageParam = "page",
+            scopes = listOf("creators:read"), pathParams = emptyList(), queryParams = listOf("platform", "username", "category", "minFollowers", "maxFollowers", "verifiedFollowersOnly", "country", "audienceCountry", "minAudiencePercent", "language", "verified", "minVerifiedViews", "minCompletedCampaigns", "page", "pageSize"), pageParam = "page",
         )
 
     /** Everything the organization knows about one creator. */
@@ -921,6 +945,15 @@ object Operations {
             scopes = listOf("organization:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
         )
 
+    /** Change, pause or resume a webhook address. */
+    val WEBHOOKS_UPDATE: Operation<WebhooksUpdateResult> =
+        Operation(
+            "webhooks.update", "PATCH", "/api/v1/webhooks/{id}", serializer(),
+            unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("organization:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
     /** Stop sending events to an address. */
     val WEBHOOKS_DELETE: Operation<WebhooksDeleteResult> =
         Operation(
@@ -928,6 +961,87 @@ object Operations {
             unwrap = true, mutates = true, idempotent = true, destructive = true, moneyMovement = false,
             dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
             scopes = listOf("organization:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Replace a webhook address's signing secret. */
+    val WEBHOOKS_ROTATE_SECRET: Operation<WebhookWithSecret> =
+        Operation(
+            "webhooks.rotate_secret", "POST", "/api/v1/webhooks/{id}/rotate-secret", serializer(),
+            unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("organization:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Send a test event to a webhook address. */
+    val WEBHOOKS_TEST: Operation<WebhooksTestResult> =
+        Operation(
+            "webhooks.test", "POST", "/api/v1/webhooks/{id}/test", serializer(),
+            unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("organization:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** What was sent to a webhook address and what came back. */
+    val WEBHOOKS_DELIVERIES_LIST: Operation<List<WebhookDelivery>> =
+        Operation(
+            "webhooks.deliveries.list", "GET", "/api/v1/webhooks/{id}/deliveries", serializer(),
+            unwrap = true, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("organization:read"), pathParams = listOf("id"), queryParams = listOf("limit"), pageParam = null,
+        )
+
+    /** The sandbox organization's test creators. */
+    val SANDBOX_CREATORS_LIST: Operation<List<TestCreator>> =
+        Operation(
+            "sandbox.creators.list", "GET", "/api/v1/sandbox/creators", serializer(),
+            unwrap = true, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("campaigns:read"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Make a test creator. */
+    val SANDBOX_CREATORS_CREATE: Operation<TestCreator> =
+        Operation(
+            "sandbox.creators.create", "POST", "/api/v1/sandbox/creators", serializer(),
+            unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("campaigns:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** A test creator joins a campaign. */
+    val SANDBOX_JOIN: Operation<Participation> =
+        Operation(
+            "sandbox.join", "POST", "/api/v1/sandbox/join", serializer(),
+            unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("campaigns:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** A test creator sends a draft for approval. */
+    val SANDBOX_DRAFTS_SUBMIT: Operation<ContentDraft> =
+        Operation(
+            "sandbox.drafts.submit", "POST", "/api/v1/sandbox/drafts", serializer(),
+            unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("campaigns:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** A test creator posts a clip with a number of views. */
+    val SANDBOX_PUBLICATIONS_SUBMIT: Operation<Publication> =
+        Operation(
+            "sandbox.publications.submit", "POST", "/api/v1/sandbox/publications", serializer(),
+            unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("campaigns:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Set what the platform reports for a sandbox clip. */
+    val SANDBOX_PUBLICATIONS_SET_VIEWS: Operation<Publication> =
+        Operation(
+            "sandbox.publications.set_views", "POST", "/api/v1/sandbox/publications/{id}/views", serializer(),
+            unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("campaigns:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
     /** The content library and campaign assets. */
@@ -2201,6 +2315,7 @@ object Operations {
             DRAFTS_APPROVE,
             DRAFTS_REQUEST_CHANGES,
             DRAFTS_REJECT,
+            DRAFTS_BULK_REVIEW,
             PUBLICATIONS_LIST,
             PUBLICATIONS_REVIEW,
             PUBLICATIONS_GET,
@@ -2213,6 +2328,7 @@ object Operations {
             CAMPAIGNS_BUDGET_GET,
             CAMPAIGNS_FUND,
             CAMPAIGNS_REFUND,
+            INVOICES_LIST,
             DISPUTES_LIST,
             DISPUTES_OPEN,
             DISPUTES_GET,
@@ -2242,7 +2358,17 @@ object Operations {
             RULES_DELETE,
             WEBHOOKS_LIST,
             WEBHOOKS_CREATE,
+            WEBHOOKS_UPDATE,
             WEBHOOKS_DELETE,
+            WEBHOOKS_ROTATE_SECRET,
+            WEBHOOKS_TEST,
+            WEBHOOKS_DELIVERIES_LIST,
+            SANDBOX_CREATORS_LIST,
+            SANDBOX_CREATORS_CREATE,
+            SANDBOX_JOIN,
+            SANDBOX_DRAFTS_SUBMIT,
+            SANDBOX_PUBLICATIONS_SUBMIT,
+            SANDBOX_PUBLICATIONS_SET_VIEWS,
             ASSETS_LIST,
             ASSETS_CREATE,
             ASSETS_UPLOAD_URL,

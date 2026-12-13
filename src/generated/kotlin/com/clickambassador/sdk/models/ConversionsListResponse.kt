@@ -41,5 +41,21 @@ data class ConversionsListResponse(
          * Integer cents
          */
         val revenuePerAmbassadorCents: Long? = null,
+        /**
+         * Conversions that are a lead or a sign-up
+         */
+        val signups: Long,
+        /**
+         * Conversions that are a first payment; renewals are not counted
+         */
+        val purchases: Long,
+        /**
+         * All commissions of the campaign divided by its sign-ups; null without one
+         */
+        val costPerSignupCents: Long? = null,
+        /**
+         * All commissions of the campaign divided by its purchases; null without one
+         */
+        val costPerCustomerCents: Long? = null,
     )
 }

@@ -43,4 +43,9 @@ class OrganizationsCreateParams : Params() {
      * The first brand; the organization's name when absent
      */
     var brandName: String by body("brandName")
+
+    /**
+     * Make it a sandbox, for good: it funds campaigns with test money, its campaigns never reach the marketplace or real creators, and the sandbox.* operations act for test creators (join, send drafts, post clips with any number of views). Nothing in it is ever charged or paid out
+     */
+    var sandbox: Boolean by body("sandbox")
 }

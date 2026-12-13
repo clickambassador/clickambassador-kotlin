@@ -20,10 +20,27 @@ data class CreatorSearchResult(
     val languages: List<String>,
     val categories: List<String>,
     val creatorTypes: List<String>,
+    /**
+     * Who watches, as the creator states it from their own platform analytics. Self-reported: Click Ambassador has not checked it
+     */
+    val audience: CreatorSearchResult.Audience? = null,
     val socialAccounts: List<SocialAccount>,
     val verifiedViews: Long,
     /**
      * One of: prospect, contacted, interested, invitation_sent, registered, application_received, approved, active, inactive.
      */
     val pipelineStatus: String? = null,
-)
+) {
+    @Serializable
+    data class Audience(
+        /**
+         * Percent of the audience per country, five at most
+         */
+        val countries: Map<String, Long>? = null,
+        /**
+         * The largest age group One of: 13-17, 18-24, 25-34, 35-44, 45+.
+         */
+        val ageGroup: String? = null,
+        val femalePercent: Long? = null,
+    )
+}

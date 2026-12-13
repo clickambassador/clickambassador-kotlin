@@ -36,6 +36,11 @@ class ProfileUpdateParams : Params() {
     var audienceNotes: String? by body("audienceNotes")
 
     /**
+     * Figures from your own platform analytics. Shown as self-reported, in the Audience section of your profile, and businesses can search by audience country
+     */
+    var audience: ProfileUpdateParams.Audience? by body("audience")
+
+    /**
      * One of: open, limited, unavailable.
      */
     var availability: String by body("availability")
@@ -63,6 +68,19 @@ class ProfileUpdateParams : Params() {
     var creatorTypes: List<String> by body("creatorTypes")
 
     var listedPublicly: Boolean by body("listedPublicly")
+
+    @Serializable
+    data class Audience(
+        /**
+         * Percent of your audience per country, like {"US": 60, "GB": 20}; five countries at most, 100 in total at most
+         */
+        val countries: Map<String, Long>? = null,
+        /**
+         * Your largest age group One of: 13-17, 18-24, 25-34, 35-44, 45+.
+         */
+        val ageGroup: String? = null,
+        val femalePercent: Long? = null,
+    )
 
     @Serializable
     data class Link(

@@ -33,6 +33,8 @@ data class AccountOrganization(
     val country: String? = null,
     val contactEmail: String? = null,
     val platformFeeBps: Long? = null,
+    val creditLimitCents: Long,
+    val sandbox: Boolean,
     /**
      * Format: date-time.
      */

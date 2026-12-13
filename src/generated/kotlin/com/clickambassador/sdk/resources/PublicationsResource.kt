@@ -20,22 +20,22 @@ class PublicationsResource internal constructor(private val transport: Transport
     val metrics: PublicationsMetricsResource = PublicationsMetricsResource(transport)
 
     /**
-     * List the publications submitted to a clipping campaign.
+     * List the clips creators posted: one campaign's, or the organization's whole library.
      *
-     * Every clip creators submitted to one clipping campaign, with its views, what it has earned and who posted it. Filter by status: `submitted` and `pending_verification` are waiting for review. Reads only.
+     * With `campaignId`: every clip submitted to that clipping campaign, oldest first, with its views, what it has earned and who posted it. Without it: the organization's clip library across all campaigns, newest first, or most viewed first with `sort=views`. Filter by status (`submitted` and `pending_verification` are waiting for review), platform and `minViews`. Reads only.
      *
      * Operation `publications.list`; audience business; scopes publications:read.
      * Flags: idempotent.
      */
     suspend fun list(
         options: RequestOptions = RequestOptions.Default,
-        block: PublicationsListParams.() -> Unit,
+        block: PublicationsListParams.() -> Unit = {},
     ): Page<PublicationWithCreator> = transport.execute(Operations.PUBLICATIONS_LIST, emptyList(), PublicationsListParams().apply(block), options)
 
     /**
-     * List the publications submitted to a clipping campaign.
+     * List the clips creators posted: one campaign's, or the organization's whole library.
      *
-     * Every clip creators submitted to one clipping campaign, with its views, what it has earned and who posted it. Filter by status: `submitted` and `pending_verification` are waiting for review. Reads only.
+     * With `campaignId`: every clip submitted to that clipping campaign, oldest first, with its views, what it has earned and who posted it. Without it: the organization's clip library across all campaigns, newest first, or most viewed first with `sort=views`. Filter by status (`submitted` and `pending_verification` are waiting for review), platform and `minViews`. Reads only.
      *
      * Operation `publications.list`; audience business; scopes publications:read.
      * Flags: idempotent.
@@ -44,7 +44,7 @@ class PublicationsResource internal constructor(private val transport: Transport
      */
     fun listAll(
         options: RequestOptions = RequestOptions.Default,
-        block: PublicationsListParams.() -> Unit,
+        block: PublicationsListParams.() -> Unit = {},
     ): Flow<PublicationWithCreator> = transport.paginate(Operations.PUBLICATIONS_LIST, emptyList(), PublicationsListParams().apply(block), options)
 
     /**

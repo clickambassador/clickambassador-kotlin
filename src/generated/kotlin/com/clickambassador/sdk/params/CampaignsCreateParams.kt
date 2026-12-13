@@ -145,6 +145,18 @@ class CampaignsCreateParams : Params() {
          */
         val lengthGuidance: String? = null,
         /**
+         * Shortest clip accepted, in seconds; drafts are checked against it
+         */
+        val minSeconds: Long? = null,
+        /**
+         * Longest clip accepted, in seconds; drafts are checked against it
+         */
+        val maxSeconds: Long? = null,
+        /**
+         * The frame a clip must have; drafts are checked against it One of: 9:16, 16:9, 1:1, 4:5.
+         */
+        val aspectRatio: String? = null,
+        /**
          * Captions, format, watermark and similar rules
          */
         val editingRequirements: String? = null,
