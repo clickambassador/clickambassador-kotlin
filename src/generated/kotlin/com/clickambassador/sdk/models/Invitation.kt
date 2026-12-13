@@ -23,6 +23,11 @@ data class Invitation(
      */
     val creatorId: String? = null,
     val email: String? = null,
+    /**
+     * One of: tiktok, instagram, youtube, facebook, x.
+     */
+    val platform: String? = null,
+    val handle: String? = null,
     val message: String? = null,
     val followUpDays: List<Long>,
     val followUpsSent: Long,

@@ -8,7 +8,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
 
 @Serializable
-data class Publication(
+data class SandboxPublicationsSetViewsResult(
     /**
      * Format: uuid.
      */
@@ -57,4 +57,20 @@ data class Publication(
      */
     val lastSyncedAt: String? = null,
     val syncError: String? = null,
+    /**
+     * Which of the brief's angles the clip takes, when the creator said
+     */
+    val angle: String? = null,
+    /**
+     * The creator's authorization to run the clip as a paid ad (a TikTok Spark Ads code, a Meta partnership ad code), in a campaign whose `config.rights.paidAds` is on
+     */
+    val adCode: String? = null,
+    /**
+     * Format: date-time.
+     */
+    val adCodeAt: String? = null,
+    /**
+     * The earlier publication this is the same video as (by the same creator on another account, or by another creator in the campaign). The first post of a video counts; a later one waits in `pending_verification` with a `duplicate_clip` fraud alert until a reviewer decides. Detected where the platform publishes pictures of the video (YouTube) Format: uuid.
+     */
+    val duplicateOfId: String? = null,
 )

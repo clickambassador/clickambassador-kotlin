@@ -5,9 +5,9 @@ import com.clickambassador.sdk.Operations
 import com.clickambassador.sdk.Page
 import com.clickambassador.sdk.RequestOptions
 import com.clickambassador.sdk.Transport
-import com.clickambassador.sdk.models.Publication
 import com.clickambassador.sdk.models.PublicationDetail
 import com.clickambassador.sdk.models.PublicationWithCreator
+import com.clickambassador.sdk.models.PublicationsReviewResult
 import com.clickambassador.sdk.params.*
 import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.json.JsonElement
@@ -59,7 +59,7 @@ class PublicationsResource internal constructor(private val transport: Transport
         id: String,
         options: RequestOptions = RequestOptions.Default,
         block: PublicationsReviewParams.() -> Unit,
-    ): Publication = transport.execute(Operations.PUBLICATIONS_REVIEW, listOf(id), PublicationsReviewParams().apply(block), options)
+    ): PublicationsReviewResult = transport.execute(Operations.PUBLICATIONS_REVIEW, listOf(id), PublicationsReviewParams().apply(block), options)
 
     /**
      * One publication with its view history.

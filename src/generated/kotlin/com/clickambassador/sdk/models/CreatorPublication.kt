@@ -60,13 +60,42 @@ data class CreatorPublication(
      */
     val lastSyncedAt: String? = null,
     val syncError: String? = null,
+    val angle: String? = null,
+    val adCode: String? = null,
+    /**
+     * Format: date-time.
+     */
+    val adCodeAt: String? = null,
+    /**
+     * Set when this is the same video as an earlier publication: it then waits for the brand's review and earns nothing meanwhile Format: uuid.
+     */
+    val duplicateOfId: String? = null,
     val campaignName: String,
     val currency: String,
+    /**
+     * What the business may do with the clip beyond the creator's own post (the campaign's `config.rights`); null when the campaign asks for nothing
+     */
+    val rights: CreatorPublication.Rights? = null,
     /**
      * View counts over time, oldest first
      */
     val history: List<CreatorPublication.History>,
 ) {
+    @Serializable
+    data class Rights(
+        val organicRepost: Boolean,
+        val paidAds: Boolean,
+        /**
+         * When the rights end; null: for as long as the clip is online Format: date-time.
+         */
+        val until: String? = null,
+        val expired: Boolean,
+        /**
+         * Whether the creator has given the ad code
+         */
+        val adCode: Boolean,
+    )
+
     @Serializable
     data class History(
         val value: Long,

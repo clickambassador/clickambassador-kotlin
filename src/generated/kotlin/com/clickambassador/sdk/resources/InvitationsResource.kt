@@ -18,7 +18,7 @@ class InvitationsResource internal constructor(private val transport: Transport)
     /**
      * List a campaign's invitations.
      *
-     * Invitations sent for one campaign: to creators, to email addresses, and open links, with their status. `token` is the secret part of the invitation link. Reads only.
+     * Invitations sent for one campaign: to creators, to email addresses, to social handles (`platform` and `handle`), and open links, with their status. `token` is the secret part of the invitation link (https://clickambassador.com/invite/{token}). Reads only.
      *
      * Operation `invitations.list`; audience business; scopes invitations:read.
      * Flags: idempotent.
@@ -31,7 +31,7 @@ class InvitationsResource internal constructor(private val transport: Transport)
     /**
      * List a campaign's invitations.
      *
-     * Invitations sent for one campaign: to creators, to email addresses, and open links, with their status. `token` is the secret part of the invitation link. Reads only.
+     * Invitations sent for one campaign: to creators, to email addresses, to social handles (`platform` and `handle`), and open links, with their status. `token` is the secret part of the invitation link (https://clickambassador.com/invite/{token}). Reads only.
      *
      * Operation `invitations.list`; audience business; scopes invitations:read.
      * Flags: idempotent.
