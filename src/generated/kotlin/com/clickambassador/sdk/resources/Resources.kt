@@ -16,6 +16,9 @@ abstract class Resources internal constructor(transport: Transport) {
     /** Operations under `me`. */
     val me: MeResource = MeResource(transport)
 
+    /** Operations under `organizations`. */
+    val organizations: OrganizationsResource = OrganizationsResource(transport)
+
     /** Operations under `tokens`. */
     val tokens: TokensResource = TokensResource(transport)
 
