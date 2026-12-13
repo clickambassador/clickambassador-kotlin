@@ -37,6 +37,10 @@ data class PublicCreator(
      */
     val sections: List<String>,
     val audienceNotes: String? = null,
+    /**
+     * Who watches, as the creator states it from their own platform analytics. Self-reported: Click Ambassador has not checked it
+     */
+    val audience: PublicCreator.Audience? = null,
     val links: List<PublicCreator.Link>,
     val portfolio: List<PublicCreator.Portfolio>,
     val packages: List<PublicPackageSummary>,
@@ -68,6 +72,19 @@ data class PublicCreator(
          * Percent of reviewed publications that were approved
          */
         val approvalRate: Double? = null,
+    )
+
+    @Serializable
+    data class Audience(
+        /**
+         * Percent of the audience per country, five at most
+         */
+        val countries: Map<String, Long>? = null,
+        /**
+         * The largest age group One of: 13-17, 18-24, 25-34, 35-44, 45+.
+         */
+        val ageGroup: String? = null,
+        val femalePercent: Long? = null,
     )
 
     @Serializable

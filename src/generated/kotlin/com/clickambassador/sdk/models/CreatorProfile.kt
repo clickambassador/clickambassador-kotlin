@@ -30,6 +30,10 @@ data class CreatorProfile(
     val creatorTypes: List<String>,
     val audienceNotes: String? = null,
     /**
+     * Who watches, as the creator states it from their own platform analytics. Self-reported: Click Ambassador has not checked it
+     */
+    val audience: CreatorProfile.Audience? = null,
+    /**
      * One of: open, limited, unavailable.
      */
     val availability: String,
@@ -54,6 +58,19 @@ data class CreatorProfile(
     val createdAt: String,
     val socialAccounts: List<CreatorSocialAccount>,
 ) {
+    @Serializable
+    data class Audience(
+        /**
+         * Percent of the audience per country, five at most
+         */
+        val countries: Map<String, Long>? = null,
+        /**
+         * The largest age group One of: 13-17, 18-24, 25-34, 35-44, 45+.
+         */
+        val ageGroup: String? = null,
+        val femalePercent: Long? = null,
+    )
+
     @Serializable
     data class Link(
         val label: String,

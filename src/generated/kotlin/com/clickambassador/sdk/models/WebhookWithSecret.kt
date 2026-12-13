@@ -20,6 +20,15 @@ data class WebhookWithSecret(
     val url: String,
     val events: List<String>,
     /**
+     * Failed attempts in a row; 25 pause the address
+     */
+    val failures: Long,
+    /**
+     * Format: date-time.
+     */
+    val disabledAt: String? = null,
+    val disabledReason: String? = null,
+    /**
      * Format: date-time.
      */
     val createdAt: String,

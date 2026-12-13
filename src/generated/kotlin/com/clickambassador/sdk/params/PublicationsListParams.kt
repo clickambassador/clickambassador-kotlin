@@ -7,18 +7,15 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
 
 /**
- * Input of `publications.list`: List the publications submitted to a clipping campaign.
- * Required: campaignId.
+ * Input of `publications.list`: List the clips creators posted: one campaign's, or the organization's whole library.
  */
 class PublicationsListParams : Params() {
-    override val required: List<String> = listOf("campaignId")
-
     var limit: Long by query("limit")
 
     var offset: Long by query("offset")
 
     /**
-     * Format: uuid.
+     * One campaign; the whole organization when absent Format: uuid.
      */
     var campaignId: String by query("campaignId")
 
@@ -26,4 +23,16 @@ class PublicationsListParams : Params() {
      * One of: submitted, pending_verification, verified, rejected, restricted, removed, unavailable.
      */
     var status: String by query("status")
+
+    /**
+     * One of: tiktok, instagram, youtube, facebook, x.
+     */
+    var platform: String by query("platform")
+
+    var minViews: Long by query("minViews")
+
+    /**
+     * Library only; newest when absent One of: newest, views.
+     */
+    var sort: String by query("sort")
 }

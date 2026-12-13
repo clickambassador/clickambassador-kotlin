@@ -20,7 +20,15 @@ class InvitationsCreateParams : Params() {
 
     var target: JsonElement by body("target")
 
+    /**
+     * A personal note in the invitation. {name}, {username}, {campaign} and {brand} are filled in for each creator
+     */
     var message: String by body("message")
+
+    /**
+     * Send the invitation again this many days after it was created while it is unanswered, like \[3, 7\]; ascending, three at most
+     */
+    var followUpDays: List<Long> by body("followUpDays")
 
     /**
      * Format: date-time.

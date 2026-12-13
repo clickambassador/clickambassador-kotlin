@@ -27,6 +27,16 @@ class CreatorsSearchParams : Params() {
 
     var country: String by query("country")
 
+    /**
+     * Creators who say part of their audience is in this country (self-reported)
+     */
+    var audienceCountry: String by query("audienceCountry")
+
+    /**
+     * With audienceCountry: at least this percent there; 1 when absent
+     */
+    var minAudiencePercent: Long by query("minAudiencePercent")
+
     var language: String by query("language")
 
     var verified: Boolean by query("verified")

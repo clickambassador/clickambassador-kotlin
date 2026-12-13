@@ -38,13 +38,17 @@ data class CreatorDraft(
      */
     val rounds: List<CreatorDraft.Round>,
     /**
-     * The current caption and hashtags against the brief; fix what is not ok before the reviewer has to ask
+     * The current version against the brief; fix what is not ok before the reviewer has to ask
      */
     val checks: List<CreatorDraft.Check>,
     /**
      * Format: uuid.
      */
     val publicationId: String? = null,
+    /**
+     * The published post compared with this draft (hashtags, length), where the platform lets the post be read; null until then. Not ok: the publication waits for a reviewer and earns nothing meanwhile
+     */
+    val postMatch: CreatorDraft.PostMatch? = null,
     /**
      * Format: date-time.
      */
@@ -72,6 +76,12 @@ data class CreatorDraft(
          * Format: date-time.
          */
         val submittedAt: String,
+        /**
+         * Length of the video, as the upload stated it
+         */
+        val durationSeconds: Double? = null,
+        val width: Long? = null,
+        val height: Long? = null,
         /**
          * One of: approve, request_changes, reject.
          */
@@ -104,5 +114,15 @@ data class CreatorDraft(
     data class Check(
         val rule: String,
         val ok: Boolean,
+    )
+
+    @Serializable
+    data class PostMatch(
+        /**
+         * Format: date-time.
+         */
+        val checkedAt: String,
+        val ok: Boolean,
+        val problems: List<String>,
     )
 }

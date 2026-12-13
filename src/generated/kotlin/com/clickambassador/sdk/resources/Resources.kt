@@ -49,6 +49,9 @@ abstract class Resources internal constructor(transport: Transport) {
     /** Operations under `payouts`. */
     val payouts: PayoutsResource = PayoutsResource(transport)
 
+    /** Operations under `invoices`. */
+    val invoices: InvoicesResource = InvoicesResource(transport)
+
     /** Operations under `disputes`. */
     val disputes: DisputesResource = DisputesResource(transport)
 
@@ -72,6 +75,9 @@ abstract class Resources internal constructor(transport: Transport) {
 
     /** Operations under `webhooks`. */
     val webhooks: WebhooksResource = WebhooksResource(transport)
+
+    /** Operations under `sandbox`. */
+    val sandbox: SandboxResource = SandboxResource(transport)
 
     /** Operations under `assets`. */
     val assets: AssetsResource = AssetsResource(transport)

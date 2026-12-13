@@ -6,6 +6,7 @@ import com.clickambassador.sdk.Page
 import com.clickambassador.sdk.RequestOptions
 import com.clickambassador.sdk.Transport
 import com.clickambassador.sdk.models.ContentDraft
+import com.clickambassador.sdk.models.DraftsBulkReviewResult
 import com.clickambassador.sdk.params.*
 import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.json.JsonElement
@@ -96,4 +97,17 @@ class DraftsResource internal constructor(private val transport: Transport) {
         options: RequestOptions = RequestOptions.Default,
         block: DraftsRejectParams.() -> Unit = {},
     ): ContentDraft = transport.execute(Operations.DRAFTS_REJECT, listOf(id), DraftsRejectParams().apply(block), options)
+
+    /**
+     * Give several drafts the same answer.
+     *
+     * Approves, sends back or rejects up to 100 pending drafts of the organization in one call, with one note for all (required unless approving). Each draft is answered by itself: `results` says which went through and why another did not (already answered, the revision limit); an id that is not one of the organization's drafts fails the whole call with 404. Approving pays a campaign's sample fee where one is set.
+     *
+     * Operation `drafts.bulk_review`; audience business; scopes publications:write.
+     * Flags: mutates.
+     */
+    suspend fun bulkReview(
+        options: RequestOptions = RequestOptions.Default,
+        block: DraftsBulkReviewParams.() -> Unit,
+    ): DraftsBulkReviewResult = transport.execute(Operations.DRAFTS_BULK_REVIEW, emptyList(), DraftsBulkReviewParams().apply(block), options)
 }

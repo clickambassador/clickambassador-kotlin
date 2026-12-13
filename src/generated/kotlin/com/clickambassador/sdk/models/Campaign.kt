@@ -31,6 +31,7 @@ data class Campaign(
      * One of: draft, pending_review, scheduled, active, paused, budget_exhausted, completed, cancelled, archived.
      */
     val status: String,
+    val sandbox: Boolean,
     /**
      * One of: public, application, invite_only.
      */
