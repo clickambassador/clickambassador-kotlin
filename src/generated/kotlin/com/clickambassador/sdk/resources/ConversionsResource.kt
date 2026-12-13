@@ -50,10 +50,10 @@ class ConversionsResource internal constructor(private val transport: Transport)
     /**
      * Report a customer event for attribution.
      *
-     * Report a customer event (lead, signup, purchase, renewal, refund). Name the creator once per customer with creatorCode or clickId; later events need only externalCustomerId. The bearer is an organization token or key, or the campaign's conversion secret (cas_...), which is how a program on another platform reports. The answer is { data: { attributed } }; false means no creator referred the customer. An attributed event creates the creator's commission, charged to the campaign; repeating an eventId changes nothing.
+     * Report a customer event (lead, signup, purchase, renewal, refund). Name the creator once per customer with creatorCode or clickId; later events need only externalCustomerId. The bearer is an organization token or key, or the campaign's conversion secret (cas_...), which is how a program on another platform reports. The answer is { data: { attributed } }; false means no creator referred the customer. An attributed event creates the creator's commission, charged to the campaign; repeating an eventId changes nothing. With a token or key the commission counts against its daily cap, and passing it undoes the call.
      *
-     * Operation `conversions.report`; audience business; scopes conversions:write.
-     * Flags: mutates, idempotent.
+     * Operation `conversions.report`; audience business; scopes conversions:write, money:write.
+     * Flags: mutates, idempotent, moneyMovement.
      */
     suspend fun report(
         options: RequestOptions = RequestOptions.Default,

@@ -18,6 +18,10 @@ data class CreatorNotification(
     val body: String? = null,
     val href: String? = null,
     /**
+     * Format: uuid.
+     */
+    val orgId: String? = null,
+    /**
      * Format: date-time.
      */
     val readAt: String? = null,

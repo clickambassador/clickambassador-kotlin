@@ -50,10 +50,10 @@ class PublicationsResource internal constructor(private val transport: Transport
     /**
      * Approve, reject, flag or send back a publication.
      *
-     * Decides on a submitted clip. `approve` verifies it, so its views earn from the campaign budget; `reject` ends it; `request_changes` sends it back to the creator; `flag` raises it for a fraud check. Every decision except `approve` needs a note the creator can read.
+     * Decides on a submitted clip. `approve` verifies it, so its views earn from the campaign budget; `reject` ends it; `request_changes` sends it back to the creator; `flag` raises it for a fraud check. Every decision except `approve` needs a note the creator can read. What an approval credits at once counts against the token's daily cap; passing it undoes the call.
      *
-     * Operation `publications.review`; audience business; scopes publications:write.
-     * Flags: mutates.
+     * Operation `publications.review`; audience business; scopes publications:write, money:write.
+     * Flags: mutates, moneyMovement.
      */
     suspend fun review(
         id: String,

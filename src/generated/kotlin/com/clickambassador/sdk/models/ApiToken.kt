@@ -18,7 +18,7 @@ data class ApiToken(
      */
     val userId: String,
     /**
-     * One of: organization, creator.
+     * One of: organization, creator, account.
      */
     val kind: String,
     /**

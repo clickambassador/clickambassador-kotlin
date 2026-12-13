@@ -31,8 +31,8 @@ class PayoutProfileResource internal constructor(private val transport: Transpor
      *
      * Creates or replaces the payout method: where the creator's money goes from now on, so use it only on the creator's explicit instruction. `details` carries what the method needs (see payout_methods.list); Stripe methods take none and need the account from payout_account.onboarding.start. Currency, minimum and schedule keep their value when left out. A method the platform cannot pay right now is refused.
      *
-     * Operation `payout_profile.update`; audience creator; scopes payouts:write.
-     * Flags: mutates, idempotent.
+     * Operation `payout_profile.update`; audience creator; scopes payouts:write, money:write.
+     * Flags: mutates, idempotent, moneyMovement.
      */
     suspend fun update(
         options: RequestOptions = RequestOptions.Default,
