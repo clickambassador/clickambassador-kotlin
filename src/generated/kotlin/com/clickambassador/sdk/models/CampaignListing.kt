@@ -31,7 +31,7 @@ data class CampaignListing(
         val id: String,
         val label: String,
         /**
-         * One of: short_text, long_text, single_choice, link.
+         * One of: short_text, long_text, single_choice, link, file.
          */
         val type: String,
         val options: List<String>,

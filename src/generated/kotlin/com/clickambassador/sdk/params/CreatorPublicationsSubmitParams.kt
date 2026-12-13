@@ -34,4 +34,9 @@ class CreatorPublicationsSubmitParams : Params() {
      * A link that supports the submission, such as an analytics screenshot Format: uri.
      */
     var evidenceUrl: String by body("evidenceUrl")
+
+    /**
+     * The approved draft this clip was made from. Required when the campaign approves every publication first, or the creator's first one (422 says so) Format: uuid.
+     */
+    var draftId: String by body("draftId")
 }

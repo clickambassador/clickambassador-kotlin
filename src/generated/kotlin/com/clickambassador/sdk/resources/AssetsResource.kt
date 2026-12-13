@@ -6,6 +6,7 @@ import com.clickambassador.sdk.Page
 import com.clickambassador.sdk.RequestOptions
 import com.clickambassador.sdk.Transport
 import com.clickambassador.sdk.models.Asset
+import com.clickambassador.sdk.models.AssetUpload
 import com.clickambassador.sdk.models.AssetsDeleteResult
 import com.clickambassador.sdk.params.*
 import kotlinx.coroutines.flow.Flow
@@ -46,7 +47,7 @@ class AssetsResource internal constructor(private val transport: Transport) {
     /**
      * Add an asset by its address.
      *
-     * Adds a file or a piece of copy to the library, or to one campaign when `campaignId` is given; creators with access see it at once. The asset is linked by URL. Free.
+     * Adds a file or a piece of copy to the library, or to one campaign when `campaignId` is given; creators with access see it at once. The asset is linked by URL; to store the file here first, see assets.upload_url. Free.
      *
      * Operation `assets.create`; audience business; scopes content:write.
      * Flags: mutates.
@@ -55,6 +56,19 @@ class AssetsResource internal constructor(private val transport: Transport) {
         options: RequestOptions = RequestOptions.Default,
         block: AssetsCreateParams.() -> Unit,
     ): Asset = transport.execute(Operations.ASSETS_CREATE, emptyList(), AssetsCreateParams().apply(block), options)
+
+    /**
+     * Get an address to upload a file to.
+     *
+     * To store a file (a raw video, an image, a logo) with Click Ambassador: call this, send the file with `PUT uploadUrl` and exactly the returned `headers` within the hour, then call assets.create with the returned `url`. Nothing is listed for creators until assets.create. Answers `unsupported` on a server without file storage. Free.
+     *
+     * Operation `assets.upload_url`; audience business; scopes content:write.
+     * Flags: mutates.
+     */
+    suspend fun uploadUrl(
+        options: RequestOptions = RequestOptions.Default,
+        block: AssetsUploadUrlParams.() -> Unit,
+    ): AssetUpload = transport.execute(Operations.ASSETS_UPLOAD_URL, emptyList(), AssetsUploadUrlParams().apply(block), options)
 
     /**
      * Edit an asset.

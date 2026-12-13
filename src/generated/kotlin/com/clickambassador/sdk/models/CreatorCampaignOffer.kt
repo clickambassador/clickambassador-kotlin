@@ -82,16 +82,53 @@ data class CreatorCampaignOffer(
 
     @Serializable
     data class Brief(
+        /**
+         * Required to publish. What the content should achieve
+         */
         val objective: String,
+        /**
+         * Key points to get across
+         */
         val messaging: String? = null,
+        /**
+         * Accounts or names every publication must mention
+         */
         val requiredMentions: List<String>,
+        /**
+         * Hashtags every publication must carry
+         */
         val hashtags: List<String>,
+        /**
+         * Things creators must not say
+         */
         val prohibitedClaims: List<String>,
+        /**
+         * Content angles creators can pick from, like "before and after" or "day in the life"
+         */
+        val angles: List<String>,
+        /**
+         * How long a clip should be, like 15 to 45 seconds
+         */
         val lengthGuidance: String? = null,
+        /**
+         * Captions, format, watermark and similar rules
+         */
         val editingRequirements: String? = null,
+        /**
+         * A note per platform, keyed by platform name
+         */
         val platformNotes: Map<String, String>,
+        /**
+         * The ad disclosure creators must use, like #ad
+         */
         val disclosure: String? = null,
+        /**
+         * How and when to post
+         */
         val publicationInstructions: String? = null,
+        /**
+         * Links to content that shows the style wanted
+         */
         val exampleUrls: List<String>,
     )
 
@@ -133,7 +170,7 @@ data class CreatorCampaignOffer(
             val id: String,
             val label: String,
             /**
-             * One of: short_text, long_text, single_choice, link.
+             * One of: short_text, long_text, single_choice, link, file.
              */
             val type: String,
             val options: List<String>,

@@ -25,6 +25,12 @@ class CreatorResource internal constructor(private val transport: Transport) {
     /** Operations under `creator.invitations`. */
     val invitations: CreatorInvitationsResource = CreatorInvitationsResource(transport)
 
+    /** Operations under `creator.drafts`. */
+    val drafts: CreatorDraftsResource = CreatorDraftsResource(transport)
+
+    /** Operations under `creator.uploads`. */
+    val uploads: CreatorUploadsResource = CreatorUploadsResource(transport)
+
     /** Operations under `creator.publications`. */
     val publications: CreatorPublicationsResource = CreatorPublicationsResource(transport)
 
