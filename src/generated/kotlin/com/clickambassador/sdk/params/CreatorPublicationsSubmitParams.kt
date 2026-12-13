@@ -36,6 +36,11 @@ class CreatorPublicationsSubmitParams : Params() {
     var evidenceUrl: String by body("evidenceUrl")
 
     /**
+     * Which of the brief's `angles` the clip takes; must be one of them when the brief lists any
+     */
+    var angle: String by body("angle")
+
+    /**
      * The approved draft this clip was made from. Required when the campaign approves every publication first, or the creator's first one (422 says so) Format: uuid.
      */
     var draftId: String by body("draftId")

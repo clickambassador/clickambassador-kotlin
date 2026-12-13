@@ -124,5 +124,9 @@ data class CreatorDraft(
         val checkedAt: String,
         val ok: Boolean,
         val problems: List<String>,
+        /**
+         * The video itself, where the platform publishes pictures of it (YouTube): `match` when those pictures are moments of the approved draft, `differ` when they are not (a problem), `unread` when the draft is a link to a page and not a video file; absent where the platform gives no pictures One of: match, differ, unread.
+         */
+        val frames: String? = null,
     )
 }

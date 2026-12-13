@@ -5,7 +5,8 @@ import com.clickambassador.sdk.Operations
 import com.clickambassador.sdk.Page
 import com.clickambassador.sdk.RequestOptions
 import com.clickambassador.sdk.Transport
-import com.clickambassador.sdk.models.Publication
+import com.clickambassador.sdk.models.SandboxPublicationsSetViewsResult
+import com.clickambassador.sdk.models.SandboxPublicationsSubmitResult
 import com.clickambassador.sdk.params.*
 import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.json.JsonElement
@@ -25,7 +26,7 @@ class SandboxPublicationsResource internal constructor(private val transport: Tr
     suspend fun submit(
         options: RequestOptions = RequestOptions.Default,
         block: SandboxPublicationsSubmitParams.() -> Unit,
-    ): Publication = transport.execute(Operations.SANDBOX_PUBLICATIONS_SUBMIT, emptyList(), SandboxPublicationsSubmitParams().apply(block), options)
+    ): SandboxPublicationsSubmitResult = transport.execute(Operations.SANDBOX_PUBLICATIONS_SUBMIT, emptyList(), SandboxPublicationsSubmitParams().apply(block), options)
 
     /**
      * Set what the platform reports for a sandbox clip.
@@ -39,5 +40,5 @@ class SandboxPublicationsResource internal constructor(private val transport: Tr
         id: String,
         options: RequestOptions = RequestOptions.Default,
         block: SandboxPublicationsSetViewsParams.() -> Unit,
-    ): Publication = transport.execute(Operations.SANDBOX_PUBLICATIONS_SET_VIEWS, listOf(id), SandboxPublicationsSetViewsParams().apply(block), options)
+    ): SandboxPublicationsSetViewsResult = transport.execute(Operations.SANDBOX_PUBLICATIONS_SET_VIEWS, listOf(id), SandboxPublicationsSetViewsParams().apply(block), options)
 }

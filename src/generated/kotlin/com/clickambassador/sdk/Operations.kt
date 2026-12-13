@@ -68,7 +68,9 @@ import com.clickambassador.sdk.models.CreatorPayoutProfile
 import com.clickambassador.sdk.models.CreatorPerformance
 import com.clickambassador.sdk.models.CreatorProfile
 import com.clickambassador.sdk.models.CreatorPublication
-import com.clickambassador.sdk.models.CreatorPublicationRow
+import com.clickambassador.sdk.models.CreatorPublicationsAdCodeSetResult
+import com.clickambassador.sdk.models.CreatorPublicationsSubmitResult
+import com.clickambassador.sdk.models.CreatorPublicationsUpdateResult
 import com.clickambassador.sdk.models.CreatorRecommendedCampaign
 import com.clickambassador.sdk.models.CreatorRecord
 import com.clickambassador.sdk.models.CreatorReferralLink
@@ -107,6 +109,8 @@ import com.clickambassador.sdk.models.Order
 import com.clickambassador.sdk.models.OrdersPayResult
 import com.clickambassador.sdk.models.OrdersPlaceResult
 import com.clickambassador.sdk.models.Organization
+import com.clickambassador.sdk.models.OrganizationAiKeyRemoveResult
+import com.clickambassador.sdk.models.OrganizationAiKeySetResult
 import com.clickambassador.sdk.models.Package
 import com.clickambassador.sdk.models.PackagesDeleteResult
 import com.clickambassador.sdk.models.Participation
@@ -126,14 +130,16 @@ import com.clickambassador.sdk.models.PublicCreator
 import com.clickambassador.sdk.models.PublicCreatorCard
 import com.clickambassador.sdk.models.PublicLevelsListResult
 import com.clickambassador.sdk.models.PublicPackage
-import com.clickambassador.sdk.models.Publication
 import com.clickambassador.sdk.models.PublicationDetail
 import com.clickambassador.sdk.models.PublicationWithCreator
 import com.clickambassador.sdk.models.PublicationsMetricsRecordResult
+import com.clickambassador.sdk.models.PublicationsReviewResult
 import com.clickambassador.sdk.models.Review
 import com.clickambassador.sdk.models.ReviewsListResult
 import com.clickambassador.sdk.models.ReviewsReportResult
 import com.clickambassador.sdk.models.RulesDeleteResult
+import com.clickambassador.sdk.models.SandboxPublicationsSetViewsResult
+import com.clickambassador.sdk.models.SandboxPublicationsSubmitResult
 import com.clickambassador.sdk.models.SavedReply
 import com.clickambassador.sdk.models.SavedSearch
 import com.clickambassador.sdk.models.SavedSearchesDeleteResult
@@ -573,11 +579,11 @@ object Operations {
             "publications.list", "GET", "/api/v1/publications", serializer(),
             unwrap = false, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
             dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
-            scopes = listOf("publications:read"), pathParams = emptyList(), queryParams = listOf("limit", "offset", "campaignId", "status", "platform", "minViews", "sort"), pageParam = "offset",
+            scopes = listOf("publications:read"), pathParams = emptyList(), queryParams = listOf("limit", "offset", "campaignId", "status", "platform", "creatorId", "angle", "minViews", "sort"), pageParam = "offset",
         )
 
     /** Approve, reject, flag or send back a publication. */
-    val PUBLICATIONS_REVIEW: Operation<Publication> =
+    val PUBLICATIONS_REVIEW: Operation<PublicationsReviewResult> =
         Operation(
             "publications.review", "POST", "/api/v1/publications/{id}/review", serializer(),
             unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = true,
@@ -1027,7 +1033,7 @@ object Operations {
         )
 
     /** A test creator posts a clip with a number of views. */
-    val SANDBOX_PUBLICATIONS_SUBMIT: Operation<Publication> =
+    val SANDBOX_PUBLICATIONS_SUBMIT: Operation<SandboxPublicationsSubmitResult> =
         Operation(
             "sandbox.publications.submit", "POST", "/api/v1/sandbox/publications", serializer(),
             unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
@@ -1036,7 +1042,7 @@ object Operations {
         )
 
     /** Set what the platform reports for a sandbox clip. */
-    val SANDBOX_PUBLICATIONS_SET_VIEWS: Operation<Publication> =
+    val SANDBOX_PUBLICATIONS_SET_VIEWS: Operation<SandboxPublicationsSetViewsResult> =
         Operation(
             "sandbox.publications.set_views", "POST", "/api/v1/sandbox/publications/{id}/views", serializer(),
             unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
@@ -1347,6 +1353,24 @@ object Operations {
             "organization.campaign_defaults.update", "PUT", "/api/v1/organization/campaign-defaults", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
             dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("organization:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Save the organization's own Anthropic API key. */
+    val ORGANIZATION_AI_KEY_SET: Operation<OrganizationAiKeySetResult> =
+        Operation(
+            "organization.ai_key.set", "PUT", "/api/v1/organization/ai-key", serializer(),
+            unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("organization:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Remove the organization's Anthropic API key. */
+    val ORGANIZATION_AI_KEY_REMOVE: Operation<OrganizationAiKeyRemoveResult> =
+        Operation(
+            "organization.ai_key.remove", "DELETE", "/api/v1/organization/ai-key", serializer(),
+            unwrap = true, mutates = true, idempotent = true, destructive = true, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
             scopes = listOf("organization:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
         )
 
@@ -1792,7 +1816,7 @@ object Operations {
         )
 
     /** Submit a published clip to a clipping campaign. */
-    val CREATOR_PUBLICATIONS_SUBMIT: Operation<CreatorPublicationRow> =
+    val CREATOR_PUBLICATIONS_SUBMIT: Operation<CreatorPublicationsSubmitResult> =
         Operation(
             "creator.publications.submit", "POST", "/api/v1/creator/publications", serializer(),
             unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
@@ -1810,9 +1834,18 @@ object Operations {
         )
 
     /** Answer a change request with new evidence. */
-    val CREATOR_PUBLICATIONS_UPDATE: Operation<CreatorPublicationRow> =
+    val CREATOR_PUBLICATIONS_UPDATE: Operation<CreatorPublicationsUpdateResult> =
         Operation(
             "creator.publications.update", "PATCH", "/api/v1/creator/publications/{id}", serializer(),
+            unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = true, csv = false, audience = "creator",
+            scopes = listOf("content:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Give the brand the ad code of a clip, or withdraw it. */
+    val CREATOR_PUBLICATIONS_AD_CODE_SET: Operation<CreatorPublicationsAdCodeSetResult> =
+        Operation(
+            "creator.publications.ad_code.set", "PUT", "/api/v1/creator/publications/{id}/ad-code", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
             dryRun = false, public = false, hasBody = true, csv = false, audience = "creator",
             scopes = listOf("content:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
@@ -2403,6 +2436,8 @@ object Operations {
             ORGANIZATION_PAGE_UPDATE,
             ORGANIZATION_CAMPAIGN_DEFAULTS_GET,
             ORGANIZATION_CAMPAIGN_DEFAULTS_UPDATE,
+            ORGANIZATION_AI_KEY_SET,
+            ORGANIZATION_AI_KEY_REMOVE,
             BRANDS_LIST,
             BRANDS_CREATE,
             BRANDS_UPDATE,
@@ -2455,6 +2490,7 @@ object Operations {
             CREATOR_PUBLICATIONS_SUBMIT,
             CREATOR_PUBLICATIONS_GET,
             CREATOR_PUBLICATIONS_UPDATE,
+            CREATOR_PUBLICATIONS_AD_CODE_SET,
             CREATOR_ANALYTICS_OVERVIEW_GET,
             CREATOR_ANALYTICS_TIMESERIES_GET,
             CREATOR_ANALYTICS_PERFORMANCE_GET,

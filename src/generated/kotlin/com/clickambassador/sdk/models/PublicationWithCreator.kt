@@ -57,6 +57,22 @@ data class PublicationWithCreator(
      */
     val lastSyncedAt: String? = null,
     val syncError: String? = null,
+    /**
+     * Which of the brief's angles the clip takes, when the creator said
+     */
+    val angle: String? = null,
+    /**
+     * The creator's authorization to run the clip as a paid ad (a TikTok Spark Ads code, a Meta partnership ad code), in a campaign whose `config.rights.paidAds` is on
+     */
+    val adCode: String? = null,
+    /**
+     * Format: date-time.
+     */
+    val adCodeAt: String? = null,
+    /**
+     * The earlier publication this is the same video as (by the same creator on another account, or by another creator in the campaign). The first post of a video counts; a later one waits in `pending_verification` with a `duplicate_clip` fraud alert until a reviewer decides. Detected where the platform publishes pictures of the video (YouTube) Format: uuid.
+     */
+    val duplicateOfId: String? = null,
     val creatorName: String,
     val creatorUsername: String,
     val accountHandle: String? = null,
@@ -64,4 +80,31 @@ data class PublicationWithCreator(
      * In the library listing
      */
     val campaignName: String? = null,
-)
+    /**
+     * In the library listing: the currency of `settledCents`
+     */
+    val currency: String? = null,
+    /**
+     * In the library listing: the file of the approved draft the clip was made from, the clean copy to download; null when the campaign did not review drafts
+     */
+    val downloadUrl: String? = null,
+    /**
+     * In the library listing: what the organization may do with the clip under the campaign's `config.rights`; null when the campaign asks for nothing
+     */
+    val rights: PublicationWithCreator.Rights? = null,
+) {
+    @Serializable
+    data class Rights(
+        val organicRepost: Boolean,
+        val paidAds: Boolean,
+        /**
+         * When the rights end; null: for as long as the clip is online Format: date-time.
+         */
+        val until: String? = null,
+        val expired: Boolean,
+        /**
+         * Whether the creator has given the ad code (the code itself is `adCode`)
+         */
+        val adCode: Boolean,
+    )
+}

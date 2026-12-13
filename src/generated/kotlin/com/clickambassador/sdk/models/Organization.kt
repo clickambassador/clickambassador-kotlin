@@ -49,6 +49,10 @@ data class Organization(
      */
     val createdAt: String,
     /**
+     * Whether the organization has saved its own Anthropic API key (organization.ai_key.set); the key itself is never returned
+     */
+    val aiKeySet: Boolean,
+    /**
      * One of: owner, admin, campaign_manager, recruiter, analyst, finance, viewer.
      */
     val role: String,

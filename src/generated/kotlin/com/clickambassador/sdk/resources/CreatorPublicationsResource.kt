@@ -6,7 +6,8 @@ import com.clickambassador.sdk.Page
 import com.clickambassador.sdk.RequestOptions
 import com.clickambassador.sdk.Transport
 import com.clickambassador.sdk.models.CreatorPublication
-import com.clickambassador.sdk.models.CreatorPublicationRow
+import com.clickambassador.sdk.models.CreatorPublicationsSubmitResult
+import com.clickambassador.sdk.models.CreatorPublicationsUpdateResult
 import com.clickambassador.sdk.params.*
 import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.json.JsonElement
@@ -15,6 +16,9 @@ import kotlinx.serialization.json.JsonElement
  * Operations under `creator.publications`.
  */
 class CreatorPublicationsResource internal constructor(private val transport: Transport) {
+    /** Operations under `creator.publications.ad_code`. */
+    val adCode: CreatorPublicationsAdCodeResource = CreatorPublicationsAdCodeResource(transport)
+
     /**
      * The creator's submitted publications with their views.
      *
@@ -54,7 +58,7 @@ class CreatorPublicationsResource internal constructor(private val transport: Tr
     suspend fun submit(
         options: RequestOptions = RequestOptions.Default,
         block: CreatorPublicationsSubmitParams.() -> Unit,
-    ): CreatorPublicationRow = transport.execute(Operations.CREATOR_PUBLICATIONS_SUBMIT, emptyList(), CreatorPublicationsSubmitParams().apply(block), options)
+    ): CreatorPublicationsSubmitResult = transport.execute(Operations.CREATOR_PUBLICATIONS_SUBMIT, emptyList(), CreatorPublicationsSubmitParams().apply(block), options)
 
     /**
      * One of the creator's publications with its view history.
@@ -81,5 +85,5 @@ class CreatorPublicationsResource internal constructor(private val transport: Tr
         id: String,
         options: RequestOptions = RequestOptions.Default,
         block: CreatorPublicationsUpdateParams.() -> Unit = {},
-    ): CreatorPublicationRow = transport.execute(Operations.CREATOR_PUBLICATIONS_UPDATE, listOf(id), CreatorPublicationsUpdateParams().apply(block), options)
+    ): CreatorPublicationsUpdateResult = transport.execute(Operations.CREATOR_PUBLICATIONS_UPDATE, listOf(id), CreatorPublicationsUpdateParams().apply(block), options)
 }

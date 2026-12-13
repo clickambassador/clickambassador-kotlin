@@ -20,6 +20,9 @@ class OrganizationResource internal constructor(private val transport: Transport
     /** Operations under `organization.campaign_defaults`. */
     val campaignDefaults: OrganizationCampaignDefaultsResource = OrganizationCampaignDefaultsResource(transport)
 
+    /** Operations under `organization.ai_key`. */
+    val aiKey: OrganizationAiKeyResource = OrganizationAiKeyResource(transport)
+
     /**
      * The token's organization.
      *

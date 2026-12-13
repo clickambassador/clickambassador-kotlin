@@ -8,7 +8,7 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
 
 @Serializable
-data class CreatorPublicationRow(
+data class CreatorPublicationsUpdateResult(
     /**
      * Format: uuid.
      */
@@ -60,4 +60,14 @@ data class CreatorPublicationRow(
      */
     val lastSyncedAt: String? = null,
     val syncError: String? = null,
+    val angle: String? = null,
+    val adCode: String? = null,
+    /**
+     * Format: date-time.
+     */
+    val adCodeAt: String? = null,
+    /**
+     * Set when this is the same video as an earlier publication: it then waits for the brand's review and earns nothing meanwhile Format: uuid.
+     */
+    val duplicateOfId: String? = null,
 )

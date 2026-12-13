@@ -29,6 +29,16 @@ class PublicationsListParams : Params() {
      */
     var platform: String by query("platform")
 
+    /**
+     * Library only: one creator's clips Format: uuid.
+     */
+    var creatorId: String by query("creatorId")
+
+    /**
+     * Library only: clips that take this one of the brief's angles
+     */
+    var angle: String by query("angle")
+
     var minViews: Long by query("minViews")
 
     /**

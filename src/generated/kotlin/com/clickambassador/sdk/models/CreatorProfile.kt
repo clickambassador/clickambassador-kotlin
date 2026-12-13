@@ -65,6 +65,10 @@ data class CreatorProfile(
          */
         val countries: Map<String, Long>? = null,
         /**
+         * Present when the figures were read from that platform's own analytics of the creator's connected account; absent: stated by the creator Always "youtube".
+         */
+        val verified: String? = null,
+        /**
          * The largest age group One of: 13-17, 18-24, 25-34, 35-44, 45+.
          */
         val ageGroup: String? = null,
