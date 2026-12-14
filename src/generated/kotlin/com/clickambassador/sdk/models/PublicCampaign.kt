@@ -73,6 +73,10 @@ data class PublicCampaign(
      */
     val stats: PublicCampaign.Stats? = null,
     /**
+     * False: the business keeps the campaign out of lists and search; it opens by its id only
+     */
+    val listed: Boolean,
+    /**
      * The translation applied to `name`, `description`, `presentation.highlights` and `presentation.faq` (see the `locale` query parameter); null: as the business first wrote them
      */
     val locale: String? = null,
@@ -203,8 +207,8 @@ data class PublicCampaign(
     ) {
         @Serializable
         data class Change(
-            val from: JsonElement,
-            val to: JsonElement,
+            val from: JsonElement? = null,
+            val to: JsonElement? = null,
         )
     }
 
@@ -218,6 +222,14 @@ data class PublicCampaign(
          * The language the listing's own text is written in
          */
         val language: String,
+        /**
+         * The listing's title on cards and the campaign page, in place of the campaign name
+         */
+        val headline: String? = null,
+        /**
+         * The listing's description on cards and the campaign page, in place of the campaign description
+         */
+        val summary: String? = null,
         /**
          * The listing's text in other languages, keyed by locale (`es`, `pt-BR`): `headline`, `summary`, `highlights`, `faq`, written by the business. The public listing picks one from the visitor's browser languages, the creator workspace from the creator's languages; nothing is translated by machine
          */

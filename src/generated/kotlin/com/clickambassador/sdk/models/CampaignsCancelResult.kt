@@ -36,6 +36,7 @@ data class CampaignsCancelResult(
      * One of: public, application, invite_only.
      */
     val accessMode: String,
+    val listed: Boolean,
     /**
      * Format: date-time.
      */
@@ -46,13 +47,22 @@ data class CampaignsCancelResult(
     val endsAt: String? = null,
     val platforms: List<String>,
     val industry: String? = null,
-    val eligibility: Map<String, JsonElement>,
     /**
-     * Compensation and program settings. A connected program's credentials are reduced to their kind; secrets never leave the server
+     * Who may join. Every field is optional; an empty object lets anyone in
      */
-    val config: Map<String, JsonElement>,
-    val brief: Map<String, JsonElement>,
-    val presentation: Map<String, JsonElement>,
+    val eligibility: CampaignsCancelResult.Eligibility,
+    /**
+     * Compensation and program settings, by campaign type. A connected program's credentials are reduced to their kind; secrets never leave the server
+     */
+    val config: JsonElement,
+    /**
+     * The creative brief creators work from. Publishing needs `objective`
+     */
+    val brief: CampaignsCancelResult.Brief,
+    /**
+     * The listing: cover, gallery, highlights, FAQ, application questions and perks (campaigns.listing.update)
+     */
+    val presentation: CampaignsCancelResult.Presentation,
     val currency: String,
     val budgetCents: Long,
     val earnedCents: Long,
@@ -85,6 +95,207 @@ data class CampaignsCancelResult(
     val refund: CampaignsCancelResult.Refund? = null,
 ) {
     /**
+     * Who may join. Every field is optional; an empty object lets anyone in
+     */
+    @Serializable
+    data class Eligibility(
+        /**
+         * ISO 3166-1 alpha-2 codes creators must be in; empty means worldwide
+         */
+        val countries: List<String>? = null,
+        /**
+         * Platforms a creator needs a connected account on; empty means the campaign's platforms
+         */
+        val platforms: List<String>? = null,
+        /**
+         * Followers needed on one connected account; 0, null or absent means no minimum
+         */
+        val minFollowers: Long? = null,
+        /**
+         * Category slugs from public.categories.list the creator must work in; empty means any
+         */
+        val categories: List<String>? = null,
+        /**
+         * Only creators with a verified social account
+         */
+        val requireVerifiedAccount: Boolean? = null,
+        /**
+         * Public campaigns: hold joiners until a member approves them
+         */
+        val requireApproval: Boolean? = null,
+        /**
+         * Application campaigns: accept eligible applicants without review
+         */
+        val autoApprove: Boolean? = null,
+        /**
+         * The most creators the campaign holds at once (accepted or suspended). A creator who would get in while it is full is `waitlisted`, and the one waiting longest takes the next seat that frees; null or absent: no limit
+         */
+        val maxActiveCreators: Long? = null,
+    )
+
+    /**
+     * The creative brief creators work from. Publishing needs `objective`
+     */
+    @Serializable
+    data class Brief(
+        /**
+         * Required to publish. What the content should achieve
+         */
+        val objective: String? = null,
+        /**
+         * Key points to get across
+         */
+        val messaging: String? = null,
+        /**
+         * Accounts or names every publication must mention
+         */
+        val requiredMentions: List<String>? = null,
+        /**
+         * Names that must be said out loud in the video, checked against what is heard in a draft
+         */
+        val spokenMentions: List<String>? = null,
+        /**
+         * Hashtags every publication must carry
+         */
+        val hashtags: List<String>? = null,
+        /**
+         * Things creators must not say
+         */
+        val prohibitedClaims: List<String>? = null,
+        /**
+         * Content angles creators pick from when they send a draft or a clip, each with its own hooks, beats, examples and optionally its own rate. A plain string is an angle of that name and nothing more
+         */
+        val angles: List<JsonElement>? = null,
+        /**
+         * How long a clip should be, like 15 to 45 seconds
+         */
+        val lengthGuidance: String? = null,
+        /**
+         * Shortest clip accepted, in seconds; drafts are checked against it
+         */
+        val minSeconds: Long? = null,
+        /**
+         * Longest clip accepted, in seconds; drafts are checked against it
+         */
+        val maxSeconds: Long? = null,
+        /**
+         * The frame a clip must have; drafts are checked against it One of: 9:16, 16:9, 1:1, 4:5.
+         */
+        val aspectRatio: String? = null,
+        /**
+         * Captions, format, watermark and similar rules
+         */
+        val editingRequirements: String? = null,
+        /**
+         * A note per platform, keyed by platform name
+         */
+        val platformNotes: Map<String, String>? = null,
+        /**
+         * The ad disclosure creators must use, like #ad
+         */
+        val disclosure: String? = null,
+        /**
+         * How and when to post
+         */
+        val publicationInstructions: String? = null,
+        /**
+         * Links to content that shows the style wanted
+         */
+        val exampleUrls: List<String>? = null,
+    )
+
+    /**
+     * The listing: cover, gallery, highlights, FAQ, application questions and perks (campaigns.listing.update)
+     */
+    @Serializable
+    data class Presentation(
+        val sections: CampaignsCancelResult.Presentation.Sections? = null,
+        /**
+         * The language the listing's own text is written in
+         */
+        val language: String? = null,
+        /**
+         * The listing's title on cards and the campaign page, in place of the campaign name
+         */
+        val headline: String? = null,
+        /**
+         * The listing's description on cards and the campaign page, in place of the campaign description
+         */
+        val summary: String? = null,
+        /**
+         * The listing's text in other languages, keyed by locale (`es`, `pt-BR`): `headline`, `summary`, `highlights`, `faq`, written by the business. The public listing picks one from the visitor's browser languages, the creator workspace from the creator's languages; nothing is translated by machine
+         */
+        val translations: Map<String, CampaignsCancelResult.Presentation.Translation>? = null,
+        /**
+         * Format: uri.
+         */
+        val coverUrl: String? = null,
+        /**
+         * Pictures and videos of the listing. Each is an image address, or {url, type, caption}: an address you host or the `url` assets.upload_url returned; a video is an uploaded file or a YouTube or TikTok link
+         */
+        val gallery: List<JsonElement>? = null,
+        /**
+         * Counts the listing shows, computed from records: creators (accepted creators), clips (verified publications), paid (paid out to creators). Each appears once it is above zero
+         */
+        val liveStats: List<String>? = null,
+        val highlights: List<String>? = null,
+        val faq: List<CampaignsCancelResult.Presentation.Faq>? = null,
+        val questions: List<CampaignsCancelResult.Presentation.Question>? = null,
+        val welcomeMessage: String? = null,
+        val perks: List<String>? = null,
+    ) {
+        @Serializable
+        data class Sections(
+            /**
+             * Sections in the order the listing shows them; ones left out follow in the usual order
+             */
+            val order: List<String>? = null,
+            /**
+             * Sections the listing leaves out. `pay`, `brief` and `eligibility` are always shown. `clips`: example clips, the campaign's most viewed verified clips of creators who agreed to be shown
+             */
+            val hidden: List<String>? = null,
+        )
+
+        @Serializable
+        data class Translation(
+            /**
+             * The listing's title, in place of the campaign name
+             */
+            val headline: String? = null,
+            /**
+             * In place of the campaign description
+             */
+            val summary: String? = null,
+            val highlights: List<String>? = null,
+            val faq: List<CampaignsCancelResult.Presentation.Translation.Faq>? = null,
+        ) {
+            @Serializable
+            data class Faq(
+                val question: String,
+                val answer: String,
+            )
+        }
+
+        @Serializable
+        data class Faq(
+            val question: String,
+            val answer: String,
+        )
+
+        @Serializable
+        data class Question(
+            val id: String,
+            val label: String,
+            /**
+             * One of: short_text, long_text, single_choice, link, file.
+             */
+            val type: String,
+            val options: List<String>? = null,
+            val required: Boolean? = null,
+        )
+    }
+
+    /**
      * Present when `refund` was true
      */
     @Serializable
@@ -102,8 +313,28 @@ data class CampaignsCancelResult(
          */
         val reservedCents: Long,
         /**
+         * What the payment provider answered for each payment refunded: its refund id and status. Absent in a dry run and when the refund could not be sent; empty for test money
+         */
+        val refunds: List<CampaignsCancelResult.Refund.RefundItem>? = null,
+        /**
          * The campaign is cancelled but the refund could not be sent now; it is retried by itself
          */
         val error: String? = null,
-    )
+    ) {
+        @Serializable
+        data class RefundItem(
+            /**
+             * The provider's id of the refund (Stripe: re_...)
+             */
+            val providerRefundId: String,
+            /**
+             * As the provider reported it when the refund was made: Stripe says `pending`, `succeeded`, `requires_action`, `failed` or `canceled`. It is not updated afterwards
+             */
+            val status: String? = null,
+            /**
+             * Integer cents sent back to that payment
+             */
+            val amountCents: Long,
+        )
+    }
 }

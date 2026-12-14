@@ -46,7 +46,7 @@ class CampaignsTermsUpdateParams : Params() {
          */
         val cpmCentsByCountry: Map<String, Long>? = null,
         /**
-         * Which country cpmCentsByCountry reads. `profile` (the default): the country on the creator's profile. `audience`: the country most of the creator's viewers are in, where a connected account's own analytics say so (audience `verified`); a creator without verified audience figures is paid the platform or base rate, never a country rate on their own word One of: profile, audience.
+         * Which country cpmCentsByCountry reads. `profile` (the default): the country on the creator's profile. `audience`: the country most of the creator's viewers are in, where the platform's own analytics said so (audience `verified`; no longer read, so no creator can newly get it); a creator without verified audience figures is paid the platform or base rate, never a country rate on their own word One of: profile, audience.
          */
         val countryRateBasis: String? = null,
         /**
@@ -152,7 +152,7 @@ class CampaignsTermsUpdateParams : Params() {
                 val minFollowers: Long? = null,
                 val maxFollowers: Long? = null,
                 /**
-                 * Whether the creator's audience figures were read from a platform's own analytics
+                 * Whether the creator's audience figures were read from a platform's own analytics. Platform analytics are no longer read, so no creator can newly get this: only figures read from a YouTube channel earlier carry it
                  */
                 val verifiedAudience: Boolean? = null,
                 /**

@@ -13,4 +13,24 @@ data class CampaignsRefundResult(
      * Integer cents
      */
     val refundedCents: Long,
-)
+    /**
+     * One entry per card or bank payment refunded at the payment provider, newest payment first. Empty for test money and when nothing was sent
+     */
+    val refunds: List<CampaignsRefundResult.Refund>,
+) {
+    @Serializable
+    data class Refund(
+        /**
+         * The provider's id of the refund (Stripe: re_...)
+         */
+        val providerRefundId: String,
+        /**
+         * As the provider reported it when the refund was made: Stripe says `pending`, `succeeded`, `requires_action`, `failed` or `canceled`. It is not updated afterwards
+         */
+        val status: String? = null,
+        /**
+         * Integer cents sent back to that payment
+         */
+        val amountCents: Long,
+    )
+}

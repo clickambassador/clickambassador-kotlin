@@ -18,6 +18,16 @@ class CampaignsListingUpdateParams : Params() {
     var language: String by body("language")
 
     /**
+     * The listing's title on cards and the campaign page, in place of the campaign name
+     */
+    var headline: String by body("headline")
+
+    /**
+     * The listing's description on cards and the campaign page, in place of the campaign description
+     */
+    var summary: String by body("summary")
+
+    /**
      * The listing's text in other languages, keyed by locale (`es`, `pt-BR`): `headline`, `summary`, `highlights`, `faq`, written by the business. The public listing picks one from the visitor's browser languages, the creator workspace from the creator's languages; nothing is translated by machine
      */
     var translations: Map<String, CampaignsListingUpdateParams.Translation> by body("translations")

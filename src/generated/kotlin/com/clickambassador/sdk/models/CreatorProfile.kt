@@ -69,7 +69,7 @@ data class CreatorProfile(
          */
         val countries: Map<String, Long>? = null,
         /**
-         * Present when the figures were read from that platform's own analytics of the creator's connected account; absent: stated by the creator Always "youtube".
+         * Present on figures read from the creator's YouTube channel analytics earlier (no longer done, so never newly set); absent: stated by the creator Always "youtube".
          */
         val verified: String? = null,
         /**

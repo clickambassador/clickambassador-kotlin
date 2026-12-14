@@ -23,9 +23,14 @@ class CampaignsCreateParams : Params() {
     var brandId: String? by body("brandId")
 
     /**
-     * One of: public, application, invite_only.
+     * Who may join. After publishing it can only be tightened: public to application or invite_only, application to invite_only One of: public, application, invite_only.
      */
     var accessMode: String by body("accessMode")
+
+    /**
+     * Default true. False keeps the campaign out of the marketplace, search, recommendations, the company page and the sitemap, while it runs as before: its address and invite links still open it, and linked campaigns still enter creators in it. A referral program that is part of a listed clipping campaign (campaigns.referral.link) is never listed on its own, whatever this says: it is shown inside that campaign
+     */
+    var listed: Boolean by body("listed")
 
     /**
      * Format: date-time.
