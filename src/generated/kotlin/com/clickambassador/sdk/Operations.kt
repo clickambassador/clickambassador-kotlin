@@ -172,9 +172,6 @@ import com.clickambassador.sdk.models.SandboxPublicationsSubmitResult
 import com.clickambassador.sdk.models.SavedReply
 import com.clickambassador.sdk.models.SavedSearch
 import com.clickambassador.sdk.models.SavedSearchesDeleteResult
-import com.clickambassador.sdk.models.SocialAccountsConnectStartResult
-import com.clickambassador.sdk.models.SocialAccountsMessageCodeConfirmResult
-import com.clickambassador.sdk.models.SocialAccountsMessageCodeSendResult
 import com.clickambassador.sdk.models.SocialAccountsRemoveResult
 import com.clickambassador.sdk.models.SocialAccountsVerificationCheckResult
 import com.clickambassador.sdk.models.SocialAccountsVerificationStartResult
@@ -974,7 +971,7 @@ object Operations {
             scopes = listOf("analytics:read"), pathParams = listOf("dataset"), queryParams = emptyList(), pageParam = null,
         )
 
-    /** Export datasets as download links, or push them to the organization's bucket now. */
+    /** Export datasets as download links, or push them to the organization's bucket or BigQuery dataset now. */
     val EXPORTS_CREATE: Operation<ExportResult> =
         Operation(
             "exports.create", "POST", "/api/v1/exports", serializer(),
@@ -996,6 +993,24 @@ object Operations {
     val EXPORTS_BUCKET_REMOVE: Operation<ReportingSettings> =
         Operation(
             "exports.bucket.remove", "DELETE", "/api/v1/exports/bucket", serializer(),
+            unwrap = true, mutates = true, idempotent = true, destructive = true, moneyMovement = false,
+            dryRun = true, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("organization:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Save the organization's BigQuery dataset for the weekly data load. */
+    val EXPORTS_BIGQUERY_SET: Operation<ReportingSettings> =
+        Operation(
+            "exports.bigquery.set", "PUT", "/api/v1/exports/bigquery", serializer(),
+            unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("organization:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Forget the organization's BigQuery dataset and stop the weekly load. */
+    val EXPORTS_BIGQUERY_REMOVE: Operation<ReportingSettings> =
+        Operation(
+            "exports.bigquery.remove", "DELETE", "/api/v1/exports/bigquery", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = true, moneyMovement = false,
             dryRun = true, public = false, hasBody = false, csv = false, audience = "business",
             scopes = listOf("organization:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
@@ -1708,7 +1723,7 @@ object Operations {
         Operation(
             "organization.verification.start", "POST", "/api/v1/organization/verification", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = true, public = false, hasBody = false, csv = false, audience = "business",
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
             scopes = listOf("organization:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
         )
 
@@ -1926,33 +1941,6 @@ object Operations {
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
             dryRun = false, public = false, hasBody = false, csv = false, audience = "creator",
             scopes = listOf("profile:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
-        )
-
-    /** Send a code to the account as a direct message. */
-    val SOCIAL_ACCOUNTS_MESSAGE_CODE_SEND: Operation<SocialAccountsMessageCodeSendResult> =
-        Operation(
-            "social_accounts.message_code.send", "POST", "/api/v1/creator/social-accounts/{id}/message-code", serializer(),
-            unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = false, csv = false, audience = "creator",
-            scopes = listOf("profile:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
-        )
-
-    /** Confirm the code received by direct message. */
-    val SOCIAL_ACCOUNTS_MESSAGE_CODE_CONFIRM: Operation<SocialAccountsMessageCodeConfirmResult> =
-        Operation(
-            "social_accounts.message_code.confirm", "POST", "/api/v1/creator/social-accounts/{id}/message-code/confirm", serializer(),
-            unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "creator",
-            scopes = listOf("profile:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
-        )
-
-    /** Start connecting an account by signing in with the platform. */
-    val SOCIAL_ACCOUNTS_CONNECT_START: Operation<SocialAccountsConnectStartResult> =
-        Operation(
-            "social_accounts.connect.start", "POST", "/api/v1/creator/social-accounts/connect", serializer(),
-            unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "creator",
-            scopes = listOf("profile:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
         )
 
     /** The creator's reusable application answers. */
@@ -2812,6 +2800,8 @@ object Operations {
             EXPORTS_CREATE,
             EXPORTS_BUCKET_SET,
             EXPORTS_BUCKET_REMOVE,
+            EXPORTS_BIGQUERY_SET,
+            EXPORTS_BIGQUERY_REMOVE,
             CREATORS_SEARCH,
             CREATORS_GET,
             CREATORS_NOTES_UPDATE,
@@ -2915,9 +2905,6 @@ object Operations {
             SOCIAL_ACCOUNTS_REMOVE,
             SOCIAL_ACCOUNTS_VERIFICATION_START,
             SOCIAL_ACCOUNTS_VERIFICATION_CHECK,
-            SOCIAL_ACCOUNTS_MESSAGE_CODE_SEND,
-            SOCIAL_ACCOUNTS_MESSAGE_CODE_CONFIRM,
-            SOCIAL_ACCOUNTS_CONNECT_START,
             SAVED_ANSWERS_LIST,
             SAVED_ANSWERS_CREATE,
             SAVED_ANSWERS_UPDATE,

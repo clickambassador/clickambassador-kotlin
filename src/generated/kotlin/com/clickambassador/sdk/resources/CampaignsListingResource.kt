@@ -30,7 +30,7 @@ class CampaignsListingResource internal constructor(private val transport: Trans
     /**
      * Replace a campaign's listing.
      *
-     * Replaces the whole listing with what is sent (read it first with campaigns.listing.get and send it back changed). Images are given as https addresses: cover and up to 8 gallery images. Allowed in every status except archived, also while the campaign runs; it never changes the terms creators agreed to. Free.
+     * Replaces the whole listing with what is sent (read it first with campaigns.listing.get and send it back changed). `headline` and `summary` are shown on the card and the campaign page in place of the campaign's name and description. Images are given as https addresses: cover and up to 8 gallery images. Allowed in every status except archived, also while the campaign runs; it never changes the terms creators agreed to. Free.
      *
      * Operation `campaigns.listing.update`; audience business; scopes campaigns:write.
      * Flags: mutates, idempotent, dryRun.

@@ -26,7 +26,7 @@ data class CampaignDiff(
     @Serializable
     data class Change(
         /**
-         * `name`, or `config.cpmCents` for a field of an object
+         * `name`, or `config.cpmCents` for a field of an object; deeper with `partial`, like `config.cpmCentsByPlatform.tiktok`
          */
         val path: String,
         /**

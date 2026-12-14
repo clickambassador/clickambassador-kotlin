@@ -34,19 +34,11 @@ data class CreatorSocialAccount(
      */
     val verificationCode: String? = null,
     /**
-     * A proof by code lasts 90 days: after this the account is unverified until proven again. Null for sign-in and unverified accounts Format: date-time.
+     * A proof by code lasts 90 days: after this the account is unverified until proven again. Null for unverified accounts Format: date-time.
      */
     val verifyAgainBy: String? = null,
-    /**
-     * When a code was last sent to the account by direct message; null when none is waiting Format: date-time.
-     */
-    val messageCodeSentAt: String? = null,
     /**
      * Format: date-time.
      */
     val createdAt: String,
-    /**
-     * The creator signed in with the platform, so its own numbers can be read
-     */
-    val oauthConnected: Boolean,
 )

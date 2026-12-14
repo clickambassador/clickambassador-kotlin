@@ -7,16 +7,16 @@ import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.JsonElement
 
 /**
- * Input of `exports.create`: Export datasets as download links, or push them to the organization's bucket now.
+ * Input of `exports.create`: Export datasets as download links, or push them to the organization's bucket or BigQuery dataset now.
  */
 class ExportsCreateParams : Params() {
     /**
-     * For `link`; a bucket push always writes all four
+     * For `link`; a bucket push always writes all four, a BigQuery load every one that has rows
      */
     var datasets: List<String> by body("datasets")
 
     /**
-     * One of: link, bucket.
+     * One of: link, bucket, bigquery.
      */
     var destination: String by body("destination")
 }

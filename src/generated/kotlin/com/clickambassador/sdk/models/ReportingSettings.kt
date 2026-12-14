@@ -21,6 +21,10 @@ data class ReportingSettings(
      * The organization's own bucket for the weekly data push; null when none. The secret key is never returned
      */
     val exportBucket: ReportingSettings.ExportBucket? = null,
+    /**
+     * The organization's BigQuery dataset for the weekly load; null when none. The service account's key is never returned
+     */
+    val exportBigquery: ReportingSettings.ExportBigquery? = null,
 ) {
     @Serializable
     data class Report(
@@ -64,6 +68,24 @@ data class ReportingSettings(
         val lastPushedWeek: String? = null,
         /**
          * Why the last push failed; null after a success
+         */
+        val lastError: String? = null,
+    )
+
+    @Serializable
+    data class ExportBigquery(
+        val projectId: String,
+        val dataset: String,
+        /**
+         * The service account that loads the data
+         */
+        val clientEmail: String,
+        /**
+         * The Monday of the last week loaded Format: date.
+         */
+        val lastPushedWeek: String? = null,
+        /**
+         * Why the last load failed; null after a success
          */
         val lastError: String? = null,
     )
