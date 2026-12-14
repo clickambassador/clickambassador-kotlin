@@ -38,7 +38,7 @@ data class CreatorSearchResult(
          */
         val countries: Map<String, Long>? = null,
         /**
-         * Present when the figures were read from that platform's own analytics of the creator's connected account; absent: stated by the creator Always "youtube".
+         * Present when the figures were checked: `manual` by Click Ambassador against the creator's own platform analytics, `youtube` read from YouTube channel analytics earlier. Absent on self-reported figures. One of: youtube, manual.
          */
         val verified: String? = null,
         /**

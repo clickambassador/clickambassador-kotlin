@@ -15,6 +15,14 @@ data class CampaignListing(
      */
     val language: String,
     /**
+     * The listing's title on cards and the campaign page, in place of the campaign name
+     */
+    val headline: String? = null,
+    /**
+     * The listing's description on cards and the campaign page, in place of the campaign description
+     */
+    val summary: String? = null,
+    /**
      * The listing's text in other languages, keyed by locale (`es`, `pt-BR`): `headline`, `summary`, `highlights`, `faq`, written by the business. The public listing picks one from the visitor's browser languages, the creator workspace from the creator's languages; nothing is translated by machine
      */
     val translations: Map<String, CampaignListing.Translation>,

@@ -20,9 +20,14 @@ class CampaignsDiffParams : Params() {
     var brandId: String? by body("brandId")
 
     /**
-     * One of: public, application, invite_only.
+     * Who may join. After publishing it can only be tightened: public to application or invite_only, application to invite_only One of: public, application, invite_only.
      */
     var accessMode: String by body("accessMode")
+
+    /**
+     * Default true. False keeps the campaign out of the marketplace, search, recommendations, the company page and the sitemap, while it runs as before: its address and invite links still open it, and linked campaigns still enter creators in it. A referral program that is part of a listed clipping campaign (campaigns.referral.link) is never listed on its own, whatever this says: it is shown inside that campaign
+     */
+    var listed: Boolean by body("listed")
 
     /**
      * Format: date-time.
@@ -64,9 +69,14 @@ class CampaignsDiffParams : Params() {
     var budgetCents: Long by body("budgetCents")
 
     /**
-     * The whole listing, as campaigns.listing.update takes it
+     * The whole listing, as campaigns.listing.update takes it; with `partial`, the fields of it to compare
      */
     var listing: CampaignsDiffParams.Listing by body("listing")
+
+    /**
+     * Compare only the fields present in the document, at every depth of `config`, `eligibility`, `brief` and `listing`
+     */
+    var partial: Boolean by body("partial")
 
     /**
      * Who may join. Every field is optional; an empty object lets anyone in
@@ -179,7 +189,7 @@ class CampaignsDiffParams : Params() {
     )
 
     /**
-     * The whole listing, as campaigns.listing.update takes it
+     * The whole listing, as campaigns.listing.update takes it; with `partial`, the fields of it to compare
      */
     @Serializable
     data class Listing(
@@ -188,6 +198,14 @@ class CampaignsDiffParams : Params() {
          * The language the listing's own text is written in
          */
         val language: String? = null,
+        /**
+         * The listing's title on cards and the campaign page, in place of the campaign name
+         */
+        val headline: String? = null,
+        /**
+         * The listing's description on cards and the campaign page, in place of the campaign description
+         */
+        val summary: String? = null,
         /**
          * The listing's text in other languages, keyed by locale (`es`, `pt-BR`): `headline`, `summary`, `highlights`, `faq`, written by the business. The public listing picks one from the visitor's browser languages, the creator workspace from the creator's languages; nothing is translated by machine
          */

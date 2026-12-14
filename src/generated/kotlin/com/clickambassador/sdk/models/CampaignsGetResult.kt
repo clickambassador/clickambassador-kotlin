@@ -10,6 +10,10 @@ import kotlinx.serialization.json.JsonElement
 @Serializable
 data class CampaignsGetResult(
     val campaign: Campaign,
+    /**
+     * On an ambassador campaign: the listed clipping campaign that enters its creators in this program (campaigns.referral.link). While set, the marketplace shows this program inside that campaign and not as its own card; its address still opens. Null otherwise Format: uuid.
+     */
+    val partOf: String? = null,
     val brand: Brand? = null,
     val budget: CampaignsGetResult.Budget,
     /**

@@ -17,6 +17,10 @@ data class ExportResult(
      * For `bucket`
      */
     val pushed: ExportResult.Pushed? = null,
+    /**
+     * For `bigquery`
+     */
+    val loaded: ExportResult.Loaded? = null,
 ) {
     @Serializable
     data class File(
@@ -45,4 +49,33 @@ data class ExportResult(
          */
         val keys: List<String>,
     )
+
+    /**
+     * For `bigquery`
+     */
+    @Serializable
+    data class Loaded(
+        val projectId: String,
+        val dataset: String,
+        /**
+         * One per dataset that has rows; a dataset without rows is not loaded
+         */
+        val tables: List<ExportResult.Loaded.Table>,
+    ) {
+        @Serializable
+        data class Table(
+            /**
+             * One of: publications, earnings, participations, conversions.
+             */
+            val table: String,
+            /**
+             * The BigQuery load job
+             */
+            val jobId: String,
+            /**
+             * The job's state when read once after it was started: PENDING, RUNNING or DONE
+             */
+            val state: String,
+        )
+    }
 }

@@ -30,7 +30,7 @@ class ParticipationsResource internal constructor(private val transport: Transpo
     /**
      * List a campaign's participants and applications.
      *
-     * Everyone who joined, applied to or was invited into one campaign, with the creator's public identity. Filter by status (`applied` and `pending_approval` are the ones waiting for a decision; `waitlisted` ones are accepted and waiting for a seat under eligibility.maxActiveCreators) and by `shortlisted`. Each row carries a `score`, 0 to 100, computed when read from records only (verified audience 20, verified views 25, approval rate 25, completed campaigns 15, a category the campaign asks for 15), with its parts; `sort=score` puts the strongest first. Reads only.
+     * Everyone who joined, applied to or was invited into one campaign, with the creator's public identity. Filter by status (`applied` and `pending_approval` are the ones waiting for a decision; `waitlisted` ones are accepted and waiting for a seat under eligibility.maxActiveCreators) and by `shortlisted`. Each row carries a `score`, 0 to 100, computed when read from records only (verified audience 20, which no creator can newly earn: platform analytics are no longer read; verified views 25, approval rate 25, completed campaigns 15, a category the campaign asks for 15), with its parts; `sort=score` puts the strongest first. Reads only.
      *
      * Operation `participations.list`; audience business; scopes participations:read.
      * Flags: idempotent.
@@ -43,7 +43,7 @@ class ParticipationsResource internal constructor(private val transport: Transpo
     /**
      * List a campaign's participants and applications.
      *
-     * Everyone who joined, applied to or was invited into one campaign, with the creator's public identity. Filter by status (`applied` and `pending_approval` are the ones waiting for a decision; `waitlisted` ones are accepted and waiting for a seat under eligibility.maxActiveCreators) and by `shortlisted`. Each row carries a `score`, 0 to 100, computed when read from records only (verified audience 20, verified views 25, approval rate 25, completed campaigns 15, a category the campaign asks for 15), with its parts; `sort=score` puts the strongest first. Reads only.
+     * Everyone who joined, applied to or was invited into one campaign, with the creator's public identity. Filter by status (`applied` and `pending_approval` are the ones waiting for a decision; `waitlisted` ones are accepted and waiting for a seat under eligibility.maxActiveCreators) and by `shortlisted`. Each row carries a `score`, 0 to 100, computed when read from records only (verified audience 20, which no creator can newly earn: platform analytics are no longer read; verified views 25, approval rate 25, completed campaigns 15, a category the campaign asks for 15), with its parts; `sort=score` puts the strongest first. Reads only.
      *
      * Operation `participations.list`; audience business; scopes participations:read.
      * Flags: idempotent.

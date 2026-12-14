@@ -21,7 +21,7 @@ data class CampaignTermsVersion(
     /**
      * The whole campaign config as of this version
      */
-    val config: Map<String, JsonElement>,
+    val config: JsonElement,
     /**
      * `initial`: the terms the campaign was published with. `edit`: changed while nobody had joined. `raise`: better for creators, in force at once. `cut`: in force after its notice period One of: initial, edit, raise, cut.
      */

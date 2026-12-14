@@ -36,7 +36,7 @@ data class CreatorParticipation(
     /**
      * Terms agreed with this creator that replace the campaign's, when the business set any
      */
-    val compensationOverride: JsonElement,
+    val compensationOverride: JsonElement? = null,
     val referralParticipantId: String? = null,
     val referralCode: String? = null,
     val referralUrl: String? = null,
