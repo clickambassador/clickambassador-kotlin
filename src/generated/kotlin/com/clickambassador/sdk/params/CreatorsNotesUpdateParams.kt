@@ -17,4 +17,14 @@ class CreatorsNotesUpdateParams : Params() {
     var source: String? by body("source")
 
     var preferredCompensation: String? by body("preferredCompensation")
+
+    /**
+     * A member of the organization (members.list); null: nobody Format: uuid.
+     */
+    var ownerUserId: String? by body("ownerUserId")
+
+    /**
+     * By field id; only the ids sent change, null clears one. A number field takes a number, a date field YYYY-MM-DD
+     */
+    var customFields: Map<String, String> by body("customFields")
 }

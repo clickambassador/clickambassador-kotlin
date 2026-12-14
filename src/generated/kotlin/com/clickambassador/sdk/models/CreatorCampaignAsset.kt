@@ -22,4 +22,12 @@ data class CreatorCampaignAsset(
     val access: String,
     val usageNotes: String? = null,
     val canDownload: Boolean,
+    /**
+     * The angle whose kit it belongs to; null: for every angle
+     */
+    val angleId: String? = null,
+    /**
+     * The platform it is cut for; null: for any
+     */
+    val platform: String? = null,
 )

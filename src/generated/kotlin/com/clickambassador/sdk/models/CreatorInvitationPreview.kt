@@ -70,6 +70,10 @@ data class CreatorInvitationPreview(
              */
             val requiredMentions: List<String>,
             /**
+             * Names that must be said out loud in the video, checked against what is heard in a draft
+             */
+            val spokenMentions: List<String>,
+            /**
              * Hashtags every publication must carry
              */
             val hashtags: List<String>,
@@ -78,9 +82,9 @@ data class CreatorInvitationPreview(
              */
             val prohibitedClaims: List<String>,
             /**
-             * Content angles creators can pick from, like "before and after" or "day in the life"
+             * Content angles creators pick from when they send a draft or a clip, each with its own hooks, beats, examples and optionally its own rate. A plain string is an angle of that name and nothing more
              */
-            val angles: List<String>,
+            val angles: List<JsonElement>,
             /**
              * How long a clip should be, like 15 to 45 seconds
              */

@@ -7,7 +7,10 @@ import com.clickambassador.sdk.RequestOptions
 import com.clickambassador.sdk.Transport
 import com.clickambassador.sdk.models.CreatorRecord
 import com.clickambassador.sdk.models.CreatorSearchResult
+import com.clickambassador.sdk.models.CreatorsExportResult
+import com.clickambassador.sdk.models.CreatorsImportResult
 import com.clickambassador.sdk.models.CreatorsSaveResult
+import com.clickambassador.sdk.models.CreatorsSimilarResult
 import com.clickambassador.sdk.params.*
 import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.json.JsonElement
@@ -72,11 +75,49 @@ class CreatorsResource internal constructor(private val transport: Transport) {
      * Puts the creator on the organization's Saved list (created on first use) or takes them off it. Saving also starts the organization's record of the creator as a prospect. Free.
      *
      * Operation `creators.save`; audience business; scopes creators:write.
-     * Flags: mutates, idempotent.
+     * Flags: mutates, idempotent, dryRun.
      */
     suspend fun save(
         creatorId: String,
         options: RequestOptions = RequestOptions.Default,
         block: CreatorsSaveParams.() -> Unit,
     ): CreatorsSaveResult = transport.execute(Operations.CREATORS_SAVE, listOf(creatorId), CreatorsSaveParams().apply(block), options)
+
+    /**
+     * Creators like @x.
+     *
+     * Ranks the directory by likeness to one creator, named by `creatorId` or by `handle` (their username here or a social handle). `similarity` is 0 to 100, the points earned as a percent of the points possible, from what Click Ambassador holds: shared categories (30), shared platforms (15), the same follower band by their largest known count (20), the same level (10), and, only when both creators' audience figures were read from the platform's own analytics, the overlap of their audience countries (15), the same largest age group (5) and the share of women (5). A part that cannot be compared has max 0. It does not look at the content of their videos or at engagement: we hold neither. Creators with nothing in common are left out. Reads only.
+     *
+     * Operation `creators.similar`; audience business; scopes creators:read.
+     * Flags: idempotent.
+     */
+    suspend fun similar(
+        options: RequestOptions = RequestOptions.Default,
+        block: CreatorsSimilarParams.() -> Unit = {},
+    ): CreatorsSimilarResult = transport.execute(Operations.CREATORS_SIMILAR, emptyList(), CreatorsSimilarParams().apply(block), options)
+
+    /**
+     * Export the organization's creator records as CSV.
+     *
+     * Every creator the organization tracks, one row each: username, displayName, platform and handle of their largest account, pipelineStatus, tags (separated by semicolons), notes, source, preferredCompensation, owner (the member's email) and one column per custom field. The `email` column is for importing and is always empty: a creator's address is not given out. Send `Accept: text/csv` for the file itself; otherwise the text comes in `data.csv`. Reads only.
+     *
+     * Operation `creators.export`; audience business; scopes creators:read.
+     * Flags: idempotent.
+     */
+    suspend fun export(
+        options: RequestOptions = RequestOptions.Default,
+    ): CreatorsExportResult = transport.execute(Operations.CREATORS_EXPORT, emptyList(), null, options)
+
+    /**
+     * Update the organization's creator records from CSV.
+     *
+     * Takes CSV text with a header row: the columns of creators.export, any subset in any order. Each row is matched to a creator already on Click Ambassador by `platform` and `handle`, else by `username`, else by `email`; a row that matches nobody is listed in `unmatched` and nothing is created for it (no accounts, no invitations: use invitations.create with emails or handles for people who are not here yet). Empty cells change nothing; `tags` replace the creator's tags; `owner` is a member's email. Up to 2,000 rows and 900 KB per call. Private to the organization. Free.
+     *
+     * Operation `creators.import`; audience business; scopes creators:write.
+     * Flags: mutates, idempotent, dryRun.
+     */
+    suspend fun import(
+        options: RequestOptions = RequestOptions.Default,
+        block: CreatorsImportParams.() -> Unit,
+    ): CreatorsImportResult = transport.execute(Operations.CREATORS_IMPORT, emptyList(), CreatorsImportParams().apply(block), options)
 }

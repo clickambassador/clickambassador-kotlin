@@ -22,17 +22,19 @@ data class Participation(
      */
     val creatorId: String,
     /**
-     * One of: invited, applied, pending_approval, approved, active, suspended, rejected, completed, withdrawn.
+     * One of: invited, applied, pending_approval, waitlisted, approved, active, suspended, rejected, completed, withdrawn.
      */
     val status: String,
     val applicationNote: String? = null,
     val applicationAnswers: List<Participation.ApplicationAnswer>,
     val tags: List<String>,
+    val shortlisted: Boolean,
     /**
      * Format: uuid.
      */
     val invitationId: String? = null,
     val socialAccountIds: List<String>,
+    val source: String? = null,
     /**
      * Per-creator compensation terms that replace the campaign's, or null
      */
@@ -44,6 +46,10 @@ data class Participation(
      * Format: date-time.
      */
     val acceptedAt: String? = null,
+    /**
+     * Format: date-time.
+     */
+    val waitlistedAt: String? = null,
     /**
      * Format: date-time.
      */

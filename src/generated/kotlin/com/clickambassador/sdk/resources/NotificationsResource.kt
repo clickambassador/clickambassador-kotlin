@@ -34,7 +34,7 @@ class NotificationsResource internal constructor(private val transport: Transpor
      * Marks the given notifications read, or every unread business notification of the token holder when `ids` is absent. Returns how many changed. Free.
      *
      * Operation `notifications.mark_read`; audience business; scopes notifications:write.
-     * Flags: mutates, idempotent.
+     * Flags: mutates, idempotent, dryRun.
      */
     suspend fun markRead(
         options: RequestOptions = RequestOptions.Default,

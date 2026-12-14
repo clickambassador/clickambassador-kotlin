@@ -10,12 +10,32 @@ import kotlinx.serialization.json.JsonElement
  * Input of `campaigns.listing.update`: Replace a campaign's listing.
  */
 class CampaignsListingUpdateParams : Params() {
+    var sections: CampaignsListingUpdateParams.Sections by body("sections")
+
+    /**
+     * The language the listing's own text is written in
+     */
+    var language: String by body("language")
+
+    /**
+     * The listing's text in other languages, keyed by locale (`es`, `pt-BR`): `headline`, `summary`, `highlights`, `faq`, written by the business. The public listing picks one from the visitor's browser languages, the creator workspace from the creator's languages; nothing is translated by machine
+     */
+    var translations: Map<String, CampaignsListingUpdateParams.Translation> by body("translations")
+
     /**
      * Format: uri.
      */
     var coverUrl: String by body("coverUrl")
 
-    var gallery: List<String> by body("gallery")
+    /**
+     * Pictures and videos of the listing. Each is an image address, or {url, type, caption}: an address you host or the `url` assets.upload_url returned; a video is an uploaded file or a YouTube or TikTok link
+     */
+    var gallery: List<JsonElement> by body("gallery")
+
+    /**
+     * Counts the listing shows, computed from records: creators (accepted creators), clips (verified publications), paid (paid out to creators). Each appears once it is above zero
+     */
+    var liveStats: List<String> by body("liveStats")
 
     var highlights: List<String> by body("highlights")
 
@@ -26,6 +46,38 @@ class CampaignsListingUpdateParams : Params() {
     var welcomeMessage: String by body("welcomeMessage")
 
     var perks: List<String> by body("perks")
+
+    @Serializable
+    data class Sections(
+        /**
+         * Sections in the order the listing shows them; ones left out follow in the usual order
+         */
+        val order: List<String>? = null,
+        /**
+         * Sections the listing leaves out. `pay`, `brief` and `eligibility` are always shown. `clips`: example clips, the campaign's most viewed verified clips of creators who agreed to be shown
+         */
+        val hidden: List<String>? = null,
+    )
+
+    @Serializable
+    data class Translation(
+        /**
+         * The listing's title, in place of the campaign name
+         */
+        val headline: String? = null,
+        /**
+         * In place of the campaign description
+         */
+        val summary: String? = null,
+        val highlights: List<String>? = null,
+        val faq: List<CampaignsListingUpdateParams.Translation.Faq>? = null,
+    ) {
+        @Serializable
+        data class Faq(
+            val question: String,
+            val answer: String,
+        )
+    }
 
     @Serializable
     data class Faq(

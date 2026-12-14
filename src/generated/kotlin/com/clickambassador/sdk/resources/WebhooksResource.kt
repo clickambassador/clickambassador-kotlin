@@ -52,7 +52,7 @@ class WebhooksResource internal constructor(private val transport: Transport) {
      * Another https address, other event types (an empty list means all), or `enabled`: false pauses the address, true resumes it and starts its failure count again. An address is paused by itself after 25 failed attempts in a row (`disabledAt`, `disabledReason`); events that happened while it was paused are not sent later.
      *
      * Operation `webhooks.update`; audience business; scopes organization:write.
-     * Flags: mutates.
+     * Flags: mutates, dryRun.
      */
     suspend fun update(
         id: String,
@@ -66,7 +66,7 @@ class WebhooksResource internal constructor(private val transport: Transport) {
      * Removes the address; events already queued for it are dropped. 404 when it is not the organization's.
      *
      * Operation `webhooks.delete`; audience business; scopes organization:write.
-     * Flags: mutates, idempotent, destructive.
+     * Flags: mutates, idempotent, destructive, dryRun.
      */
     suspend fun delete(
         id: String,

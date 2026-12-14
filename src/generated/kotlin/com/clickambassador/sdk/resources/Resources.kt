@@ -31,6 +31,9 @@ abstract class Resources internal constructor(transport: Transport) {
     /** Operations under `participations`. */
     val participations: ParticipationsResource = ParticipationsResource(transport)
 
+    /** Operations under `rate_cards`. */
+    val rateCards: RateCardsResource = RateCardsResource(transport)
+
     /** Operations under `invitations`. */
     val invitations: InvitationsResource = InvitationsResource(transport)
 
@@ -58,6 +61,12 @@ abstract class Resources internal constructor(transport: Transport) {
     /** Operations under `analytics`. */
     val analytics: AnalyticsResource = AnalyticsResource(transport)
 
+    /** Operations under `reports`. */
+    val reports: ReportsResource = ReportsResource(transport)
+
+    /** Operations under `exports`. */
+    val exports: ExportsResource = ExportsResource(transport)
+
     /** Operations under `creators`. */
     val creators: CreatorsResource = CreatorsResource(transport)
 
@@ -69,6 +78,12 @@ abstract class Resources internal constructor(transport: Transport) {
 
     /** Operations under `saved_searches`. */
     val savedSearches: SavedSearchesResource = SavedSearchesResource(transport)
+
+    /** Operations under `creator_fields`. */
+    val creatorFields: CreatorFieldsResource = CreatorFieldsResource(transport)
+
+    /** Operations under `creator_tasks`. */
+    val creatorTasks: CreatorTasksResource = CreatorTasksResource(transport)
 
     /** Operations under `rules`. */
     val rules: RulesResource = RulesResource(transport)

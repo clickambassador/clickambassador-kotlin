@@ -6,6 +6,7 @@ import com.clickambassador.sdk.Page
 import com.clickambassador.sdk.RequestOptions
 import com.clickambassador.sdk.Transport
 import com.clickambassador.sdk.models.CampaignBudget
+import com.clickambassador.sdk.models.CampaignsBudgetLowerResult
 import com.clickambassador.sdk.params.*
 import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.json.JsonElement
@@ -17,7 +18,7 @@ class CampaignsBudgetResource internal constructor(private val transport: Transp
     /**
      * A campaign's budget position.
      *
-     * The budget, what creators have earned and been paid, what is reserved (earned, not yet paid), what is left, and how much money was actually paid in. For a draft `budgetCents` is only the plan: it can be published once `fundedCents` reaches it. `needsBudget` is false when the campaign's own referral program pays creators. Reads only.
+     * The budget, what creators have earned and been paid, what is reserved (earned, not yet paid), what is left, and how much money was actually paid in. For a draft `budgetCents` is only the plan: it can be published once `fundedCents` reaches it. `needsBudget` is false when the campaign's own referral program pays creators. `dailySpendCents` is what the campaign's ledger charged per day over the last 7 days (fees included), and `forecastExhaustedAt` when the remaining budget runs out at that pace: a projection, not a promise. Both are null with less than a day of earnings history or nothing spent in the window; the date is null too when the campaign is not active. Reads only.
      *
      * Operation `campaigns.budget.get`; audience business; scopes finance:read.
      * Flags: idempotent.
@@ -26,4 +27,18 @@ class CampaignsBudgetResource internal constructor(private val transport: Transp
         id: String,
         options: RequestOptions = RequestOptions.Default,
     ): CampaignBudget = transport.execute(Operations.CAMPAIGNS_BUDGET_GET, listOf(id), null, options)
+
+    /**
+     * Take unspent money out of a running campaign's budget.
+     *
+     * Lowers the budget of a published campaign (scheduled, active, paused or out of budget) by `amountCents` without pausing it, and sends that money back to the payments it came from, newest first. Only what is neither earned nor set aside for creators can go: asking for more answers 409 with the amount that is free. An invoiced campaign paid nothing in, so its budget only drops (`refundedCents` 0). Lowering the budget to what is already earned uses it up: the campaign then waits for funds, or ends when `config.onBudgetExhausted` is `end`. To raise the budget use campaigns.fund, which also works while the campaign runs. Each call moves money, so send an Idempotency-Key. Money returns to the business, so nothing counts against the daily spending cap. dry_run=true checks and answers what would move.
+     *
+     * Operation `campaigns.budget.lower`; audience business; scopes finance:write, money:write.
+     * Flags: mutates, moneyMovement, dryRun.
+     */
+    suspend fun lower(
+        id: String,
+        options: RequestOptions = RequestOptions.Default,
+        block: CampaignsBudgetLowerParams.() -> Unit,
+    ): CampaignsBudgetLowerResult = transport.execute(Operations.CAMPAIGNS_BUDGET_LOWER, listOf(id), CampaignsBudgetLowerParams().apply(block), options)
 }

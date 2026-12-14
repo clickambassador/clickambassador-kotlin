@@ -35,4 +35,12 @@ data class CampaignBudget(
      */
     val fundedCents: Long,
     val needsBudget: Boolean,
+    /**
+     * Average charged to the budget per day over the last 7 days; null without enough history
+     */
+    val dailySpendCents: Long? = null,
+    /**
+     * When the remaining budget runs out at dailySpendCents; null when unknown or not active Format: date-time.
+     */
+    val forecastExhaustedAt: String? = null,
 )

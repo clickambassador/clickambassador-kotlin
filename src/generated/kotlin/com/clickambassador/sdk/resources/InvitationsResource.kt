@@ -6,6 +6,7 @@ import com.clickambassador.sdk.Page
 import com.clickambassador.sdk.RequestOptions
 import com.clickambassador.sdk.Transport
 import com.clickambassador.sdk.models.Invitation
+import com.clickambassador.sdk.models.InvitationSendStats
 import com.clickambassador.sdk.models.InvitationsCreateResponse
 import com.clickambassador.sdk.params.*
 import kotlinx.coroutines.flow.Flow
@@ -46,10 +47,10 @@ class InvitationsResource internal constructor(private val transport: Transport)
     /**
      * Invite creators, an email address, or create an open link.
      *
-     * Also in bulk: a list of email addresses, one of the organization's creator lists, or the creators of another of its campaigns (`target.kind` emails, list, campaign). With `followUpDays` an unanswered invitation is sent again by itself. Invites up to 500 creators by id (each is notified), one email address (an email is sent), or makes an open link anyone can accept. Creators already invited or participating are skipped and listed in skippedCreatorIds. Free; nothing is owed until an invited creator earns.
+     * Also in bulk: a list of email addresses, one of the organization's creator lists, or the creators of another of its campaigns (`target.kind` emails, list, campaign). With `followUpDays` an unanswered invitation is sent again by itself; `steps` makes that a sequence with a message per step, and `variantB` splits the recipients evenly between two subjects or messages (counts: invitations.stats). Every step goes out as an in-app notification and an email: no platform lets us send a direct message to a social account, so there is no DM step. A sequence stops when the creator joins, declines or writes to you. Invites up to 500 creators by id (each is notified), one email address (an email is sent), or makes an open link anyone can accept. Creators already invited or participating are skipped and listed in skippedCreatorIds. Free; nothing is owed until an invited creator earns.
      *
      * Operation `invitations.create`; audience business; scopes invitations:write.
-     * Flags: mutates.
+     * Flags: mutates, dryRun.
      */
     suspend fun create(
         options: RequestOptions = RequestOptions.Default,
@@ -62,7 +63,7 @@ class InvitationsResource internal constructor(private val transport: Transport)
      * Withdraws a pending invitation: its link stops working. An invitation that was already accepted is not undone.
      *
      * Operation `invitations.revoke`; audience business; scopes invitations:write.
-     * Flags: mutates, idempotent, destructive.
+     * Flags: mutates, idempotent, destructive, dryRun.
      */
     suspend fun revoke(
         id: String,
@@ -75,11 +76,24 @@ class InvitationsResource internal constructor(private val transport: Transport)
      * Notifies the invited creator (or emails the invited address) once more and renews the invitation when it had expired. For pending or expired invitations; an accepted or revoked one answers 409. Free.
      *
      * Operation `invitations.resend`; audience business; scopes invitations:write.
-     * Flags: mutates.
+     * Flags: mutates, dryRun.
      */
     suspend fun resend(
         id: String,
         options: RequestOptions = RequestOptions.Default,
         block: InvitationsResendParams.() -> Unit = {},
     ): Invitation = transport.execute(Operations.INVITATIONS_RESEND, listOf(id), InvitationsResendParams().apply(block), options)
+
+    /**
+     * Counts per send, per variant and per step of a campaign's invitations.
+     *
+     * For each send (one invitations.create call to creators or email addresses), newest first: how many invitations each step went out for, and how many were opened and accepted at that step, per variant. Step 0 is the invitation, step n its n-th follow-up. `opened` counts invitations whose page was opened, at the step current when it first was; we do not see whether an email was opened, and a creator can join from the app without opening the page. Reads only.
+     *
+     * Operation `invitations.stats`; audience business; scopes invitations:read.
+     * Flags: idempotent.
+     */
+    suspend fun stats(
+        options: RequestOptions = RequestOptions.Default,
+        block: InvitationsStatsParams.() -> Unit,
+    ): List<InvitationSendStats> = transport.execute(Operations.INVITATIONS_STATS, emptyList(), InvitationsStatsParams().apply(block), options)
 }

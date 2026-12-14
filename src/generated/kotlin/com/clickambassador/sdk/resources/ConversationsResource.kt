@@ -38,7 +38,7 @@ class ConversationsResource internal constructor(private val transport: Transpor
      * Returns the thread between the organization and one creator about `subject` (direct when absent), creating it when it does not exist. A subject must be between this organization and this creator: a campaign the creator takes part in, an invitation or application of theirs, or an order from them. Nothing is sent and the creator sees nothing until messages.send. Free.
      *
      * Operation `conversations.start`; audience business; scopes messages:write.
-     * Flags: mutates, idempotent.
+     * Flags: mutates, idempotent, dryRun.
      */
     suspend fun start(
         options: RequestOptions = RequestOptions.Default,
@@ -65,7 +65,7 @@ class ConversationsResource internal constructor(private val transport: Transpor
      * Records that the token holder has read the thread up to now and clears its message notifications. Read state is per member: colleagues still see it unread. Free.
      *
      * Operation `conversations.mark_read`; audience business; scopes messages:write.
-     * Flags: mutates, idempotent.
+     * Flags: mutates, idempotent, dryRun.
      */
     suspend fun markRead(
         id: String,
@@ -78,7 +78,7 @@ class ConversationsResource internal constructor(private val transport: Transpor
      * With `blocked` true the creator can no longer write to the organization in any thread (they can still read what was sent), and the organization cannot write to them until it unblocks. Reversible with `blocked` false.
      *
      * Operation `conversations.block`; audience business; scopes messages:write.
-     * Flags: mutates, idempotent.
+     * Flags: mutates, idempotent, dryRun.
      */
     suspend fun block(
         id: String,
@@ -92,7 +92,7 @@ class ConversationsResource internal constructor(private val transport: Transpor
      * Flags the thread for the platform's team, who will read it. Use it for abuse, spam or attempts to move payment off the platform. The creator is not told. A new report reopens one that was resolved.
      *
      * Operation `conversations.report`; audience business; scopes messages:write.
-     * Flags: mutates, idempotent.
+     * Flags: mutates, idempotent, dryRun.
      */
     suspend fun report(
         id: String,

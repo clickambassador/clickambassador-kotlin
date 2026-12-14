@@ -32,7 +32,7 @@ class OrganizationCampaignDefaultsResource internal constructor(private val tran
      * Replaces the whole set with what is sent; a field left out is no longer a default. Affects only drafts created afterwards with useDefaults, never an existing campaign.
      *
      * Operation `organization.campaign_defaults.update`; audience business; scopes organization:write.
-     * Flags: mutates, idempotent.
+     * Flags: mutates, idempotent, dryRun.
      */
     suspend fun update(
         options: RequestOptions = RequestOptions.Default,

@@ -19,7 +19,7 @@ class AssetsResource internal constructor(private val transport: Transport) {
     /**
      * The content library and campaign assets.
      *
-     * Files and copy the organization gives creators to work with (videos, images, logos, captions), newest first. Without a filter: everything. `campaignId`: one campaign's assets. `library=true`: only assets not tied to a campaign. Reads only.
+     * Files and copy the organization gives creators to work with (videos, images, logos, captions), newest first. Without a filter: everything. `campaignId`: one campaign's assets. `library=true`: only assets not tied to a campaign. An asset with `angleId` or `platform` belongs to the kit of that angle or platform of its campaign. Reads only.
      *
      * Operation `assets.list`; audience business; scopes content:read.
      * Flags: idempotent.
@@ -32,7 +32,7 @@ class AssetsResource internal constructor(private val transport: Transport) {
     /**
      * The content library and campaign assets.
      *
-     * Files and copy the organization gives creators to work with (videos, images, logos, captions), newest first. Without a filter: everything. `campaignId`: one campaign's assets. `library=true`: only assets not tied to a campaign. Reads only.
+     * Files and copy the organization gives creators to work with (videos, images, logos, captions), newest first. Without a filter: everything. `campaignId`: one campaign's assets. `library=true`: only assets not tied to a campaign. An asset with `angleId` or `platform` belongs to the kit of that angle or platform of its campaign. Reads only.
      *
      * Operation `assets.list`; audience business; scopes content:read.
      * Flags: idempotent.
@@ -50,7 +50,7 @@ class AssetsResource internal constructor(private val transport: Transport) {
      * Adds a file or a piece of copy to the library, or to one campaign when `campaignId` is given; creators with access see it at once. The asset is linked by URL; to store the file here first, see assets.upload_url. Free.
      *
      * Operation `assets.create`; audience business; scopes content:write.
-     * Flags: mutates.
+     * Flags: mutates, dryRun.
      */
     suspend fun create(
         options: RequestOptions = RequestOptions.Default,
@@ -76,7 +76,7 @@ class AssetsResource internal constructor(private val transport: Transport) {
      * Changes the fields sent and leaves the rest. Setting `campaignId` moves the asset between the library (null) and a campaign of this organization.
      *
      * Operation `assets.update`; audience business; scopes content:write.
-     * Flags: mutates, idempotent.
+     * Flags: mutates, idempotent, dryRun.
      */
     suspend fun update(
         id: String,
@@ -90,7 +90,7 @@ class AssetsResource internal constructor(private val transport: Transport) {
      * Removes the asset from the library and from its campaign; creators can no longer open it here. The file at its address is not touched. Cannot be undone.
      *
      * Operation `assets.delete`; audience business; scopes content:write.
-     * Flags: mutates, idempotent, destructive.
+     * Flags: mutates, idempotent, destructive, dryRun.
      */
     suspend fun delete(
         id: String,

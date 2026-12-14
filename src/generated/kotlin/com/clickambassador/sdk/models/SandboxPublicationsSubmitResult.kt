@@ -58,7 +58,7 @@ data class SandboxPublicationsSubmitResult(
     val lastSyncedAt: String? = null,
     val syncError: String? = null,
     /**
-     * Which of the brief's angles the clip takes, when the creator said
+     * The id of the brief's angle the clip takes (`brief.angles\[\].id`), when the creator said, at submission or on the draft it was made from
      */
     val angle: String? = null,
     /**
@@ -70,7 +70,29 @@ data class SandboxPublicationsSubmitResult(
      */
     val adCodeAt: String? = null,
     /**
+     * When the platform stops honouring the ad code, where the creator said Format: date-time.
+     */
+    val adCodeExpiresAt: String? = null,
+    /**
+     * When a member marked the ad code as put into an ad (publications.ad_code.mark_used) Format: date-time.
+     */
+    val adCodeUsedAt: String? = null,
+    /**
+     * When the creator was reminded that the clip has no ad code yet; sent once Format: date-time.
+     */
+    val adCodeRemindedAt: String? = null,
+    /**
+     * The hook of that angle's library the clip opens with, when the creator said
+     */
+    val hook: String? = null,
+    val approvedViews: Long? = null,
+    val termsVersion: Long? = null,
+    /**
      * The earlier publication this is the same video as (by the same creator on another account, or by another creator in the campaign). The first post of a video counts; a later one waits in `pending_verification` with a `duplicate_clip` fraud alert until a reviewer decides. Detected where the platform publishes pictures of the video (YouTube) Format: uuid.
      */
     val duplicateOfId: String? = null,
+    /**
+     * Format: date-time.
+     */
+    val topPerformerAt: String? = null,
 )

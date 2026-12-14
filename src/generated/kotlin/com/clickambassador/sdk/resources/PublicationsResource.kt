@@ -5,6 +5,7 @@ import com.clickambassador.sdk.Operations
 import com.clickambassador.sdk.Page
 import com.clickambassador.sdk.RequestOptions
 import com.clickambassador.sdk.Transport
+import com.clickambassador.sdk.models.AngleTotals
 import com.clickambassador.sdk.models.PublicationDetail
 import com.clickambassador.sdk.models.PublicationWithCreator
 import com.clickambassador.sdk.models.PublicationsReviewResult
@@ -16,6 +17,15 @@ import kotlinx.serialization.json.JsonElement
  * Operations under `publications`.
  */
 class PublicationsResource internal constructor(private val transport: Transport) {
+    /** Operations under `publications.ad_codes`. */
+    val adCodes: PublicationsAdCodesResource = PublicationsAdCodesResource(transport)
+
+    /** Operations under `publications.ad_code`. */
+    val adCode: PublicationsAdCodeResource = PublicationsAdCodeResource(transport)
+
+    /** Operations under `publications.views`. */
+    val views: PublicationsViewsResource = PublicationsViewsResource(transport)
+
     /** Operations under `publications.metrics`. */
     val metrics: PublicationsMetricsResource = PublicationsMetricsResource(transport)
 
@@ -48,12 +58,25 @@ class PublicationsResource internal constructor(private val transport: Transport
     ): Flow<PublicationWithCreator> = transport.paginate(Operations.PUBLICATIONS_LIST, emptyList(), PublicationsListParams().apply(block), options)
 
     /**
+     * A campaign's verified clips totalled by angle.
+     *
+     * For comparing the brief's angles: per angle (`brief.angles\[\].id`) the number of verified clips, their views and what they earned, most viewed first, and within each angle the same per hook (`hooks`) for the clips whose creator said which hook they used. Clips that named no angle are the row whose `angle` is null. The clips themselves: publications.list with `angle`. Reads only.
+     *
+     * Operation `publications.by_angle`; audience business; scopes publications:read.
+     * Flags: idempotent.
+     */
+    suspend fun byAngle(
+        options: RequestOptions = RequestOptions.Default,
+        block: PublicationsByAngleParams.() -> Unit,
+    ): List<AngleTotals> = transport.execute(Operations.PUBLICATIONS_BY_ANGLE, emptyList(), PublicationsByAngleParams().apply(block), options)
+
+    /**
      * Approve, reject, flag or send back a publication.
      *
      * Decides on a submitted clip. `approve` verifies it, so its views earn from the campaign budget; `reject` ends it; `request_changes` sends it back to the creator; `flag` raises it for a fraud check. Every decision except `approve` needs a note the creator can read. What an approval credits at once counts against the token's daily cap; passing it undoes the call.
      *
      * Operation `publications.review`; audience business; scopes publications:write, money:write.
-     * Flags: mutates, moneyMovement.
+     * Flags: mutates, moneyMovement, dryRun.
      */
     suspend fun review(
         id: String,

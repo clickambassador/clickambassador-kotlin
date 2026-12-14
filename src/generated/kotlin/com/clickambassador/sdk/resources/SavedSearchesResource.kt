@@ -33,7 +33,7 @@ class SavedSearchesResource internal constructor(private val transport: Transpor
      * Stores a set of creator-search filters under a name, optionally with notifications when new creators match (checked about hourly). A member keeps at most 20 saved searches. Free.
      *
      * Operation `saved_searches.create`; audience business; scopes creators:write.
-     * Flags: mutates.
+     * Flags: mutates, dryRun.
      */
     suspend fun create(
         options: RequestOptions = RequestOptions.Default,
@@ -46,7 +46,7 @@ class SavedSearchesResource internal constructor(private val transport: Transpor
      * Switches whether the member is told about new matches. Turning it on starts from now: nothing published before is announced.
      *
      * Operation `saved_searches.update`; audience business; scopes creators:write.
-     * Flags: mutates, idempotent.
+     * Flags: mutates, idempotent, dryRun.
      */
     suspend fun update(
         id: String,
@@ -60,7 +60,7 @@ class SavedSearchesResource internal constructor(private val transport: Transpor
      * Removes the stored search and its notifications for good.
      *
      * Operation `saved_searches.delete`; audience business; scopes creators:write.
-     * Flags: mutates, idempotent, destructive.
+     * Flags: mutates, idempotent, destructive, dryRun.
      */
     suspend fun delete(
         id: String,

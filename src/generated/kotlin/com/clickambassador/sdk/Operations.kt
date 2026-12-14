@@ -2,7 +2,9 @@
 package com.clickambassador.sdk
 
 import com.clickambassador.sdk.models.AccountOrganization
+import com.clickambassador.sdk.models.AdCodeBoard
 import com.clickambassador.sdk.models.AnalyticsOrganizationGetResult
+import com.clickambassador.sdk.models.AngleTotals
 import com.clickambassador.sdk.models.ApiToken
 import com.clickambassador.sdk.models.Asset
 import com.clickambassador.sdk.models.AssetUpload
@@ -13,15 +15,23 @@ import com.clickambassador.sdk.models.BrandsDeleteResult
 import com.clickambassador.sdk.models.Campaign
 import com.clickambassador.sdk.models.CampaignBudget
 import com.clickambassador.sdk.models.CampaignDefaults
+import com.clickambassador.sdk.models.CampaignDiff
+import com.clickambassador.sdk.models.CampaignFunnel
 import com.clickambassador.sdk.models.CampaignListing
+import com.clickambassador.sdk.models.CampaignReportRow
 import com.clickambassador.sdk.models.CampaignSummary
+import com.clickambassador.sdk.models.CampaignTermsVersion
+import com.clickambassador.sdk.models.CampaignsBudgetLowerResult
+import com.clickambassador.sdk.models.CampaignsCancelResult
 import com.clickambassador.sdk.models.CampaignsCompensationDescribeResult
 import com.clickambassador.sdk.models.CampaignsConversionSecretRotateResult
 import com.clickambassador.sdk.models.CampaignsFundResult
 import com.clickambassador.sdk.models.CampaignsGetResult
 import com.clickambassador.sdk.models.CampaignsProgramImportPartnersResponse
 import com.clickambassador.sdk.models.CampaignsProgramReconcileResult
+import com.clickambassador.sdk.models.CampaignsReferralLinkResult
 import com.clickambassador.sdk.models.CampaignsRefundResult
+import com.clickambassador.sdk.models.ClipFunnel
 import com.clickambassador.sdk.models.ContentDraft
 import com.clickambassador.sdk.models.Conversation
 import com.clickambassador.sdk.models.ConversationsBlockResult
@@ -45,6 +55,7 @@ import com.clickambassador.sdk.models.CreatorConversationsReportResult
 import com.clickambassador.sdk.models.CreatorCreatedReview
 import com.clickambassador.sdk.models.CreatorDispute
 import com.clickambassador.sdk.models.CreatorDraft
+import com.clickambassador.sdk.models.CreatorField
 import com.clickambassador.sdk.models.CreatorInvitationPreview
 import com.clickambassador.sdk.models.CreatorLedgerEntry
 import com.clickambassador.sdk.models.CreatorList
@@ -75,6 +86,7 @@ import com.clickambassador.sdk.models.CreatorRecommendedCampaign
 import com.clickambassador.sdk.models.CreatorRecord
 import com.clickambassador.sdk.models.CreatorReferralLink
 import com.clickambassador.sdk.models.CreatorReferralLinkDetail
+import com.clickambassador.sdk.models.CreatorReferrals
 import com.clickambassador.sdk.models.CreatorRelationship
 import com.clickambassador.sdk.models.CreatorReviewable
 import com.clickambassador.sdk.models.CreatorReviewsListResult
@@ -84,17 +96,26 @@ import com.clickambassador.sdk.models.CreatorSavedSearch
 import com.clickambassador.sdk.models.CreatorSearchResult
 import com.clickambassador.sdk.models.CreatorSentMessage
 import com.clickambassador.sdk.models.CreatorSocialAccount
+import com.clickambassador.sdk.models.CreatorTask
+import com.clickambassador.sdk.models.CreatorTaskWithCreator
+import com.clickambassador.sdk.models.CreatorTasksDeleteResult
 import com.clickambassador.sdk.models.CreatorTrustProfile
 import com.clickambassador.sdk.models.CreatorUpload
+import com.clickambassador.sdk.models.CreatorsExportResult
+import com.clickambassador.sdk.models.CreatorsImportResult
 import com.clickambassador.sdk.models.CreatorsSaveResult
 import com.clickambassador.sdk.models.CreatorsSavedListResult
+import com.clickambassador.sdk.models.CreatorsSimilarResult
+import com.clickambassador.sdk.models.DatasetExport
 import com.clickambassador.sdk.models.Dispute
 import com.clickambassador.sdk.models.DraftsBulkReviewResult
 import com.clickambassador.sdk.models.EarningsListResponse
+import com.clickambassador.sdk.models.ExportResult
 import com.clickambassador.sdk.models.FavoritesAddResult
 import com.clickambassador.sdk.models.FavoritesListResult
 import com.clickambassador.sdk.models.FavoritesRemoveResult
 import com.clickambassador.sdk.models.Invitation
+import com.clickambassador.sdk.models.InvitationSendStats
 import com.clickambassador.sdk.models.InvitationsCreateResponse
 import com.clickambassador.sdk.models.Invoices
 import com.clickambassador.sdk.models.Me
@@ -111,8 +132,11 @@ import com.clickambassador.sdk.models.OrdersPlaceResult
 import com.clickambassador.sdk.models.Organization
 import com.clickambassador.sdk.models.OrganizationAiKeyRemoveResult
 import com.clickambassador.sdk.models.OrganizationAiKeySetResult
+import com.clickambassador.sdk.models.OrganizationVerification
 import com.clickambassador.sdk.models.Package
 import com.clickambassador.sdk.models.PackagesDeleteResult
+import com.clickambassador.sdk.models.PageAnalytics
+import com.clickambassador.sdk.models.PageSource
 import com.clickambassador.sdk.models.Participation
 import com.clickambassador.sdk.models.ParticipationsActivityBonusPayResult
 import com.clickambassador.sdk.models.ParticipationsListResult
@@ -132,8 +156,13 @@ import com.clickambassador.sdk.models.PublicLevelsListResult
 import com.clickambassador.sdk.models.PublicPackage
 import com.clickambassador.sdk.models.PublicationDetail
 import com.clickambassador.sdk.models.PublicationWithCreator
+import com.clickambassador.sdk.models.PublicationsAdCodeMarkUsedResult
 import com.clickambassador.sdk.models.PublicationsMetricsRecordResult
 import com.clickambassador.sdk.models.PublicationsReviewResult
+import com.clickambassador.sdk.models.PublicationsViewsApproveResult
+import com.clickambassador.sdk.models.RateCard
+import com.clickambassador.sdk.models.ReportingSettings
+import com.clickambassador.sdk.models.ReportsDigestTestResult
 import com.clickambassador.sdk.models.Review
 import com.clickambassador.sdk.models.ReviewsListResult
 import com.clickambassador.sdk.models.ReviewsReportResult
@@ -144,6 +173,8 @@ import com.clickambassador.sdk.models.SavedReply
 import com.clickambassador.sdk.models.SavedSearch
 import com.clickambassador.sdk.models.SavedSearchesDeleteResult
 import com.clickambassador.sdk.models.SocialAccountsConnectStartResult
+import com.clickambassador.sdk.models.SocialAccountsMessageCodeConfirmResult
+import com.clickambassador.sdk.models.SocialAccountsMessageCodeSendResult
 import com.clickambassador.sdk.models.SocialAccountsRemoveResult
 import com.clickambassador.sdk.models.SocialAccountsVerificationCheckResult
 import com.clickambassador.sdk.models.SocialAccountsVerificationStartResult
@@ -151,6 +182,7 @@ import com.clickambassador.sdk.models.TaxFormSubmitResult
 import com.clickambassador.sdk.models.TestCreator
 import com.clickambassador.sdk.models.Thread
 import com.clickambassador.sdk.models.TokensCreateResult
+import com.clickambassador.sdk.models.VerificationRecord
 import com.clickambassador.sdk.models.WebhookDelivery
 import com.clickambassador.sdk.models.WebhookWithSecret
 import com.clickambassador.sdk.models.WebhooksDeleteResult
@@ -263,8 +295,17 @@ object Operations {
         Operation(
             "campaigns.update", "PATCH", "/api/v1/campaigns/{id}", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("campaigns:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Compare a campaign document with the live campaign, changing nothing. */
+    val CAMPAIGNS_DIFF: Operation<CampaignDiff> =
+        Operation(
+            "campaigns.diff", "POST", "/api/v1/campaigns/{id}/diff", serializer(),
+            unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("campaigns:read"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
     /** Publish a draft campaign. */
@@ -281,7 +322,7 @@ object Operations {
         Operation(
             "campaigns.pause", "POST", "/api/v1/campaigns/{id}/pause", serializer(),
             unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = false, csv = false, audience = "business",
             scopes = listOf("campaigns:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -312,12 +353,39 @@ object Operations {
             scopes = listOf("campaigns:read"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
+    /** Change the rates and caps of a published clipping campaign. */
+    val CAMPAIGNS_TERMS_UPDATE: Operation<CampaignTermsVersion> =
+        Operation(
+            "campaigns.terms.update", "POST", "/api/v1/campaigns/{id}/terms", serializer(),
+            unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("campaigns:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Every version of a campaign's money terms. */
+    val CAMPAIGNS_TERMS_LIST: Operation<List<CampaignTermsVersion>> =
+        Operation(
+            "campaigns.terms.list", "GET", "/api/v1/campaigns/{id}/terms", serializer(),
+            unwrap = true, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("campaigns:read"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Merge a running clipping campaign and a referral program into one deal. */
+    val CAMPAIGNS_REFERRAL_LINK: Operation<CampaignsReferralLinkResult> =
+        Operation(
+            "campaigns.referral.link", "POST", "/api/v1/campaigns/{id}/referral", serializer(),
+            unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("campaigns:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
     /** Resume a paused campaign. */
     val CAMPAIGNS_RESUME: Operation<Campaign> =
         Operation(
             "campaigns.resume", "POST", "/api/v1/campaigns/{id}/resume", serializer(),
             unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = false, csv = false, audience = "business",
             scopes = listOf("campaigns:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -326,16 +394,25 @@ object Operations {
         Operation(
             "campaigns.complete", "POST", "/api/v1/campaigns/{id}/complete", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = true, moneyMovement = false,
-            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = false, csv = false, audience = "business",
             scopes = listOf("campaigns:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
-    /** Cancel a campaign. */
-    val CAMPAIGNS_CANCEL: Operation<Campaign> =
+    /** Cancel a campaign, optionally refunding its unspent budget at once. */
+    val CAMPAIGNS_CANCEL: Operation<CampaignsCancelResult> =
         Operation(
             "campaigns.cancel", "POST", "/api/v1/campaigns/{id}/cancel", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = true, moneyMovement = false,
-            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("campaigns:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Copy a campaign into a new draft. */
+    val CAMPAIGNS_CLONE: Operation<Campaign> =
+        Operation(
+            "campaigns.clone", "POST", "/api/v1/campaigns/{id}/clone", serializer(),
+            unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("campaigns:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -344,7 +421,7 @@ object Operations {
         Operation(
             "campaigns.archive", "POST", "/api/v1/campaigns/{id}/archive", serializer(),
             unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = false, csv = false, audience = "business",
             scopes = listOf("campaigns:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -362,7 +439,7 @@ object Operations {
         Operation(
             "campaigns.listing.update", "PUT", "/api/v1/campaigns/{id}/listing", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("campaigns:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -408,7 +485,7 @@ object Operations {
             "participations.list", "GET", "/api/v1/participations", serializer(),
             unwrap = false, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
             dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
-            scopes = listOf("participations:read"), pathParams = emptyList(), queryParams = listOf("limit", "offset", "campaignId", "status"), pageParam = "offset",
+            scopes = listOf("participations:read"), pathParams = emptyList(), queryParams = listOf("limit", "offset", "campaignId", "status", "shortlisted", "sort"), pageParam = "offset",
         )
 
     /** Approve an application. */
@@ -416,7 +493,7 @@ object Operations {
         Operation(
             "participations.approve", "POST", "/api/v1/participations/{id}/approve", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("participations:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -425,7 +502,7 @@ object Operations {
         Operation(
             "participations.reject", "POST", "/api/v1/participations/{id}/reject", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("participations:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -434,7 +511,7 @@ object Operations {
         Operation(
             "participations.suspend", "POST", "/api/v1/participations/{id}/suspend", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("participations:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -443,7 +520,7 @@ object Operations {
         Operation(
             "participations.reinstate", "POST", "/api/v1/participations/{id}/reinstate", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = false, csv = false, audience = "business",
             scopes = listOf("participations:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -452,7 +529,16 @@ object Operations {
         Operation(
             "participations.complete", "POST", "/api/v1/participations/{id}/complete", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("participations:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Shortlist an application, or take it off the shortlist. */
+    val PARTICIPATIONS_SHORTLIST_SET: Operation<Participation> =
+        Operation(
+            "participations.shortlist.set", "PUT", "/api/v1/participations/{id}/shortlist", serializer(),
+            unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("participations:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -461,7 +547,7 @@ object Operations {
         Operation(
             "participations.tags.set", "PUT", "/api/v1/participations/{id}/tags", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("participations:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -470,7 +556,7 @@ object Operations {
         Operation(
             "participations.terms.set", "PUT", "/api/v1/participations/{id}/terms", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = true,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("participations:write", "money:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -481,6 +567,33 @@ object Operations {
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = true,
             dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
             scopes = listOf("participations:write", "money:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** The organization's saved rate cards. */
+    val RATE_CARDS_LIST: Operation<List<RateCard>> =
+        Operation(
+            "rate_cards.list", "GET", "/api/v1/rate-cards", serializer(),
+            unwrap = true, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("organization:read"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Add or replace a saved rate card. */
+    val RATE_CARDS_SAVE: Operation<List<RateCard>> =
+        Operation(
+            "rate_cards.save", "PUT", "/api/v1/rate-cards/{rateCardId}", serializer(),
+            unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("organization:write"), pathParams = listOf("rateCardId"), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Delete a saved rate card. */
+    val RATE_CARDS_DELETE: Operation<List<RateCard>> =
+        Operation(
+            "rate_cards.delete", "DELETE", "/api/v1/rate-cards/{rateCardId}", serializer(),
+            unwrap = true, mutates = true, idempotent = true, destructive = true, moneyMovement = false,
+            dryRun = true, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("organization:write"), pathParams = listOf("rateCardId"), queryParams = emptyList(), pageParam = null,
         )
 
     /** List a campaign's invitations. */
@@ -497,7 +610,7 @@ object Operations {
         Operation(
             "invitations.create", "POST", "/api/v1/invitations", serializer(),
             unwrap = false, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("invitations:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
         )
 
@@ -506,7 +619,7 @@ object Operations {
         Operation(
             "invitations.revoke", "DELETE", "/api/v1/invitations/{id}", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = true, moneyMovement = false,
-            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = false, csv = false, audience = "business",
             scopes = listOf("invitations:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -515,8 +628,17 @@ object Operations {
         Operation(
             "invitations.resend", "POST", "/api/v1/invitations/{id}/resend", serializer(),
             unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("invitations:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Counts per send, per variant and per step of a campaign's invitations. */
+    val INVITATIONS_STATS: Operation<List<InvitationSendStats>> =
+        Operation(
+            "invitations.stats", "GET", "/api/v1/invitations/stats", serializer(),
+            unwrap = true, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("invitations:read"), pathParams = emptyList(), queryParams = listOf("campaignId"), pageParam = null,
         )
 
     /** The drafts creators sent for review before posting. */
@@ -542,7 +664,7 @@ object Operations {
         Operation(
             "drafts.approve", "POST", "/api/v1/drafts/{id}/approve", serializer(),
             unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("publications:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -551,7 +673,7 @@ object Operations {
         Operation(
             "drafts.request_changes", "POST", "/api/v1/drafts/{id}/request-changes", serializer(),
             unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("publications:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -560,7 +682,7 @@ object Operations {
         Operation(
             "drafts.reject", "POST", "/api/v1/drafts/{id}/reject", serializer(),
             unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("publications:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -569,7 +691,7 @@ object Operations {
         Operation(
             "drafts.bulk_review", "POST", "/api/v1/drafts/bulk-review", serializer(),
             unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("publications:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
         )
 
@@ -582,12 +704,39 @@ object Operations {
             scopes = listOf("publications:read"), pathParams = emptyList(), queryParams = listOf("limit", "offset", "campaignId", "status", "platform", "creatorId", "angle", "minViews", "sort"), pageParam = "offset",
         )
 
+    /** A campaign's verified clips totalled by angle. */
+    val PUBLICATIONS_BY_ANGLE: Operation<List<AngleTotals>> =
+        Operation(
+            "publications.by_angle", "GET", "/api/v1/publications/by-angle", serializer(),
+            unwrap = true, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("publications:read"), pathParams = emptyList(), queryParams = listOf("campaignId"), pageParam = null,
+        )
+
+    /** The status board of ad codes. */
+    val PUBLICATIONS_AD_CODES_LIST: Operation<AdCodeBoard> =
+        Operation(
+            "publications.ad_codes.list", "GET", "/api/v1/publications/ad-codes", serializer(),
+            unwrap = true, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("publications:read"), pathParams = emptyList(), queryParams = listOf("campaignId"), pageParam = null,
+        )
+
+    /** Mark a clip's ad code as used, or take the mark back. */
+    val PUBLICATIONS_AD_CODE_MARK_USED: Operation<PublicationsAdCodeMarkUsedResult> =
+        Operation(
+            "publications.ad_code.mark_used", "PUT", "/api/v1/publications/{id}/ad-code/used", serializer(),
+            unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("publications:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
     /** Approve, reject, flag or send back a publication. */
     val PUBLICATIONS_REVIEW: Operation<PublicationsReviewResult> =
         Operation(
             "publications.review", "POST", "/api/v1/publications/{id}/review", serializer(),
             unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = true,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("publications:write", "money:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -600,12 +749,21 @@ object Operations {
             scopes = listOf("publications:read"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
+    /** Approve a clip's views so they earn. */
+    val PUBLICATIONS_VIEWS_APPROVE: Operation<PublicationsViewsApproveResult> =
+        Operation(
+            "publications.views.approve", "POST", "/api/v1/publications/{id}/views/approve", serializer(),
+            unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = true,
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("publications:write", "money:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
     /** Record a publication's view count by hand. */
     val PUBLICATIONS_METRICS_RECORD: Operation<PublicationsMetricsRecordResult> =
         Operation(
             "publications.metrics.record", "POST", "/api/v1/publications/{id}/metrics", serializer(),
             unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = true,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("publications:write", "money:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -672,6 +830,15 @@ object Operations {
             scopes = listOf("finance:write", "money:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
+    /** Take unspent money out of a running campaign's budget. */
+    val CAMPAIGNS_BUDGET_LOWER: Operation<CampaignsBudgetLowerResult> =
+        Operation(
+            "campaigns.budget.lower", "POST", "/api/v1/campaigns/{id}/budget/lower", serializer(),
+            unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = true,
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("finance:write", "money:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
     /** Return a finished campaign's unspent budget to the business. */
     val CAMPAIGNS_REFUND: Operation<CampaignsRefundResult> =
         Operation(
@@ -704,7 +871,7 @@ object Operations {
         Operation(
             "disputes.open", "POST", "/api/v1/disputes", serializer(),
             unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("finance:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
         )
 
@@ -715,6 +882,24 @@ object Operations {
             unwrap = true, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
             dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
             scopes = listOf("finance:read"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Funnel per creator, angle and platform, with CAC and ROAS. */
+    val ANALYTICS_CAMPAIGN_FUNNEL_GET: Operation<CampaignFunnel> =
+        Operation(
+            "analytics.campaign.funnel.get", "GET", "/api/v1/analytics/campaigns/{id}/funnel", serializer(),
+            unwrap = true, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("analytics:read"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Funnel per clip. */
+    val ANALYTICS_CAMPAIGN_CLIPS_GET: Operation<ClipFunnel> =
+        Operation(
+            "analytics.campaign.clips.get", "GET", "/api/v1/analytics/campaigns/{id}/clips", serializer(),
+            unwrap = true, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("analytics:read"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
     /** Campaign analytics. */
@@ -735,13 +920,94 @@ object Operations {
             scopes = listOf("analytics:read"), pathParams = emptyList(), queryParams = listOf("from", "to", "report"), pageParam = null,
         )
 
+    /** The campaign report: spend, views, clips, creators and referral totals per campaign. */
+    val REPORTS_CAMPAIGNS_GET: Operation<List<CampaignReportRow>> =
+        Operation(
+            "reports.campaigns.get", "GET", "/api/v1/reports/campaigns", serializer(),
+            unwrap = true, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = true, audience = "business",
+            scopes = listOf("analytics:read"), pathParams = emptyList(), queryParams = listOf("from", "to"), pageParam = null,
+        )
+
+    /** What the organization has scheduled: weekly report, daily digest, data push. */
+    val REPORTS_SETTINGS_GET: Operation<ReportingSettings> =
+        Operation(
+            "reports.settings.get", "GET", "/api/v1/reports/settings", serializer(),
+            unwrap = true, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("organization:read"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Schedule the weekly report by email, or switch it off. */
+    val REPORTS_SCHEDULE_SET: Operation<ReportingSettings> =
+        Operation(
+            "reports.schedule.set", "PUT", "/api/v1/reports/schedule", serializer(),
+            unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("organization:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Send a daily digest to Slack or Discord, or switch it off. */
+    val REPORTS_DIGEST_SET: Operation<ReportingSettings> =
+        Operation(
+            "reports.digest.set", "PUT", "/api/v1/reports/digest", serializer(),
+            unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("organization:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Post a test line to the digest's webhook. */
+    val REPORTS_DIGEST_TEST: Operation<ReportsDigestTestResult> =
+        Operation(
+            "reports.digest.test", "POST", "/api/v1/reports/digest/test", serializer(),
+            unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("organization:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Export one dataset of the organization as CSV. */
+    val EXPORTS_GET: Operation<DatasetExport> =
+        Operation(
+            "exports.get", "GET", "/api/v1/exports/{dataset}", serializer(),
+            unwrap = true, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = true, audience = "business",
+            scopes = listOf("analytics:read"), pathParams = listOf("dataset"), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Export datasets as download links, or push them to the organization's bucket now. */
+    val EXPORTS_CREATE: Operation<ExportResult> =
+        Operation(
+            "exports.create", "POST", "/api/v1/exports", serializer(),
+            unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("analytics:read"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Save the organization's own bucket for the weekly data push. */
+    val EXPORTS_BUCKET_SET: Operation<ReportingSettings> =
+        Operation(
+            "exports.bucket.set", "PUT", "/api/v1/exports/bucket", serializer(),
+            unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("organization:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Forget the organization's bucket and stop the weekly push. */
+    val EXPORTS_BUCKET_REMOVE: Operation<ReportingSettings> =
+        Operation(
+            "exports.bucket.remove", "DELETE", "/api/v1/exports/bucket", serializer(),
+            unwrap = true, mutates = true, idempotent = true, destructive = true, moneyMovement = false,
+            dryRun = true, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("organization:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
     /** Search creators. */
     val CREATORS_SEARCH: Operation<Page<CreatorSearchResult>> =
         Operation(
             "creators.search", "GET", "/api/v1/creators", serializer(),
             unwrap = false, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
             dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
-            scopes = listOf("creators:read"), pathParams = emptyList(), queryParams = listOf("platform", "username", "category", "minFollowers", "maxFollowers", "verifiedFollowersOnly", "country", "audienceCountry", "minAudiencePercent", "language", "verified", "minVerifiedViews", "minCompletedCampaigns", "page", "pageSize"), pageParam = "page",
+            scopes = listOf("creators:read"), pathParams = emptyList(), queryParams = listOf("platform", "username", "category", "minFollowers", "maxFollowers", "verifiedFollowersOnly", "country", "audienceCountry", "minAudiencePercent", "verifiedAudience", "language", "verified", "minVerifiedViews", "minCompletedCampaigns", "page", "pageSize"), pageParam = "page",
         )
 
     /** Everything the organization knows about one creator. */
@@ -758,7 +1024,7 @@ object Operations {
         Operation(
             "creators.notes.update", "PATCH", "/api/v1/creators/{creatorId}", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("creators:write"), pathParams = listOf("creatorId"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -767,7 +1033,7 @@ object Operations {
         Operation(
             "creators.pipeline.set", "PUT", "/api/v1/creators/{creatorId}/pipeline", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("creators:write"), pathParams = listOf("creatorId"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -776,7 +1042,7 @@ object Operations {
         Operation(
             "creators.save", "PUT", "/api/v1/creators/{creatorId}/saved", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("creators:write"), pathParams = listOf("creatorId"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -812,7 +1078,7 @@ object Operations {
         Operation(
             "creator_lists.create", "POST", "/api/v1/creator-lists", serializer(),
             unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("creators:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
         )
 
@@ -830,7 +1096,7 @@ object Operations {
         Operation(
             "creator_lists.rename", "PATCH", "/api/v1/creator-lists/{id}", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("creators:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -839,7 +1105,7 @@ object Operations {
         Operation(
             "creator_lists.delete", "DELETE", "/api/v1/creator-lists/{id}", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = true, moneyMovement = false,
-            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = false, csv = false, audience = "business",
             scopes = listOf("creators:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -848,7 +1114,7 @@ object Operations {
         Operation(
             "creator_lists.members.add", "PUT", "/api/v1/creator-lists/{id}/members/{creatorId}", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = false, csv = false, audience = "business",
             scopes = listOf("creators:write"), pathParams = listOf("id", "creatorId"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -857,7 +1123,7 @@ object Operations {
         Operation(
             "creator_lists.members.remove", "DELETE", "/api/v1/creator-lists/{id}/members/{creatorId}", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = true, moneyMovement = false,
-            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = false, csv = false, audience = "business",
             scopes = listOf("creators:write"), pathParams = listOf("id", "creatorId"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -875,7 +1141,7 @@ object Operations {
         Operation(
             "saved_searches.create", "POST", "/api/v1/saved-searches", serializer(),
             unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("creators:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
         )
 
@@ -884,7 +1150,7 @@ object Operations {
         Operation(
             "saved_searches.update", "PATCH", "/api/v1/saved-searches/{id}", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("creators:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -893,8 +1159,89 @@ object Operations {
         Operation(
             "saved_searches.delete", "DELETE", "/api/v1/saved-searches/{id}", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = true, moneyMovement = false,
-            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = false, csv = false, audience = "business",
             scopes = listOf("creators:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Creators like @x. */
+    val CREATORS_SIMILAR: Operation<CreatorsSimilarResult> =
+        Operation(
+            "creators.similar", "GET", "/api/v1/similar-creators", serializer(),
+            unwrap = true, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("creators:read"), pathParams = emptyList(), queryParams = listOf("creatorId", "handle", "limit"), pageParam = null,
+        )
+
+    /** The organization's custom fields on creators. */
+    val CREATOR_FIELDS_LIST: Operation<List<CreatorField>> =
+        Operation(
+            "creator_fields.list", "GET", "/api/v1/creator-fields", serializer(),
+            unwrap = true, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("creators:read"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Replace the organization's custom fields on creators. */
+    val CREATOR_FIELDS_SET: Operation<List<CreatorField>> =
+        Operation(
+            "creator_fields.set", "PUT", "/api/v1/creator-fields", serializer(),
+            unwrap = true, mutates = true, idempotent = true, destructive = true, moneyMovement = false,
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("creators:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** The organization's tasks about creators. */
+    val CREATOR_TASKS_LIST: Operation<List<CreatorTaskWithCreator>> =
+        Operation(
+            "creator_tasks.list", "GET", "/api/v1/creator-tasks", serializer(),
+            unwrap = true, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("creators:read"), pathParams = emptyList(), queryParams = listOf("creatorId", "open"), pageParam = null,
+        )
+
+    /** Add a task about a creator. */
+    val CREATOR_TASKS_CREATE: Operation<CreatorTask> =
+        Operation(
+            "creator_tasks.create", "POST", "/api/v1/creator-tasks", serializer(),
+            unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("creators:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Edit a task, or mark it done. */
+    val CREATOR_TASKS_UPDATE: Operation<CreatorTask> =
+        Operation(
+            "creator_tasks.update", "PATCH", "/api/v1/creator-tasks/{id}", serializer(),
+            unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("creators:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Delete a task. */
+    val CREATOR_TASKS_DELETE: Operation<CreatorTasksDeleteResult> =
+        Operation(
+            "creator_tasks.delete", "DELETE", "/api/v1/creator-tasks/{id}", serializer(),
+            unwrap = true, mutates = true, idempotent = true, destructive = true, moneyMovement = false,
+            dryRun = true, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("creators:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Export the organization's creator records as CSV. */
+    val CREATORS_EXPORT: Operation<CreatorsExportResult> =
+        Operation(
+            "creators.export", "GET", "/api/v1/creators-export", serializer(),
+            unwrap = true, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("creators:read"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Update the organization's creator records from CSV. */
+    val CREATORS_IMPORT: Operation<CreatorsImportResult> =
+        Operation(
+            "creators.import", "POST", "/api/v1/creators-import", serializer(),
+            unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("creators:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
         )
 
     /** A campaign's automation rules. */
@@ -911,7 +1258,7 @@ object Operations {
         Operation(
             "rules.create", "POST", "/api/v1/rules", serializer(),
             unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("campaigns:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
         )
 
@@ -920,7 +1267,7 @@ object Operations {
         Operation(
             "rules.update", "PATCH", "/api/v1/rules/{id}", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("campaigns:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -929,7 +1276,7 @@ object Operations {
         Operation(
             "rules.delete", "DELETE", "/api/v1/rules/{id}", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = true, moneyMovement = false,
-            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = false, csv = false, audience = "business",
             scopes = listOf("campaigns:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -956,7 +1303,7 @@ object Operations {
         Operation(
             "webhooks.update", "PATCH", "/api/v1/webhooks/{id}", serializer(),
             unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("organization:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -965,7 +1312,7 @@ object Operations {
         Operation(
             "webhooks.delete", "DELETE", "/api/v1/webhooks/{id}", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = true, moneyMovement = false,
-            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = false, csv = false, audience = "business",
             scopes = listOf("organization:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -1064,7 +1411,7 @@ object Operations {
         Operation(
             "assets.create", "POST", "/api/v1/assets", serializer(),
             unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("content:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
         )
 
@@ -1082,7 +1429,7 @@ object Operations {
         Operation(
             "assets.update", "PATCH", "/api/v1/assets/{id}", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("content:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -1091,7 +1438,7 @@ object Operations {
         Operation(
             "assets.delete", "DELETE", "/api/v1/assets/{id}", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = true, moneyMovement = false,
-            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = false, csv = false, audience = "business",
             scopes = listOf("content:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -1109,7 +1456,7 @@ object Operations {
         Operation(
             "conversations.start", "POST", "/api/v1/conversations", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("messages:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
         )
 
@@ -1136,7 +1483,7 @@ object Operations {
         Operation(
             "conversations.mark_read", "POST", "/api/v1/conversations/{id}/read", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = false, csv = false, audience = "business",
             scopes = listOf("messages:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -1145,7 +1492,7 @@ object Operations {
         Operation(
             "conversations.block", "PUT", "/api/v1/conversations/{id}/block", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("messages:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -1154,7 +1501,7 @@ object Operations {
         Operation(
             "conversations.report", "POST", "/api/v1/conversations/{id}/report", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("messages:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -1172,7 +1519,7 @@ object Operations {
         Operation(
             "replies.create", "POST", "/api/v1/replies", serializer(),
             unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("organization:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
         )
 
@@ -1181,7 +1528,7 @@ object Operations {
         Operation(
             "replies.update", "PUT", "/api/v1/replies/{replyId}", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("organization:write"), pathParams = listOf("replyId"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -1190,7 +1537,7 @@ object Operations {
         Operation(
             "replies.delete", "DELETE", "/api/v1/replies/{replyId}", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = true, moneyMovement = false,
-            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = false, csv = false, audience = "business",
             scopes = listOf("organization:write"), pathParams = listOf("replyId"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -1253,7 +1600,7 @@ object Operations {
         Operation(
             "orders.request_revision", "POST", "/api/v1/orders/{id}/revision", serializer(),
             unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("orders:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -1280,7 +1627,7 @@ object Operations {
         Operation(
             "reviews.create", "POST", "/api/v1/reviews", serializer(),
             unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("reviews:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
         )
 
@@ -1289,7 +1636,7 @@ object Operations {
         Operation(
             "reviews.report", "POST", "/api/v1/reviews/{id}/report", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("reviews:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -1307,7 +1654,7 @@ object Operations {
         Operation(
             "notifications.mark_read", "POST", "/api/v1/notifications/read", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("notifications:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
         )
 
@@ -1325,7 +1672,7 @@ object Operations {
         Operation(
             "organization.update", "PATCH", "/api/v1/organization", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("organization:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
         )
 
@@ -1334,7 +1681,43 @@ object Operations {
         Operation(
             "organization.page.update", "PATCH", "/api/v1/organization/page", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
+            scopes = listOf("organization:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Recruiting links: visits and applications per source. */
+    val ORGANIZATION_PAGE_SOURCES: Operation<List<PageSource>> =
+        Operation(
+            "organization.page.sources", "GET", "/api/v1/organization/page/sources", serializer(),
+            unwrap = true, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("analytics:read"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Company page and listings in figures. */
+    val ORGANIZATION_PAGE_ANALYTICS: Operation<PageAnalytics> =
+        Operation(
+            "organization.page.analytics", "GET", "/api/v1/organization/page/analytics", serializer(),
+            unwrap = true, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("analytics:read"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Start verifying the organization by its website's domain. */
+    val ORGANIZATION_VERIFICATION_START: Operation<VerificationRecord> =
+        Operation(
+            "organization.verification.start", "POST", "/api/v1/organization/verification", serializer(),
+            unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = true, public = false, hasBody = false, csv = false, audience = "business",
+            scopes = listOf("organization:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Look for the verification record and verify the organization. */
+    val ORGANIZATION_VERIFICATION_CHECK: Operation<OrganizationVerification> =
+        Operation(
+            "organization.verification.check", "POST", "/api/v1/organization/verification/check", serializer(),
+            unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
             scopes = listOf("organization:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
         )
 
@@ -1352,7 +1735,7 @@ object Operations {
         Operation(
             "organization.campaign_defaults.update", "PUT", "/api/v1/organization/campaign-defaults", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("organization:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
         )
 
@@ -1370,7 +1753,7 @@ object Operations {
         Operation(
             "organization.ai_key.remove", "DELETE", "/api/v1/organization/ai-key", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = true, moneyMovement = false,
-            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = false, csv = false, audience = "business",
             scopes = listOf("organization:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
         )
 
@@ -1388,7 +1771,7 @@ object Operations {
         Operation(
             "brands.create", "POST", "/api/v1/brands", serializer(),
             unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("organization:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
         )
 
@@ -1397,7 +1780,7 @@ object Operations {
         Operation(
             "brands.update", "PUT", "/api/v1/brands/{id}", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
-            dryRun = false, public = false, hasBody = true, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = true, csv = false, audience = "business",
             scopes = listOf("organization:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -1406,7 +1789,7 @@ object Operations {
         Operation(
             "brands.delete", "DELETE", "/api/v1/brands/{id}", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = true, moneyMovement = false,
-            dryRun = false, public = false, hasBody = false, csv = false, audience = "business",
+            dryRun = true, public = false, hasBody = false, csv = false, audience = "business",
             scopes = listOf("organization:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -1462,6 +1845,15 @@ object Operations {
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
             dryRun = false, public = false, hasBody = true, csv = false, audience = "creator",
             scopes = listOf("profile:write"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** The creator's invite link for other creators, and what it earned. */
+    val PROFILE_REFERRALS_GET: Operation<CreatorReferrals> =
+        Operation(
+            "profile.referrals.get", "GET", "/api/v1/creator/profile/referrals", serializer(),
+            unwrap = true, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "creator",
+            scopes = listOf("profile:read"), pathParams = emptyList(), queryParams = emptyList(), pageParam = null,
         )
 
     /** The creator's trust indicators. */
@@ -1533,6 +1925,24 @@ object Operations {
             "social_accounts.verification.check", "POST", "/api/v1/creator/social-accounts/{id}/verification/check", serializer(),
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
             dryRun = false, public = false, hasBody = false, csv = false, audience = "creator",
+            scopes = listOf("profile:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Send a code to the account as a direct message. */
+    val SOCIAL_ACCOUNTS_MESSAGE_CODE_SEND: Operation<SocialAccountsMessageCodeSendResult> =
+        Operation(
+            "social_accounts.message_code.send", "POST", "/api/v1/creator/social-accounts/{id}/message-code", serializer(),
+            unwrap = true, mutates = true, idempotent = false, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "creator",
+            scopes = listOf("profile:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** Confirm the code received by direct message. */
+    val SOCIAL_ACCOUNTS_MESSAGE_CODE_CONFIRM: Operation<SocialAccountsMessageCodeConfirmResult> =
+        Operation(
+            "social_accounts.message_code.confirm", "POST", "/api/v1/creator/social-accounts/{id}/message-code/confirm", serializer(),
+            unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = true, csv = false, audience = "creator",
             scopes = listOf("profile:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
@@ -1695,7 +2105,7 @@ object Operations {
             "creator.campaigns.get", "GET", "/api/v1/creator/campaigns/{id}", serializer(),
             unwrap = true, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
             dryRun = false, public = false, hasBody = false, csv = false, audience = "creator",
-            scopes = listOf("applications:read"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+            scopes = listOf("applications:read"), pathParams = listOf("id"), queryParams = listOf("locale"), pageParam = null,
         )
 
     /** A campaign's source material. */
@@ -1704,7 +2114,7 @@ object Operations {
             "creator.campaigns.assets.list", "GET", "/api/v1/creator/campaigns/{id}/assets", serializer(),
             unwrap = true, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
             dryRun = false, public = false, hasBody = false, csv = false, audience = "creator",
-            scopes = listOf("applications:read"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+            scopes = listOf("applications:read"), pathParams = listOf("id"), queryParams = listOf("angle", "platform"), pageParam = null,
         )
 
     /** Join a campaign, apply to it, or accept an invitation to it. */
@@ -1849,6 +2259,15 @@ object Operations {
             unwrap = true, mutates = true, idempotent = true, destructive = false, moneyMovement = false,
             dryRun = false, public = false, hasBody = true, csv = false, audience = "creator",
             scopes = listOf("content:write"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+        )
+
+    /** The creator's clips with their referral links. */
+    val CREATOR_CAMPAIGNS_CLIPS_FUNNEL: Operation<ClipFunnel> =
+        Operation(
+            "creator.campaigns.clips.funnel", "GET", "/api/v1/creator/campaigns/{id}/clips/funnel", serializer(),
+            unwrap = true, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
+            dryRun = false, public = false, hasBody = false, csv = false, audience = "creator",
+            scopes = listOf("content:read"), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
         )
 
     /** The creator's headline numbers. */
@@ -2226,7 +2645,7 @@ object Operations {
             "public.campaigns.get", "GET", "/api/v1/public/campaigns/{id}", serializer(),
             unwrap = true, mutates = false, idempotent = true, destructive = false, moneyMovement = false,
             dryRun = false, public = true, hasBody = false, csv = false, audience = "any",
-            scopes = emptyList(), pathParams = listOf("id"), queryParams = emptyList(), pageParam = null,
+            scopes = emptyList(), pathParams = listOf("id"), queryParams = listOf("locale"), pageParam = null,
         )
 
     /** Industries that have an open campaign. */
@@ -2315,14 +2734,19 @@ object Operations {
             CAMPAIGNS_CREATE,
             CAMPAIGNS_GET,
             CAMPAIGNS_UPDATE,
+            CAMPAIGNS_DIFF,
             CAMPAIGNS_PUBLISH,
             CAMPAIGNS_PAUSE,
             CAMPAIGNS_PROGRAM_GET,
             CAMPAIGNS_PROGRAM_CONNECT,
             CAMPAIGNS_PROGRAM_CHECK,
+            CAMPAIGNS_TERMS_UPDATE,
+            CAMPAIGNS_TERMS_LIST,
+            CAMPAIGNS_REFERRAL_LINK,
             CAMPAIGNS_RESUME,
             CAMPAIGNS_COMPLETE,
             CAMPAIGNS_CANCEL,
+            CAMPAIGNS_CLONE,
             CAMPAIGNS_ARCHIVE,
             CAMPAIGNS_LISTING_GET,
             CAMPAIGNS_LISTING_UPDATE,
@@ -2336,13 +2760,18 @@ object Operations {
             PARTICIPATIONS_SUSPEND,
             PARTICIPATIONS_REINSTATE,
             PARTICIPATIONS_COMPLETE,
+            PARTICIPATIONS_SHORTLIST_SET,
             PARTICIPATIONS_TAGS_SET,
             PARTICIPATIONS_TERMS_SET,
             PARTICIPATIONS_ACTIVITY_BONUS_PAY,
+            RATE_CARDS_LIST,
+            RATE_CARDS_SAVE,
+            RATE_CARDS_DELETE,
             INVITATIONS_LIST,
             INVITATIONS_CREATE,
             INVITATIONS_REVOKE,
             INVITATIONS_RESEND,
+            INVITATIONS_STATS,
             DRAFTS_LIST,
             DRAFTS_GET,
             DRAFTS_APPROVE,
@@ -2350,8 +2779,12 @@ object Operations {
             DRAFTS_REJECT,
             DRAFTS_BULK_REVIEW,
             PUBLICATIONS_LIST,
+            PUBLICATIONS_BY_ANGLE,
+            PUBLICATIONS_AD_CODES_LIST,
+            PUBLICATIONS_AD_CODE_MARK_USED,
             PUBLICATIONS_REVIEW,
             PUBLICATIONS_GET,
+            PUBLICATIONS_VIEWS_APPROVE,
             PUBLICATIONS_METRICS_RECORD,
             CONVERSIONS_LIST,
             CONVERSIONS_REPORT,
@@ -2360,13 +2793,25 @@ object Operations {
             PAYOUTS_LIST,
             CAMPAIGNS_BUDGET_GET,
             CAMPAIGNS_FUND,
+            CAMPAIGNS_BUDGET_LOWER,
             CAMPAIGNS_REFUND,
             INVOICES_LIST,
             DISPUTES_LIST,
             DISPUTES_OPEN,
             DISPUTES_GET,
+            ANALYTICS_CAMPAIGN_FUNNEL_GET,
+            ANALYTICS_CAMPAIGN_CLIPS_GET,
             ANALYTICS_CAMPAIGN_GET,
             ANALYTICS_ORGANIZATION_GET,
+            REPORTS_CAMPAIGNS_GET,
+            REPORTS_SETTINGS_GET,
+            REPORTS_SCHEDULE_SET,
+            REPORTS_DIGEST_SET,
+            REPORTS_DIGEST_TEST,
+            EXPORTS_GET,
+            EXPORTS_CREATE,
+            EXPORTS_BUCKET_SET,
+            EXPORTS_BUCKET_REMOVE,
             CREATORS_SEARCH,
             CREATORS_GET,
             CREATORS_NOTES_UPDATE,
@@ -2385,6 +2830,15 @@ object Operations {
             SAVED_SEARCHES_CREATE,
             SAVED_SEARCHES_UPDATE,
             SAVED_SEARCHES_DELETE,
+            CREATORS_SIMILAR,
+            CREATOR_FIELDS_LIST,
+            CREATOR_FIELDS_SET,
+            CREATOR_TASKS_LIST,
+            CREATOR_TASKS_CREATE,
+            CREATOR_TASKS_UPDATE,
+            CREATOR_TASKS_DELETE,
+            CREATORS_EXPORT,
+            CREATORS_IMPORT,
             RULES_LIST,
             RULES_CREATE,
             RULES_UPDATE,
@@ -2434,6 +2888,10 @@ object Operations {
             ORGANIZATION_GET,
             ORGANIZATION_UPDATE,
             ORGANIZATION_PAGE_UPDATE,
+            ORGANIZATION_PAGE_SOURCES,
+            ORGANIZATION_PAGE_ANALYTICS,
+            ORGANIZATION_VERIFICATION_START,
+            ORGANIZATION_VERIFICATION_CHECK,
             ORGANIZATION_CAMPAIGN_DEFAULTS_GET,
             ORGANIZATION_CAMPAIGN_DEFAULTS_UPDATE,
             ORGANIZATION_AI_KEY_SET,
@@ -2448,6 +2906,7 @@ object Operations {
             MEMBERS_REMOVE,
             PROFILE_GET,
             PROFILE_UPDATE,
+            PROFILE_REFERRALS_GET,
             PROFILE_TRUST_GET,
             PROFILE_PORTFOLIO_LIST,
             PROFILE_PORTFOLIO_REPLACE,
@@ -2456,6 +2915,8 @@ object Operations {
             SOCIAL_ACCOUNTS_REMOVE,
             SOCIAL_ACCOUNTS_VERIFICATION_START,
             SOCIAL_ACCOUNTS_VERIFICATION_CHECK,
+            SOCIAL_ACCOUNTS_MESSAGE_CODE_SEND,
+            SOCIAL_ACCOUNTS_MESSAGE_CODE_CONFIRM,
             SOCIAL_ACCOUNTS_CONNECT_START,
             SAVED_ANSWERS_LIST,
             SAVED_ANSWERS_CREATE,
@@ -2491,6 +2952,7 @@ object Operations {
             CREATOR_PUBLICATIONS_GET,
             CREATOR_PUBLICATIONS_UPDATE,
             CREATOR_PUBLICATIONS_AD_CODE_SET,
+            CREATOR_CAMPAIGNS_CLIPS_FUNNEL,
             CREATOR_ANALYTICS_OVERVIEW_GET,
             CREATOR_ANALYTICS_TIMESERIES_GET,
             CREATOR_ANALYTICS_PERFORMANCE_GET,

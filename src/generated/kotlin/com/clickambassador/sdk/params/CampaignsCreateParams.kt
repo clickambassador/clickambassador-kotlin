@@ -109,6 +109,10 @@ class CampaignsCreateParams : Params() {
          * Application campaigns: accept eligible applicants without review
          */
         val autoApprove: Boolean? = null,
+        /**
+         * The most creators the campaign holds at once (accepted or suspended). A creator who would get in while it is full is `waitlisted`, and the one waiting longest takes the next seat that frees; null or absent: no limit
+         */
+        val maxActiveCreators: Long? = null,
     )
 
     /**
@@ -129,6 +133,10 @@ class CampaignsCreateParams : Params() {
          */
         val requiredMentions: List<String>? = null,
         /**
+         * Names that must be said out loud in the video, checked against what is heard in a draft
+         */
+        val spokenMentions: List<String>? = null,
+        /**
          * Hashtags every publication must carry
          */
         val hashtags: List<String>? = null,
@@ -137,9 +145,9 @@ class CampaignsCreateParams : Params() {
          */
         val prohibitedClaims: List<String>? = null,
         /**
-         * Content angles creators can pick from, like "before and after" or "day in the life"
+         * Content angles creators pick from when they send a draft or a clip, each with its own hooks, beats, examples and optionally its own rate. A plain string is an angle of that name and nothing more
          */
-        val angles: List<String>? = null,
+        val angles: List<JsonElement>? = null,
         /**
          * How long a clip should be, like 15 to 45 seconds
          */

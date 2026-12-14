@@ -26,7 +26,27 @@ data class PublicCompany(
     val website: String? = null,
     val accentColor: String? = null,
     val socialLinks: List<PublicCompany.SocialLink>,
+    /**
+     * The first of featuredCampaigns
+     */
     val featuredCampaign: PublicCampaignCard? = null,
+    /**
+     * Campaigns the company pins to the top, in its order, while they are listed
+     */
+    val featuredCampaigns: List<PublicCampaignCard>,
+    /**
+     * The page's sections in the company's order, hidden ones left out
+     */
+    val sections: List<String>,
+    /**
+     * The company's own words and media; a hidden section's content is empty
+     */
+    val page: PublicCompany.PageItem,
+    /**
+     * Creators with the most verified views in the company's campaigns who agreed to have their work shown (`showcaseClips` on their profile). Empty when the page hides the section
+     */
+    val topCreators: List<PublicCompany.TopCreator>,
+    val trust: CompanyTrust,
     val reviews: List<PublicReview>,
     val brands: List<PublicCompany.Brand>,
     /**
@@ -39,6 +59,190 @@ data class PublicCompany(
         val label: String,
         val url: String,
     )
+
+    /**
+     * The company's own words and media; a hidden section's content is empty
+     */
+    @Serializable
+    data class PageItem(
+        /**
+         * Plain text. A blank line starts a paragraph; a line starting with `## ` is a heading
+         */
+        val about: String? = null,
+        /**
+         * Why creators work with the company: none, or 3 to 6 cards
+         */
+        val values: List<PublicCompany.PageItem.Value>,
+        val faq: List<PublicCompany.PageItem.Faq>,
+        val gallery: List<PublicCompany.PageItem.Gallery>,
+        /**
+         * "As seen on": where the company was written about
+         */
+        val press: List<PublicCompany.PageItem.Press>,
+        val contact: List<PublicCompany.PageItem.Contact>,
+        /**
+         * Brand guidelines, shown on the company page and linked from every campaign's brief
+         */
+        val guidelines: PublicCompany.PageItem.Guidelines,
+        /**
+         * A video in place of the cover: an uploaded MP4 (assets.upload_url), or a YouTube or TikTok link Format: uri.
+         */
+        val videoUrl: String? = null,
+        /**
+         * With the accent colour, shades the band behind the page header
+         */
+        val secondaryColor: String? = null,
+        /**
+         * The logo shown to visitors whose device uses a dark theme Format: uri.
+         */
+        val logoDarkUrl: String? = null,
+        /**
+         * The point of the cover image that stays in view when it is cropped, in percent from the left and from the top
+         */
+        val coverFocus: PublicCompany.PageItem.CoverFocus? = null,
+        /**
+         * A cover cropped for phones, shown in place of the cover on screens narrower than 640 px Format: uri.
+         */
+        val coverMobileUrl: String? = null,
+        val theme: PublicCompany.PageItem.Theme,
+        val seo: PublicCompany.PageItem.Seo,
+    ) {
+        @Serializable
+        data class Value(
+            /**
+             * One of: dollar, bolt, clock, shield, heart, star, users, chart, message, globe.
+             */
+            val icon: String,
+            val title: String,
+            val text: String,
+        )
+
+        @Serializable
+        data class Faq(
+            val question: String,
+            val answer: String,
+        )
+
+        @Serializable
+        data class Gallery(
+            /**
+             * One of: image, video.
+             */
+            val type: String,
+            /**
+             * An address you host, or the `url` assets.upload_url returned. A video: an uploaded file, or a YouTube or TikTok link Format: uri.
+             */
+            val url: String,
+            val caption: String? = null,
+        )
+
+        @Serializable
+        data class Press(
+            val name: String,
+            /**
+             * Format: uri.
+             */
+            val url: String,
+            /**
+             * Format: uri.
+             */
+            val logoUrl: String? = null,
+        )
+
+        @Serializable
+        data class Contact(
+            /**
+             * Like Email or Discord
+             */
+            val label: String,
+            /**
+             * An email address or a link
+             */
+            val value: JsonElement,
+        )
+
+        /**
+         * Brand guidelines, shown on the company page and linked from every campaign's brief
+         */
+        @Serializable
+        data class Guidelines(
+            val dos: List<String>,
+            val donts: List<String>,
+            val approvedClaims: List<String>,
+            val bannedClaims: List<String>,
+        )
+
+        /**
+         * The point of the cover image that stays in view when it is cropped, in percent from the left and from the top
+         */
+        @Serializable
+        data class CoverFocus(
+            val x: Long,
+            val y: Long,
+        )
+
+        @Serializable
+        data class Theme(
+            /**
+             * Corners of the page's buttons: rounded, pill or square One of: rounded, pill, square.
+             */
+            val buttons: String,
+            /**
+             * How the page's headings are set in the one font the site ships: heavy (extra bold), medium (semibold) or caps (capitals) One of: heavy, medium, caps.
+             */
+            val headings: String,
+        )
+
+        @Serializable
+        data class Seo(
+            val title: String? = null,
+            val description: String? = null,
+            /**
+             * The picture a shared link shows; the cover otherwise Format: uri.
+             */
+            val imageUrl: String? = null,
+            /**
+             * Asks search engines not to list the company page
+             */
+            val noindex: Boolean,
+        )
+    }
+
+    @Serializable
+    data class TopCreator(
+        val displayName: String,
+        /**
+         * Null when the creator is not in the public directory
+         */
+        val username: String? = null,
+        val avatarUrl: String? = null,
+        val verifiedViews: Long,
+        val earnings: PublicCompany.TopCreator.EarningsBand? = null,
+        val currency: String,
+        /**
+         * Their most viewed verified clips for this company
+         */
+        val clips: List<PublicCompany.TopCreator.Clip>,
+    ) {
+        @Serializable
+        data class EarningsBand(
+            /**
+             * Integer cents
+             */
+            val minCents: Long,
+            /**
+             * Null: no upper end
+             */
+            val maxCents: Long? = null,
+        )
+
+        @Serializable
+        data class Clip(
+            val url: String,
+            val platform: String,
+            val views: Long,
+        )
+    }
 
     @Serializable
     data class Brand(

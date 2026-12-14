@@ -20,7 +20,7 @@ class ParticipationsTermsResource internal constructor(private val transport: Tr
      * Replaces the campaign's money terms for one participant. Clipping: any of cpmCents, tiers, maxPayoutPerPublicationCents, maxPayoutPerCreatorCents, publicationBonusCents. Ambassador: `model`, a full commission model. Send `terms: null` to return the creator to the campaign's terms. Applies to what is earned from now on, charged to the campaign budget at the new rate.
      *
      * Operation `participations.terms.set`; audience business; scopes participations:write, money:write.
-     * Flags: mutates, idempotent, moneyMovement.
+     * Flags: mutates, idempotent, moneyMovement, dryRun.
      */
     suspend fun set(
         id: String,

@@ -6,7 +6,9 @@ import com.clickambassador.sdk.Page
 import com.clickambassador.sdk.RequestOptions
 import com.clickambassador.sdk.Transport
 import com.clickambassador.sdk.models.Campaign
+import com.clickambassador.sdk.models.CampaignDiff
 import com.clickambassador.sdk.models.CampaignSummary
+import com.clickambassador.sdk.models.CampaignsCancelResult
 import com.clickambassador.sdk.models.CampaignsFundResult
 import com.clickambassador.sdk.models.CampaignsGetResult
 import com.clickambassador.sdk.models.CampaignsRefundResult
@@ -20,6 +22,12 @@ import kotlinx.serialization.json.JsonElement
 class CampaignsResource internal constructor(private val transport: Transport) {
     /** Operations under `campaigns.program`. */
     val program: CampaignsProgramResource = CampaignsProgramResource(transport)
+
+    /** Operations under `campaigns.terms`. */
+    val terms: CampaignsTermsResource = CampaignsTermsResource(transport)
+
+    /** Operations under `campaigns.referral`. */
+    val referral: CampaignsReferralResource = CampaignsReferralResource(transport)
 
     /** Operations under `campaigns.listing`. */
     val listing: CampaignsListingResource = CampaignsListingResource(transport)
@@ -90,16 +98,30 @@ class CampaignsResource internal constructor(private val transport: Transport) {
     /**
      * Update a draft, paused or budget-exhausted campaign.
      *
-     * Changes the fields sent and leaves the rest. Only a draft, paused or budget-exhausted campaign can be edited; a running one must be paused first (campaigns.pause). A connected program's credentials cannot be written here.
+     * Changes the fields sent and leaves the rest. Only a draft, paused or budget-exhausted campaign can be edited; a running one must be paused first (campaigns.pause). After publishing, `config` is fixed here: rates, caps and the other money terms of a clipping campaign change with campaigns.terms.update, on a running campaign too. The one exception is `{"config": {"onBudgetExhausted": "pause" | "end"}}` sent alone: it changes on any published campaign, running too, and `end` on a campaign whose budget is already used up completes it at once. Two more travel alone the same way: `{"config": {"funding": {"autoTopUp": {belowCents, amountCents, maxPerMonthCents?}}}}` (or `autoTopUp: null` to switch it off) changes the automatic top-up of a rolling-funded campaign in any published status, running too, and nothing else of `funding`; `{"config": {"controls": \[...\]}}` replaces the rules of a published ambassador campaign while it is paused or budget-exhausted (a clipping campaign's controls change with campaigns.terms.update). A connected program's credentials cannot be written here.
      *
      * Operation `campaigns.update`; audience business; scopes campaigns:write.
-     * Flags: mutates, idempotent.
+     * Flags: mutates, idempotent, dryRun.
      */
     suspend fun update(
         id: String,
         options: RequestOptions = RequestOptions.Default,
         block: CampaignsUpdateParams.() -> Unit = {},
     ): Campaign = transport.execute(Operations.CAMPAIGNS_UPDATE, listOf(id), CampaignsUpdateParams().apply(block), options)
+
+    /**
+     * Compare a campaign document with the live campaign, changing nothing.
+     *
+     * Send the campaign as you want it (the fields of campaigns.update, and `listing` as campaigns.listing.update takes it); the answer lists every field that differs, with its value now (`from`), in the document (`to`) and the operation that would make the change (`via`): campaigns.update, campaigns.terms.update for the money terms of a published clipping campaign, campaigns.listing.update, campaigns.fund or campaigns.budget.lower for the budget of a published one. Only the fields sent are compared; an object sent (`config`, `eligibility`, `brief`, `listing`) stands for the whole object, so a field it leaves out reads as removed (`to: null`). Defaults, key order and date spelling make no difference. A connected referral program is not part of the document. Needs the permission to manage campaigns. Nothing is changed, with or without dry_run; a change the campaign's status would refuse is still listed, and its operation's own dry run says so.
+     *
+     * Operation `campaigns.diff`; audience business; scopes campaigns:read.
+     * Flags: mutates, idempotent, dryRun.
+     */
+    suspend fun diff(
+        id: String,
+        options: RequestOptions = RequestOptions.Default,
+        block: CampaignsDiffParams.() -> Unit = {},
+    ): CampaignDiff = transport.execute(Operations.CAMPAIGNS_DIFF, listOf(id), CampaignsDiffParams().apply(block), options)
 
     /**
      * Publish a draft campaign.
@@ -120,7 +142,7 @@ class CampaignsResource internal constructor(private val transport: Transport) {
      * Stops new joins, submissions and earnings on an active campaign until it is resumed. What creators already earned stays owed. Reversible.
      *
      * Operation `campaigns.pause`; audience business; scopes campaigns:write.
-     * Flags: mutates.
+     * Flags: mutates, dryRun.
      */
     suspend fun pause(
         id: String,
@@ -133,7 +155,7 @@ class CampaignsResource internal constructor(private val transport: Transport) {
      * Sets a paused campaign (or one whose budget was topped up after running out) running again: creators can join, submit and earn from the budget. The campaigns state machine refuses any other starting status with a 409.
      *
      * Operation `campaigns.resume`; audience business; scopes campaigns:write.
-     * Flags: mutates.
+     * Flags: mutates, dryRun.
      */
     suspend fun resume(
         id: String,
@@ -146,7 +168,7 @@ class CampaignsResource internal constructor(private val transport: Transport) {
      * Ends a running or paused campaign for good: no new joins, submissions or earnings. What creators already earned stays owed and is paid out; the unspent budget can then be returned with campaigns.refund. Cannot be reopened.
      *
      * Operation `campaigns.complete`; audience business; scopes campaigns:write.
-     * Flags: mutates, idempotent, destructive.
+     * Flags: mutates, idempotent, destructive, dryRun.
      */
     suspend fun complete(
         id: String,
@@ -154,17 +176,32 @@ class CampaignsResource internal constructor(private val transport: Transport) {
     ): Campaign = transport.execute(Operations.CAMPAIGNS_COMPLETE, listOf(id), null, options)
 
     /**
-     * Cancel a campaign.
+     * Cancel a campaign, optionally refunding its unspent budget at once.
      *
-     * Calls a campaign off before or while it runs. Creators are told, nothing more is earned, earnings already recorded stay owed, and the unspent budget can be returned with campaigns.refund. Cannot be undone.
+     * Calls a campaign off before or while it runs. Creators are told, nothing more is earned, and earnings already recorded stay owed. Cannot be undone. The unspent budget returns by itself once no earning is still waiting out its hold; with `refund: true` (needs the finance.manage permission) what is unspent now is sent back in the same call and the answer's `refund` says how much and by which route. Money reserved for earnings on hold is not part of it: what remains of it after the holds returns by itself. A card refund is sent at once; the bank usually shows it within 5 to 10 business days. dry_run=true answers what would be refunded.
      *
      * Operation `campaigns.cancel`; audience business; scopes campaigns:write.
-     * Flags: mutates, idempotent, destructive.
+     * Flags: mutates, idempotent, destructive, dryRun.
      */
     suspend fun cancel(
         id: String,
         options: RequestOptions = RequestOptions.Default,
-    ): Campaign = transport.execute(Operations.CAMPAIGNS_CANCEL, listOf(id), null, options)
+        block: CampaignsCancelParams.() -> Unit = {},
+    ): CampaignsCancelResult = transport.execute(Operations.CAMPAIGNS_CANCEL, listOf(id), CampaignsCancelParams().apply(block), options)
+
+    /**
+     * Copy a campaign into a new draft.
+     *
+     * Creates a draft with the source campaign's type, description, brand, access mode, platforms, eligibility, config, brief, listing and its own assets, in any status of the source. The planned budget is the source's budget. Not copied: start and end dates, money paid in, participants, invitations, and a connected Referalli program (its credentials belong to one campaign: set it again with campaigns.program.connect). Nothing is visible to creators and no money moves until the draft is funded and published.
+     *
+     * Operation `campaigns.clone`; audience business; scopes campaigns:write.
+     * Flags: mutates, dryRun.
+     */
+    suspend fun clone(
+        id: String,
+        options: RequestOptions = RequestOptions.Default,
+        block: CampaignsCloneParams.() -> Unit = {},
+    ): Campaign = transport.execute(Operations.CAMPAIGNS_CLONE, listOf(id), CampaignsCloneParams().apply(block), options)
 
     /**
      * Archive a finished campaign.
@@ -172,7 +209,7 @@ class CampaignsResource internal constructor(private val transport: Transport) {
      * Hides a completed or cancelled campaign from the working lists. Its records and money history stay readable; an archived campaign can no longer be edited.
      *
      * Operation `campaigns.archive`; audience business; scopes campaigns:write.
-     * Flags: mutates.
+     * Flags: mutates, dryRun.
      */
     suspend fun archive(
         id: String,

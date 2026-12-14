@@ -19,6 +19,7 @@ data class Organization(
     val kind: String,
     val name: String,
     val slug: String,
+    val previousSlugs: List<String>,
     val website: String? = null,
     val industry: String? = null,
     val description: String? = null,
@@ -31,6 +32,10 @@ data class Organization(
      * Format: uuid.
      */
     val featuredCampaignId: String? = null,
+    /**
+     * The company page's sections, media, theme, sharing settings and brand guidelines (organization.page.update)
+     */
+    val page: Organization.PageItem,
     val country: String? = null,
     val contactEmail: String? = null,
     val platformFeeBps: Long? = null,
@@ -48,6 +53,7 @@ data class Organization(
      * Format: date-time.
      */
     val createdAt: String,
+    val verification: OrganizationVerification,
     /**
      * Whether the organization has saved its own Anthropic API key (organization.ai_key.set); the key itself is never returned
      */
@@ -69,6 +75,175 @@ data class Organization(
          */
         val url: String,
     )
+
+    /**
+     * The company page's sections, media, theme, sharing settings and brand guidelines (organization.page.update)
+     */
+    @Serializable
+    data class PageItem(
+        val sections: Organization.PageItem.Sections,
+        /**
+         * Plain text. A blank line starts a paragraph; a line starting with `## ` is a heading
+         */
+        val about: String? = null,
+        /**
+         * Why creators work with the company: none, or 3 to 6 cards
+         */
+        val values: List<Organization.PageItem.Value>,
+        val faq: List<Organization.PageItem.Faq>,
+        val gallery: List<Organization.PageItem.Gallery>,
+        /**
+         * "As seen on": where the company was written about
+         */
+        val press: List<Organization.PageItem.Press>,
+        val contact: List<Organization.PageItem.Contact>,
+        /**
+         * Campaigns of this organization pinned to the top of the page, in this order, while they are listed
+         */
+        val featuredCampaignIds: List<String>,
+        /**
+         * Which computed figures the page shows. Each appears only once there are enough records behind it
+         */
+        val stats: List<String>,
+        /**
+         * A video in place of the cover: an uploaded MP4 (assets.upload_url), or a YouTube or TikTok link Format: uri.
+         */
+        val videoUrl: String? = null,
+        /**
+         * With the accent colour, shades the band behind the page header
+         */
+        val secondaryColor: String? = null,
+        /**
+         * The logo shown to visitors whose device uses a dark theme Format: uri.
+         */
+        val logoDarkUrl: String? = null,
+        /**
+         * The point of the cover image that stays in view when it is cropped, in percent from the left and from the top
+         */
+        val coverFocus: Organization.PageItem.CoverFocus? = null,
+        /**
+         * A cover cropped for phones, shown in place of the cover on screens narrower than 640 px Format: uri.
+         */
+        val coverMobileUrl: String? = null,
+        val theme: Organization.PageItem.Theme,
+        val seo: Organization.PageItem.Seo,
+        /**
+         * Brand guidelines, shown on the company page and linked from every campaign's brief
+         */
+        val guidelines: Organization.PageItem.Guidelines,
+    ) {
+        @Serializable
+        data class Sections(
+            /**
+             * Sections in the order the page shows them; ones left out follow in the usual order
+             */
+            val order: List<String>,
+            /**
+             * Sections the page leaves out. `campaigns` is always shown
+             */
+            val hidden: List<String>,
+        )
+
+        @Serializable
+        data class Value(
+            /**
+             * One of: dollar, bolt, clock, shield, heart, star, users, chart, message, globe.
+             */
+            val icon: String,
+            val title: String,
+            val text: String,
+        )
+
+        @Serializable
+        data class Faq(
+            val question: String,
+            val answer: String,
+        )
+
+        @Serializable
+        data class Gallery(
+            /**
+             * One of: image, video.
+             */
+            val type: String,
+            /**
+             * An address you host, or the `url` assets.upload_url returned. A video: an uploaded file, or a YouTube or TikTok link Format: uri.
+             */
+            val url: String,
+            val caption: String? = null,
+        )
+
+        @Serializable
+        data class Press(
+            val name: String,
+            /**
+             * Format: uri.
+             */
+            val url: String,
+            /**
+             * Format: uri.
+             */
+            val logoUrl: String? = null,
+        )
+
+        @Serializable
+        data class Contact(
+            /**
+             * Like Email or Discord
+             */
+            val label: String,
+            /**
+             * An email address or a link
+             */
+            val value: JsonElement,
+        )
+
+        /**
+         * The point of the cover image that stays in view when it is cropped, in percent from the left and from the top
+         */
+        @Serializable
+        data class CoverFocus(
+            val x: Long,
+            val y: Long,
+        )
+
+        @Serializable
+        data class Theme(
+            /**
+             * Corners of the page's buttons: rounded, pill or square One of: rounded, pill, square.
+             */
+            val buttons: String,
+            /**
+             * How the page's headings are set in the one font the site ships: heavy (extra bold), medium (semibold) or caps (capitals) One of: heavy, medium, caps.
+             */
+            val headings: String,
+        )
+
+        @Serializable
+        data class Seo(
+            val title: String? = null,
+            val description: String? = null,
+            /**
+             * The picture a shared link shows; the cover otherwise Format: uri.
+             */
+            val imageUrl: String? = null,
+            /**
+             * Asks search engines not to list the company page
+             */
+            val noindex: Boolean,
+        )
+
+        /**
+         * Brand guidelines, shown on the company page and linked from every campaign's brief
+         */
+        @Serializable
+        data class Guidelines(
+            val dos: List<String>,
+            val donts: List<String>,
+            val approvedClaims: List<String>,
+            val bannedClaims: List<String>,
+        )
+    }
 
     @Serializable
     data class Rating(

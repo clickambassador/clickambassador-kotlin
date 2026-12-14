@@ -31,6 +31,21 @@ data class Invitation(
     val message: String? = null,
     val followUpDays: List<Long>,
     val followUpsSent: Long,
+    val followUpMessages: List<String>,
+    val subject: String? = null,
+    /**
+     * One of: a, b.
+     */
+    val variant: String? = null,
+    /**
+     * Format: uuid.
+     */
+    val batchId: String? = null,
+    /**
+     * Format: date-time.
+     */
+    val openedAt: String? = null,
+    val openedStep: Long? = null,
     /**
      * One of: pending, accepted, revoked, expired.
      */

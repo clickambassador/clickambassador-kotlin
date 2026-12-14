@@ -26,13 +26,21 @@ data class CreatorSocialAccount(
     val followersVerified: Boolean,
     val ownershipVerified: Boolean,
     /**
-     * One of: none, oauth, bio_code, manual.
+     * One of: none, oauth, bio_code, manual, dm_code.
      */
     val ownershipProof: String,
     /**
      * The code to paste into the account's public bio, once verification was started
      */
     val verificationCode: String? = null,
+    /**
+     * A proof by code lasts 90 days: after this the account is unverified until proven again. Null for sign-in and unverified accounts Format: date-time.
+     */
+    val verifyAgainBy: String? = null,
+    /**
+     * When a code was last sent to the account by direct message; null when none is waiting Format: date-time.
+     */
+    val messageCodeSentAt: String? = null,
     /**
      * Format: date-time.
      */

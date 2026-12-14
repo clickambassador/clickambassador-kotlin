@@ -103,7 +103,7 @@ class OrdersResource internal constructor(private val transport: Transport) {
      * Asks the creator to revise a delivered order, with a note saying what should change. Uses one of the revisions the package includes; when none are left the call answers 409 and the choice is to approve or to contact the creator. Free.
      *
      * Operation `orders.request_revision`; audience business; scopes orders:write.
-     * Flags: mutates.
+     * Flags: mutates, dryRun.
      */
     suspend fun requestRevision(
         id: String,

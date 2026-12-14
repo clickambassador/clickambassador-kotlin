@@ -59,6 +59,14 @@ data class Campaign(
     val paidCents: Long,
     val moderationNote: String? = null,
     /**
+     * Why a `paused` campaign is paused: `manual` (a member paused it), `moderation` (Click Ambassador did; `moderationNote` says why), `payment_failed` (an invoice of the organization is overdue). Null in every other status; a campaign out of money is `budget_exhausted`, not paused One of: manual, moderation, payment_failed.
+     */
+    val pausedReason: String? = null,
+    /**
+     * The user who paused it; null when it was paused automatically Format: uuid.
+     */
+    val pausedBy: String? = null,
+    /**
      * Format: uuid.
      */
     val createdBy: String? = null,
@@ -66,6 +74,7 @@ data class Campaign(
      * Format: date-time.
      */
     val publishedAt: String? = null,
+    val termsVersion: Long,
     /**
      * Format: date-time.
      */

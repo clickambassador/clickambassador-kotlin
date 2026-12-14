@@ -14,6 +14,9 @@ import kotlinx.serialization.json.JsonElement
  * Operations under `profile`.
  */
 class ProfileResource internal constructor(private val transport: Transport) {
+    /** Operations under `profile.referrals`. */
+    val referrals: ProfileReferralsResource = ProfileReferralsResource(transport)
+
     /** Operations under `profile.trust`. */
     val trust: ProfileTrustResource = ProfileTrustResource(transport)
 
@@ -35,7 +38,7 @@ class ProfileResource internal constructor(private val transport: Transport) {
     /**
      * Edit the creator's profile.
      *
-     * Changes only the fields sent; the public page (when listed) shows them at once. Images are given as https URLs: files cannot be uploaded through the API. `listedPublicly: false` removes the creator from the public directory. A taken or reserved username answers 409 or 422.
+     * Changes only the fields sent; the public page (when listed) shows them at once. Images are given as https URLs: files cannot be uploaded through the API. `listedPublicly: false` removes the creator from the public directory. `showcaseClips: true` lets the companies the creator worked with show their verified clips on public pages (with an earnings band, never the amount); false takes them down at once. A taken or reserved username answers 409 or 422.
      *
      * Operation `profile.update`; audience creator; scopes profile:write.
      * Flags: mutates, idempotent.

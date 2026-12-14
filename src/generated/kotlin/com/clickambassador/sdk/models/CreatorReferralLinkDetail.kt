@@ -14,7 +14,7 @@ data class CreatorReferralLinkDetail(
      */
     val participationId: String,
     /**
-     * One of: invited, applied, pending_approval, approved, active, suspended, rejected, completed, withdrawn.
+     * One of: invited, applied, pending_approval, waitlisted, approved, active, suspended, rejected, completed, withdrawn.
      */
     val participationStatus: String,
     /**

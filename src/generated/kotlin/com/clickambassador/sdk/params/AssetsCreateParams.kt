@@ -39,4 +39,14 @@ class AssetsCreateParams : Params() {
      * The campaign the asset belongs to; null keeps it in the organization's library Format: uuid.
      */
     var campaignId: String? by body("campaignId")
+
+    /**
+     * The id of one of the campaign's brief angles: the asset is part of that angle's kit, and creators who pick the angle get it. Null: for every angle. Needs `campaignId`
+     */
+    var angleId: String? by body("angleId")
+
+    /**
+     * The platform the asset is cut for (a 9:16 cut for TikTok, a 16:9 one for YouTube); null: for any One of: tiktok, instagram, youtube, facebook, x.
+     */
+    var platform: String? by body("platform")
 }

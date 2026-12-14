@@ -38,6 +38,10 @@ data class PublicCampaignCard(
      */
     val endsAt: String? = null,
     val orgName: String,
+    /**
+     * Whether the organization behind the campaign is verified
+     */
+    val orgVerified: Boolean,
     val brand: PublicCampaignCard.Brand? = null,
     val headline: JsonElement,
     /**

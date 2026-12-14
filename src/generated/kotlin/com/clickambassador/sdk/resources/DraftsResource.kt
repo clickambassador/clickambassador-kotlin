@@ -62,7 +62,7 @@ class DraftsResource internal constructor(private val transport: Transport) {
      * The creator may now post it and submit the publication with this draft's id; one approved draft backs one publication. Needs the member to review content; moves no money. A note is optional.
      *
      * Operation `drafts.approve`; audience business; scopes publications:write.
-     * Flags: mutates.
+     * Flags: mutates, dryRun.
      */
     suspend fun approve(
         id: String,
@@ -76,7 +76,7 @@ class DraftsResource internal constructor(private val transport: Transport) {
      * Sends the draft back with a note or comments (optionally at a second of the video); the creator answers with a new version. Allowed `config.approval.maxRevisions` times per draft, then it must be approved or rejected (409).
      *
      * Operation `drafts.request_changes`; audience business; scopes publications:write.
-     * Flags: mutates.
+     * Flags: mutates, dryRun.
      */
     suspend fun requestChanges(
         id: String,
@@ -90,7 +90,7 @@ class DraftsResource internal constructor(private val transport: Transport) {
      * Ends this draft with a reason the creator reads. The creator can send a different draft.
      *
      * Operation `drafts.reject`; audience business; scopes publications:write.
-     * Flags: mutates.
+     * Flags: mutates, dryRun.
      */
     suspend fun reject(
         id: String,
@@ -104,7 +104,7 @@ class DraftsResource internal constructor(private val transport: Transport) {
      * Approves, sends back or rejects up to 100 pending drafts of the organization in one call, with one note for all (required unless approving). Each draft is answered by itself: `results` says which went through and why another did not (already answered, the revision limit); an id that is not one of the organization's drafts fails the whole call with 404. Approving pays a campaign's sample fee where one is set.
      *
      * Operation `drafts.bulk_review`; audience business; scopes publications:write.
-     * Flags: mutates.
+     * Flags: mutates, dryRun.
      */
     suspend fun bulkReview(
         options: RequestOptions = RequestOptions.Default,

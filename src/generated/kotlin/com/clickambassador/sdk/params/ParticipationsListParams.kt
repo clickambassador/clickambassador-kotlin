@@ -23,7 +23,17 @@ class ParticipationsListParams : Params() {
     var campaignId: String by query("campaignId")
 
     /**
-     * One of: invited, applied, pending_approval, approved, active, suspended, rejected, completed, withdrawn.
+     * One of: invited, applied, pending_approval, waitlisted, approved, active, suspended, rejected, completed, withdrawn.
      */
     var status: String by query("status")
+
+    /**
+     * Only applications your team shortlisted (true) or did not (false)
+     */
+    var shortlisted: Boolean by query("shortlisted")
+
+    /**
+     * One of: newest, score.
+     */
+    var sort: String by query("sort")
 }

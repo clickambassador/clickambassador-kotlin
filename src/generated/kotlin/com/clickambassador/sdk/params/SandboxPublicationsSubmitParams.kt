@@ -37,4 +37,9 @@ class SandboxPublicationsSubmitParams : Params() {
      * The approved draft this clip was made from; when absent, the creator's newest approved draft without a post is used Format: uuid.
      */
     var draftId: String by body("draftId")
+
+    /**
+     * The video as it was posted, a file at a public https address: its frames and what is said in it are compared with the approved draft (`postMatch` on the draft). Post a different video than the approved one to see the clip held Format: uri.
+     */
+    var videoUrl: String by body("videoUrl")
 }

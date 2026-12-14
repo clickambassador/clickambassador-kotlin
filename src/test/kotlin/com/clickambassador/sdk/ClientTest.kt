@@ -199,7 +199,7 @@ class ClientTest {
                     ?.toInt() ?: 1
             val card =
                 """{"id":"c$page","name":"n","description":null,"type":"clipping","status":"active","accessMode":"open",""" +
-                    """"platforms":[],"industry":null,"startsAt":null,"endsAt":null,"orgName":"o","brand":null,""" +
+                    """"platforms":[],"industry":null,"startsAt":null,"endsAt":null,"orgName":"o","orgVerified":false,"brand":null,""" +
                     """"headline":{"type":"clipping"},"summary":null,"coverUrl":null}"""
             MockApi.Answer(200, """{"data":[$card],"pagination":{"page":$page,"pageSize":1,"hasMore":${page < 3}}}""")
         }) { api ->
@@ -220,7 +220,7 @@ class ClientTest {
     fun dryRunIsSentOnlyWhereSupported() =
         mock({ MockApi.Answer(200, """{"data":$brand}""") }) { api ->
             val client = api.client("ca_org_x")
-            assertFailsWith<IllegalArgumentException> { client.brands.create(RequestOptions.DryRun) { name = "Acme" } }
+            assertFailsWith<IllegalArgumentException> { client.campaigns.refund("c1", RequestOptions.DryRun) }
             assertEquals(0, api.calls.size)
             assertTrue(Operations.CAMPAIGNS_PUBLISH.dryRun)
             client.request("campaigns.publish", mapOf("id" to "c 1"), RequestOptions.DryRun)

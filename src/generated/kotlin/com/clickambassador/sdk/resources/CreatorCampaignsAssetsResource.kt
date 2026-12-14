@@ -17,7 +17,7 @@ class CreatorCampaignsAssetsResource internal constructor(private val transport:
     /**
      * A campaign's source material.
      *
-     * The files and links the business provides for a campaign (footage, logos, guidelines). Accepted participants get everything; anyone else who may view the campaign gets only the assets open to them. `canDownload` is false for view-only assets. Reads only.
+     * The files and links the business provides for a campaign (footage, logos, guidelines). Accepted participants get everything; anyone else who may view the campaign gets only the assets open to them. `canDownload` is false for view-only assets. An asset may be made for one of the brief's angles (`angleId`) or one platform (`platform`); `angle` and `platform` narrow the list to that kit, which always includes the assets made for every angle and platform. Reads only.
      *
      * Operation `creator.campaigns.assets.list`; audience creator; scopes applications:read.
      * Flags: idempotent.
@@ -25,5 +25,6 @@ class CreatorCampaignsAssetsResource internal constructor(private val transport:
     suspend fun list(
         id: String,
         options: RequestOptions = RequestOptions.Default,
-    ): List<CreatorCampaignAsset> = transport.execute(Operations.CREATOR_CAMPAIGNS_ASSETS_LIST, listOf(id), null, options)
+        block: CreatorCampaignsAssetsListParams.() -> Unit = {},
+    ): List<CreatorCampaignAsset> = transport.execute(Operations.CREATOR_CAMPAIGNS_ASSETS_LIST, listOf(id), CreatorCampaignsAssetsListParams().apply(block), options)
 }

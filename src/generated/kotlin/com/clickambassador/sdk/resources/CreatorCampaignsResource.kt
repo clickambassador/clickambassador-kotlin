@@ -19,6 +19,9 @@ class CreatorCampaignsResource internal constructor(private val transport: Trans
     /** Operations under `creator.campaigns.assets`. */
     val assets: CreatorCampaignsAssetsResource = CreatorCampaignsAssetsResource(transport)
 
+    /** Operations under `creator.campaigns.clips`. */
+    val clips: CreatorCampaignsClipsResource = CreatorCampaignsClipsResource(transport)
+
     /**
      * The creator's campaigns, applications and invitations.
      *
@@ -58,7 +61,8 @@ class CreatorCampaignsResource internal constructor(private val transport: Trans
     suspend fun get(
         id: String,
         options: RequestOptions = RequestOptions.Default,
-    ): CreatorCampaignOffer = transport.execute(Operations.CREATOR_CAMPAIGNS_GET, listOf(id), null, options)
+        block: CreatorCampaignsGetParams.() -> Unit = {},
+    ): CreatorCampaignOffer = transport.execute(Operations.CREATOR_CAMPAIGNS_GET, listOf(id), CreatorCampaignsGetParams().apply(block), options)
 
     /**
      * Join a campaign, apply to it, or accept an invitation to it.

@@ -13,6 +13,12 @@ import kotlinx.serialization.json.JsonElement
  * Operations under `analytics.campaign`.
  */
 class AnalyticsCampaignResource internal constructor(private val transport: Transport) {
+    /** Operations under `analytics.campaign.funnel`. */
+    val funnel: AnalyticsCampaignFunnelResource = AnalyticsCampaignFunnelResource(transport)
+
+    /** Operations under `analytics.campaign.clips`. */
+    val clips: AnalyticsCampaignClipsResource = AnalyticsCampaignClipsResource(transport)
+
     /**
      * Campaign analytics.
      *

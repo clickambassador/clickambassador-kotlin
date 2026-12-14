@@ -30,6 +30,14 @@ data class CreatorRelationship(
     val source: String? = null,
     val preferredCompensation: String? = null,
     /**
+     * Format: uuid.
+     */
+    val ownerUserId: String? = null,
+    /**
+     * Values of the organization's custom fields (creator_fields.list), by field id
+     */
+    val customFields: Map<String, String>,
+    /**
      * Format: date-time.
      */
     val createdAt: String,

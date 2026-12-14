@@ -54,5 +54,6 @@ class PublicCampaignsResource internal constructor(private val transport: Transp
     suspend fun get(
         id: String,
         options: RequestOptions = RequestOptions.Default,
-    ): PublicCampaign = transport.execute(Operations.PUBLIC_CAMPAIGNS_GET, listOf(id), null, options)
+        block: PublicCampaignsGetParams.() -> Unit = {},
+    ): PublicCampaign = transport.execute(Operations.PUBLIC_CAMPAIGNS_GET, listOf(id), PublicCampaignsGetParams().apply(block), options)
 }

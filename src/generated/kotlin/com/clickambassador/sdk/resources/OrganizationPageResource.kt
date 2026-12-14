@@ -6,6 +6,8 @@ import com.clickambassador.sdk.Page
 import com.clickambassador.sdk.RequestOptions
 import com.clickambassador.sdk.Transport
 import com.clickambassador.sdk.models.Organization
+import com.clickambassador.sdk.models.PageAnalytics
+import com.clickambassador.sdk.models.PageSource
 import com.clickambassador.sdk.params.*
 import kotlinx.coroutines.flow.Flow
 import kotlinx.serialization.json.JsonElement
@@ -17,13 +19,37 @@ class OrganizationPageResource internal constructor(private val transport: Trans
     /**
      * Edit the public company page.
      *
-     * Changes what creators see on the organization's public page: tagline, description, industry, website, logo and cover (as addresses), accent colour (#rrggbb), up to 8 links and the featured campaign (one of this organization's). Only the fields sent change; send null to clear one. Public at once.
+     * Changes what creators see on the organization's public page, which is at /companies/<slug> and at the short /<slug>; `slug` changes that address. The header: tagline, description, industry, website, logo and cover (as addresses), accent colour (#rrggbb), up to 8 links. The page itself: `sections` (their order, and which are hidden), `about`, `values` (3 to 6 cards), `faq`, `gallery` (images and videos), `press`, `contact`, `guidelines` (do's, don'ts, approved and banned claims), `featuredCampaignIds` (pinned, in order; `featuredCampaignId` is the single form of the same thing), `stats` (which figures computed by Click Ambassador the page shows), `videoUrl`, `secondaryColor`, `logoDarkUrl`, `coverFocus`, `coverMobileUrl` (a crop for phones), `theme` (button corners and heading style, from fixed lists) and `seo` (title, description and image of a shared link; `noindex`). An address is one you host or the `url` assets.upload_url returned. Only the fields sent change, each as a whole; send null to clear one. Public at once.
      *
      * Operation `organization.page.update`; audience business; scopes organization:write.
-     * Flags: mutates, idempotent.
+     * Flags: mutates, idempotent, dryRun.
      */
     suspend fun update(
         options: RequestOptions = RequestOptions.Default,
         block: OrganizationPageUpdateParams.() -> Unit = {},
     ): Organization = transport.execute(Operations.ORGANIZATION_PAGE_UPDATE, emptyList(), OrganizationPageUpdateParams().apply(block), options)
+
+    /**
+     * Recruiting links: visits and applications per source.
+     *
+     * A link to the company page or to a campaign listing with `?ref=<source>` (letters, digits, - and _, like `?ref=tiktok-bio`) is counted under that source, and a creator who arrives by it and applies or joins keeps it on the application. Per source: `visits` (openings of the company page and of listings, one per visitor, page and day; bots are left out), `uniqueVisitors` (different visitors among them, told apart per day by a hash of address and browser that is not kept beyond it), `applicationsStarted` (join forms opened) and `applications` (creators who applied or joined). The row with `source` null counts openings without a ref. Most visited first. Reads only.
+     *
+     * Operation `organization.page.sources`; audience business; scopes analytics:read.
+     * Flags: idempotent.
+     */
+    suspend fun sources(
+        options: RequestOptions = RequestOptions.Default,
+    ): List<PageSource> = transport.execute(Operations.ORGANIZATION_PAGE_SOURCES, emptyList(), null, options)
+
+    /**
+     * Company page and listings in figures.
+     *
+     * Over the company page and the organization's campaign listings together: `views` and `uniqueVisitors` (counted as in organization.page.sources), `applicationsStarted` (join forms opened by signed-in creators) and `applicationsFinished` (creators who applied or joined, by any way in), `sections` (for each part of the company page, in how many visits it scrolled into view) and `sources` (the rows of organization.page.sources). Counted from the day visitors were first told apart; earlier openings are in `views` only. Reads only.
+     *
+     * Operation `organization.page.analytics`; audience business; scopes analytics:read.
+     * Flags: idempotent.
+     */
+    suspend fun analytics(
+        options: RequestOptions = RequestOptions.Default,
+    ): PageAnalytics = transport.execute(Operations.ORGANIZATION_PAGE_ANALYTICS, emptyList(), null, options)
 }

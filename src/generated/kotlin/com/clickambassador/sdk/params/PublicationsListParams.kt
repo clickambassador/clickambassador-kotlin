@@ -35,7 +35,7 @@ class PublicationsListParams : Params() {
     var creatorId: String by query("creatorId")
 
     /**
-     * Library only: clips that take this one of the brief's angles
+     * Clips that take this one of the brief's angles, by its id
      */
     var angle: String by query("angle")
 

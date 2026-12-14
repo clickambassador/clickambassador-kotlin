@@ -29,6 +29,8 @@ data class ContentDraft(
      * One of: tiktok, instagram, youtube, facebook, x.
      */
     val platform: String,
+    val angle: String? = null,
+    val hook: String? = null,
     /**
      * One of: pending, changes_requested, approved, rejected.
      */
@@ -38,21 +40,29 @@ data class ContentDraft(
      */
     val rounds: List<ContentDraft.Round>,
     /**
-     * The current version against the brief: mentions, hashtags, disclosure, prohibited claims (word for word, and by meaning where a reader is configured), length and frame
+     * The current version against the brief: mentions (written or said), `spokenMentions` (must be said), hashtags, disclosure, prohibited claims (in the caption and in what is said, word for word, and by meaning where the organization saved an AI key), length and frame
      */
     val checks: List<ContentDraft.Check>,
+    /**
+     * What is said in the current version's video, heard by our own speech-to-text; `text` is empty when nobody speaks. Null when the draft is not a video file at a public https address (a page that plays it cannot be heard)
+     */
+    val transcript: ContentDraft.Transcript? = null,
     /**
      * Format: uuid.
      */
     val publicationId: String? = null,
     /**
-     * The published post compared with this draft (hashtags, length), where the platform lets the post be read; null until then. Not ok: the publication waits for a reviewer and earns nothing meanwhile
+     * The published post compared with this draft, once; null until then. `ok: false`: the publication waits for a reviewer and earns nothing meanwhile (fraud alert `draft_mismatch`)
      */
     val postMatch: ContentDraft.PostMatch? = null,
     /**
      * Format: date-time.
      */
     val submittedAt: String,
+    /**
+     * Format: date-time.
+     */
+    val slaWarnedAt: String? = null,
     /**
      * Format: date-time.
      */
@@ -111,7 +121,41 @@ data class ContentDraft(
     data class Check(
         val rule: String,
         val ok: Boolean,
+        /**
+         * One of: mention, spoken, hashtag, disclosure, claim, length, frame.
+         */
+        val kind: String? = null,
+        /**
+         * The mention, hashtag, disclosure or claim the rule is about
+         */
+        val value: String? = null,
+        /**
+         * Whether it is written in the caption or hashtags
+         */
+        val caption: Boolean? = null,
+        /**
+         * Whether it is said in the video; null when the video could not be heard (the draft is not a video file, or it has no sound)
+         */
+        val transcript: Boolean? = null,
+        /**
+         * Where in the video it is said
+         */
+        val atSeconds: Double? = null,
     )
+
+    @Serializable
+    data class Transcript(
+        val language: String,
+        val text: String,
+        val segments: List<ContentDraft.Transcript.Segment>,
+    ) {
+        @Serializable
+        data class Segment(
+            val start: Double,
+            val end: Double,
+            val text: String,
+        )
+    }
 
     @Serializable
     data class PostMatch(
@@ -119,11 +163,73 @@ data class ContentDraft(
          * Format: date-time.
          */
         val checkedAt: String,
-        val ok: Boolean,
+        /**
+         * False when a check failed, true when every check that ran passed, null when none could run
+         */
+        val ok: Boolean? = null,
         val problems: List<String>,
         /**
-         * The video itself, where the platform publishes pictures of it (YouTube): `match` when those pictures are moments of the approved draft, `differ` when they are not (a problem), `unread` when the draft is a link to a page and not a video file; absent where the platform gives no pictures One of: match, differ, unread.
+         * The `video` check in one word; `unread`: the draft is a link to a page and not a video file One of: match, differ, unread.
          */
         val frames: String? = null,
-    )
+        /**
+         * Each comparison. `ok: null` with a `reason` means it could not run (`platform_does_not_expose_text`, `platform_does_not_expose_length`, `platform_does_not_expose_media`, `draft_is_not_a_video_file`, `draft_does_not_state_its_length`, `could_not_be_heard`, `no_speech`): never a pass. `video`: `stills_phash` compares the pictures a platform publishes of the video (YouTube) with the draft's frames, `frame_phash` the posted file itself (sandbox `videoUrl`). `audio`: `transcript` compares what is said, where the posted file can be heard
+         */
+        val checks: ContentDraft.PostMatch.Checks? = null,
+    ) {
+        /**
+         * Each comparison. `ok: null` with a `reason` means it could not run (`platform_does_not_expose_text`, `platform_does_not_expose_length`, `platform_does_not_expose_media`, `draft_is_not_a_video_file`, `draft_does_not_state_its_length`, `could_not_be_heard`, `no_speech`): never a pass. `video`: `stills_phash` compares the pictures a platform publishes of the video (YouTube) with the draft's frames, `frame_phash` the posted file itself (sandbox `videoUrl`). `audio`: `transcript` compares what is said, where the posted file can be heard
+         */
+        @Serializable
+        data class Checks(
+            val hashtags: ContentDraft.PostMatch.Checks.Hashtags,
+            val length: ContentDraft.PostMatch.Checks.Length,
+            val video: ContentDraft.PostMatch.Checks.Video,
+            val audio: ContentDraft.PostMatch.Checks.Audio,
+        ) {
+            @Serializable
+            data class Hashtags(
+                val ok: Boolean? = null,
+                val reason: String? = null,
+                val similarity: Double? = null,
+                val method: String? = null,
+                val threshold: Double? = null,
+                val draftSeconds: Double? = null,
+                val postSeconds: Double? = null,
+            )
+
+            @Serializable
+            data class Length(
+                val ok: Boolean? = null,
+                val reason: String? = null,
+                val similarity: Double? = null,
+                val method: String? = null,
+                val threshold: Double? = null,
+                val draftSeconds: Double? = null,
+                val postSeconds: Double? = null,
+            )
+
+            @Serializable
+            data class Video(
+                val ok: Boolean? = null,
+                val reason: String? = null,
+                val similarity: Double? = null,
+                val method: String? = null,
+                val threshold: Double? = null,
+                val draftSeconds: Double? = null,
+                val postSeconds: Double? = null,
+            )
+
+            @Serializable
+            data class Audio(
+                val ok: Boolean? = null,
+                val reason: String? = null,
+                val similarity: Double? = null,
+                val method: String? = null,
+                val threshold: Double? = null,
+                val draftSeconds: Double? = null,
+                val postSeconds: Double? = null,
+            )
+        }
+    }
 }

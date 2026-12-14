@@ -46,7 +46,7 @@ class PublicCompaniesResource internal constructor(private val transport: Transp
     /**
      * One company page.
      *
-     * A company's public page: description, brands, visible reviews by creators and its open campaigns (`page` pages those). A suspended company or one without an open campaign reads as not found. Needs no credentials.
+     * A company's public page: description, its sections (about, value cards, results, top creators, gallery, questions, press, brand guidelines, contact), featured campaigns, `trust` figures computed from records, brands, visible reviews by creators and its open campaigns (`page` pages those). A suspended company or one without an open campaign reads as not found. Needs no credentials.
      *
      * Operation `public.companies.get`; no credentials needed.
      * Flags: idempotent.

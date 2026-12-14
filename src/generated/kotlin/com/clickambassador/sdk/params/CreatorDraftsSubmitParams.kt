@@ -51,4 +51,14 @@ class CreatorDraftsSubmitParams : Params() {
      * Where it will be posted One of: tiktok, instagram, youtube, facebook, x.
      */
     var platform: String by body("platform")
+
+    /**
+     * Which of the brief's `angles` the clip will take, by id or name; the clip made from the draft takes it too, and earns at the angle's `cpmPercent` when it has one
+     */
+    var angle: String by body("angle")
+
+    /**
+     * The hook of the angle's library (`brief.angles\[\].hooks`) the clip opens with, as written there. Named without `angle`, it brings the one angle that has it. The business compares hooks in publications.by_angle
+     */
+    var hook: String by body("hook")
 }

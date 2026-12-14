@@ -33,7 +33,7 @@ class BrandsResource internal constructor(private val transport: Transport) {
      * Adds a brand campaigns can run under, with its website, description and logo address. Needs a member who manages the organization. Free.
      *
      * Operation `brands.create`; audience business; scopes organization:write.
-     * Flags: mutates.
+     * Flags: mutates, dryRun.
      */
     suspend fun create(
         options: RequestOptions = RequestOptions.Default,
@@ -46,7 +46,7 @@ class BrandsResource internal constructor(private val transport: Transport) {
      * Replaces the brand's name, website, description and logo address with what is sent; a field left out is cleared. Campaigns under the brand show the change at once.
      *
      * Operation `brands.update`; audience business; scopes organization:write.
-     * Flags: mutates, idempotent.
+     * Flags: mutates, idempotent, dryRun.
      */
     suspend fun update(
         id: String,
@@ -60,7 +60,7 @@ class BrandsResource internal constructor(private val transport: Transport) {
      * Removes the brand for good. Campaigns that used it keep running without a brand.
      *
      * Operation `brands.delete`; audience business; scopes organization:write.
-     * Flags: mutates, idempotent, destructive.
+     * Flags: mutates, idempotent, destructive, dryRun.
      */
     suspend fun delete(
         id: String,

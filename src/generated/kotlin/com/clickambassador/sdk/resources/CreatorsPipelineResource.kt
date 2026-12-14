@@ -20,7 +20,7 @@ class CreatorsPipelineResource internal constructor(private val transport: Trans
      * Sets where the creator stands in this organization's recruiting pipeline, forwards or backwards. Invitations, applications and approvals also advance it on their own. Private to the organization. Free.
      *
      * Operation `creators.pipeline.set`; audience business; scopes creators:write.
-     * Flags: mutates, idempotent.
+     * Flags: mutates, idempotent, dryRun.
      */
     suspend fun set(
         creatorId: String,

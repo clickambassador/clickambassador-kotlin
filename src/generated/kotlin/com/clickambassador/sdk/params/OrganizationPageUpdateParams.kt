@@ -10,6 +10,11 @@ import kotlinx.serialization.json.JsonElement
  * Input of `organization.page.update`: Edit the public company page.
  */
 class OrganizationPageUpdateParams : Params() {
+    /**
+     * The company's address: the page is at /companies/<slug> and at the short /<slug>. Lowercase letters, digits and hyphens, 2 to 48 characters, not a name Click Ambassador uses itself (`invalid`) or another company has (`conflict`). The old address redirects to the new one for good and stays reserved for this organization (`previousSlugs`)
+     */
+    var slug: String by body("slug")
+
     var tagline: String? by body("tagline")
 
     var description: String? by body("description")
@@ -40,6 +45,73 @@ class OrganizationPageUpdateParams : Params() {
      */
     var featuredCampaignId: String? by body("featuredCampaignId")
 
+    var sections: OrganizationPageUpdateParams.Sections? by body("sections")
+
+    /**
+     * Plain text. A blank line starts a paragraph; a line starting with `## ` is a heading
+     */
+    var about: String? by body("about")
+
+    /**
+     * Why creators work with the company: none, or 3 to 6 cards
+     */
+    var values: List<OrganizationPageUpdateParams.Value>? by body("values")
+
+    var faq: List<OrganizationPageUpdateParams.Faq>? by body("faq")
+
+    var gallery: List<OrganizationPageUpdateParams.Gallery>? by body("gallery")
+
+    /**
+     * "As seen on": where the company was written about
+     */
+    var press: List<OrganizationPageUpdateParams.Press>? by body("press")
+
+    var contact: List<OrganizationPageUpdateParams.Contact>? by body("contact")
+
+    /**
+     * Campaigns of this organization pinned to the top of the page, in this order, while they are listed
+     */
+    var featuredCampaignIds: List<String>? by body("featuredCampaignIds")
+
+    /**
+     * Which computed figures the page shows. Each appears only once there are enough records behind it
+     */
+    var stats: List<String>? by body("stats")
+
+    /**
+     * A video in place of the cover: an uploaded MP4 (assets.upload_url), or a YouTube or TikTok link Format: uri.
+     */
+    var videoUrl: String? by body("videoUrl")
+
+    /**
+     * With the accent colour, shades the band behind the page header
+     */
+    var secondaryColor: String? by body("secondaryColor")
+
+    /**
+     * The logo shown to visitors whose device uses a dark theme Format: uri.
+     */
+    var logoDarkUrl: String? by body("logoDarkUrl")
+
+    /**
+     * A cover cropped for phones, shown in place of the cover on screens narrower than 640 px Format: uri.
+     */
+    var coverMobileUrl: String? by body("coverMobileUrl")
+
+    var theme: OrganizationPageUpdateParams.Theme? by body("theme")
+
+    /**
+     * The point of the cover image that stays in view when it is cropped, in percent from the left and from the top
+     */
+    var coverFocus: OrganizationPageUpdateParams.CoverFocus? by body("coverFocus")
+
+    var seo: OrganizationPageUpdateParams.Seo? by body("seo")
+
+    /**
+     * Brand guidelines, shown on the company page and linked from every campaign's brief
+     */
+    var guidelines: OrganizationPageUpdateParams.Guidelines? by body("guidelines")
+
     @Serializable
     data class SocialLink(
         val label: String,
@@ -47,5 +119,117 @@ class OrganizationPageUpdateParams : Params() {
          * http or https Format: uri.
          */
         val url: String,
+    )
+
+    @Serializable
+    data class Sections(
+        /**
+         * Sections in the order the page shows them; ones left out follow in the usual order
+         */
+        val order: List<String>? = null,
+        /**
+         * Sections the page leaves out. `campaigns` is always shown
+         */
+        val hidden: List<String>? = null,
+    )
+
+    @Serializable
+    data class Value(
+        /**
+         * One of: dollar, bolt, clock, shield, heart, star, users, chart, message, globe.
+         */
+        val icon: String,
+        val title: String,
+        val text: String,
+    )
+
+    @Serializable
+    data class Faq(
+        val question: String,
+        val answer: String,
+    )
+
+    @Serializable
+    data class Gallery(
+        /**
+         * One of: image, video.
+         */
+        val type: String? = null,
+        /**
+         * An address you host, or the `url` assets.upload_url returned. A video: an uploaded file, or a YouTube or TikTok link Format: uri.
+         */
+        val url: String,
+        val caption: String? = null,
+    )
+
+    @Serializable
+    data class Press(
+        val name: String,
+        /**
+         * Format: uri.
+         */
+        val url: String,
+        /**
+         * Format: uri.
+         */
+        val logoUrl: String? = null,
+    )
+
+    @Serializable
+    data class Contact(
+        /**
+         * Like Email or Discord
+         */
+        val label: String,
+        /**
+         * An email address or a link
+         */
+        val value: JsonElement,
+    )
+
+    @Serializable
+    data class Theme(
+        /**
+         * Corners of the page's buttons: rounded, pill or square One of: rounded, pill, square.
+         */
+        val buttons: String? = null,
+        /**
+         * How the page's headings are set in the one font the site ships: heavy (extra bold), medium (semibold) or caps (capitals) One of: heavy, medium, caps.
+         */
+        val headings: String? = null,
+    )
+
+    /**
+     * The point of the cover image that stays in view when it is cropped, in percent from the left and from the top
+     */
+    @Serializable
+    data class CoverFocus(
+        val x: Long,
+        val y: Long,
+    )
+
+    @Serializable
+    data class Seo(
+        val title: String? = null,
+        val description: String? = null,
+        /**
+         * The picture a shared link shows; the cover otherwise Format: uri.
+         */
+        val imageUrl: String? = null,
+        /**
+         * Asks search engines not to list the company page
+         */
+        val noindex: Boolean? = null,
+    )
+
+    /**
+     * Brand guidelines, shown on the company page and linked from every campaign's brief
+     */
+    @Serializable
+    data class Guidelines(
+        val dos: List<String>? = null,
+        val donts: List<String>? = null,
+        val approvedClaims: List<String>? = null,
+        val bannedClaims: List<String>? = null,
     )
 }

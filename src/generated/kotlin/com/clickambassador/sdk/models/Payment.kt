@@ -34,6 +34,7 @@ data class Payment(
     val status: String,
     val provider: String,
     val externalId: String? = null,
+    val autoTopUp: Boolean,
     /**
      * Format: date-time.
      */

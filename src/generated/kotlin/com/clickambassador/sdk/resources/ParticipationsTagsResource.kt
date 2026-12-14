@@ -20,7 +20,7 @@ class ParticipationsTagsResource internal constructor(private val transport: Tra
      * Sets the organization's private labels on one participant (for sorting the participant list). Replaces the whole set; send an empty list to clear. The creator never sees them. Free.
      *
      * Operation `participations.tags.set`; audience business; scopes participations:write.
-     * Flags: mutates, idempotent.
+     * Flags: mutates, idempotent, dryRun.
      */
     suspend fun set(
         id: String,

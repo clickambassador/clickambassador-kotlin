@@ -34,7 +34,7 @@ class OrganizationAiKeyResource internal constructor(private val transport: Tran
      * Deletes the stored key. From then on drafts are checked for prohibited claims word for word only, and nothing more is billed to the key. Checks already made stay on their drafts.
      *
      * Operation `organization.ai_key.remove`; audience business; scopes organization:write.
-     * Flags: mutates, idempotent, destructive.
+     * Flags: mutates, idempotent, destructive, dryRun.
      */
     suspend fun remove(
         options: RequestOptions = RequestOptions.Default,

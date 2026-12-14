@@ -38,7 +38,7 @@ class CreatorListsResource internal constructor(private val transport: Transport
      * Makes an empty named list to collect creators in, for example a shortlist to invite together (read its members and pass their ids to invitations.create). Free.
      *
      * Operation `creator_lists.create`; audience business; scopes creators:write.
-     * Flags: mutates.
+     * Flags: mutates, dryRun.
      */
     suspend fun create(
         options: RequestOptions = RequestOptions.Default,
@@ -64,7 +64,7 @@ class CreatorListsResource internal constructor(private val transport: Transport
      * Changes the list's name; its members stay.
      *
      * Operation `creator_lists.rename`; audience business; scopes creators:write.
-     * Flags: mutates, idempotent.
+     * Flags: mutates, idempotent, dryRun.
      */
     suspend fun rename(
         id: String,
@@ -78,7 +78,7 @@ class CreatorListsResource internal constructor(private val transport: Transport
      * Removes the list and its memberships for good. The creators themselves, and the organization's notes and pipeline status for them, stay.
      *
      * Operation `creator_lists.delete`; audience business; scopes creators:write.
-     * Flags: mutates, idempotent, destructive.
+     * Flags: mutates, idempotent, destructive, dryRun.
      */
     suspend fun delete(
         id: String,

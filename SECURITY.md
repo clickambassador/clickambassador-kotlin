@@ -12,7 +12,7 @@ https://clickambassador.com (Developers, in the business or creator dashboard) o
 Every release artifact carries a build-provenance attestation made by GitHub Actions in this repository:
 
 ```sh
-gh attestation verify clickambassador-kotlin-0.1.0.jar --repo clickambassador/clickambassador-kotlin
+gh attestation verify clickambassador-kotlin-0.1.1.jar --repo clickambassador/clickambassador-kotlin
 ```
 
 Only the latest release receives fixes.

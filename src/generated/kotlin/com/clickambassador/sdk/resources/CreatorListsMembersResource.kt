@@ -21,7 +21,7 @@ class CreatorListsMembersResource internal constructor(private val transport: Tr
      * Puts the creator on the list; adding one who is already there changes nothing. Also starts the organization's record of the creator as a prospect. Free.
      *
      * Operation `creator_lists.members.add`; audience business; scopes creators:write.
-     * Flags: mutates, idempotent.
+     * Flags: mutates, idempotent, dryRun.
      */
     suspend fun add(
         id: String,
@@ -35,7 +35,7 @@ class CreatorListsMembersResource internal constructor(private val transport: Tr
      * Takes the creator off the list. Their notes and pipeline status stay.
      *
      * Operation `creator_lists.members.remove`; audience business; scopes creators:write.
-     * Flags: mutates, idempotent, destructive.
+     * Flags: mutates, idempotent, destructive, dryRun.
      */
     suspend fun remove(
         id: String,

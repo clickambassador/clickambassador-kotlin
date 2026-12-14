@@ -14,4 +14,9 @@ class ParticipationsRejectParams : Params() {
      * Shown to the creator
      */
     var note: String by body("note")
+
+    /**
+     * Another of the organization's campaigns, scheduled or active, to invite this creator to instead Format: uuid.
+     */
+    var inviteToCampaignId: String by body("inviteToCampaignId")
 }

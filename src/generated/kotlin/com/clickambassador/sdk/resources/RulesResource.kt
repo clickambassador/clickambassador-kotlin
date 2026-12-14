@@ -34,7 +34,7 @@ class RulesResource internal constructor(private val transport: Transport) {
      * Adds a rule that runs from now on. `auto_approve` accepts applicants as they apply, with the creating member's permissions. `view_milestone` pays `bonusCents` from the campaign budget each time a verified publication reaches `views`, once per publication: that is a standing commitment of money, so creating or changing such a rule needs the scope `money:write` and `bonusCents` within the token's daily cap. The other triggers only notify. View-based triggers are for clipping campaigns.
      *
      * Operation `rules.create`; audience business; scopes campaigns:write.
-     * Flags: mutates.
+     * Flags: mutates, dryRun.
      */
     suspend fun create(
         options: RequestOptions = RequestOptions.Default,
@@ -47,7 +47,7 @@ class RulesResource internal constructor(private val transport: Transport) {
      * Changes `enabled`, `config` (replaces the rule's settings; the trigger cannot change), or both. A switched-off rule does nothing until switched on again. Thresholds already announced are not announced again.
      *
      * Operation `rules.update`; audience business; scopes campaigns:write.
-     * Flags: mutates, idempotent.
+     * Flags: mutates, idempotent, dryRun.
      */
     suspend fun update(
         id: String,
@@ -61,7 +61,7 @@ class RulesResource internal constructor(private val transport: Transport) {
      * Removes the rule for good; it stops acting at once. What it already did (approvals, bonuses) stays. To pause a rule instead, use rules.update with enabled false.
      *
      * Operation `rules.delete`; audience business; scopes campaigns:write.
-     * Flags: mutates, idempotent, destructive.
+     * Flags: mutates, idempotent, destructive, dryRun.
      */
     suspend fun delete(
         id: String,

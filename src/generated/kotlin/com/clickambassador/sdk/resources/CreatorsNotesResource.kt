@@ -17,10 +17,10 @@ class CreatorsNotesResource internal constructor(private val transport: Transpor
     /**
      * Edit the organization's private notes about a creator.
      *
-     * Sets notes, tags, where the creator was found and the pay they prefer. Only the fields sent change; the first call starts the organization's record of the creator as a prospect. The creator never sees any of it. Free.
+     * Sets notes, tags, where the creator was found, the pay they prefer, the member who owns the relationship and the values of your custom fields (creator_fields.set defines them). Only the fields sent change; the first call starts the organization's record of the creator as a prospect. The creator never sees any of it. Free.
      *
      * Operation `creators.notes.update`; audience business; scopes creators:write.
-     * Flags: mutates, idempotent.
+     * Flags: mutates, idempotent, dryRun.
      */
     suspend fun update(
         creatorId: String,

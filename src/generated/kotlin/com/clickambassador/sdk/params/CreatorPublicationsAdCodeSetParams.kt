@@ -17,4 +17,9 @@ class CreatorPublicationsAdCodeSetParams : Params() {
      * The code exactly as the platform shows it; null withdraws it
      */
     var code: String? by body("code")
+
+    /**
+     * When the platform stops honouring the code, if it has an end; must be in the future Format: date-time.
+     */
+    var expiresAt: String? by body("expiresAt")
 }

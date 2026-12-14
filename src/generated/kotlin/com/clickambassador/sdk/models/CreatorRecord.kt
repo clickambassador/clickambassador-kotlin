@@ -22,6 +22,14 @@ data class CreatorRecord(
     val source: String? = null,
     val preferredCompensation: String? = null,
     /**
+     * The member who looks after this creator Format: uuid.
+     */
+    val ownerUserId: String? = null,
+    /**
+     * Values of the organization's custom fields (creator_fields.list), by field id
+     */
+    val customFields: Map<String, String>,
+    /**
      * Format: date-time.
      */
     val trackedSince: String? = null,
@@ -132,7 +140,7 @@ data class CreatorRecord(
          */
         val campaignStatus: String,
         /**
-         * One of: invited, applied, pending_approval, approved, active, suspended, rejected, completed, withdrawn.
+         * One of: invited, applied, pending_approval, waitlisted, approved, active, suspended, rejected, completed, withdrawn.
          */
         val participationStatus: String,
         /**

@@ -85,6 +85,10 @@ data class PublicCreator(
          */
         val verified: String? = null,
         /**
+         * With `verified`: the day (YYYY-MM-DD) the figures were read; they are read again every week
+         */
+        val asOf: String? = null,
+        /**
          * The largest age group One of: 13-17, 18-24, 25-34, 35-44, 45+.
          */
         val ageGroup: String? = null,

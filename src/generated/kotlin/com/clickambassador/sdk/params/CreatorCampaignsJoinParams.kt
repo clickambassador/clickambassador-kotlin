@@ -21,4 +21,9 @@ class CreatorCampaignsJoinParams : Params() {
      * Answers to the application questions, by question id
      */
     var answers: Map<String, String> by body("answers")
+
+    /**
+     * The `?ref=` of the recruiting link the creator came by, kept on the participation as `source`
+     */
+    var ref: String by body("ref")
 }

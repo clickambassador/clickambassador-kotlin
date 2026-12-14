@@ -69,6 +69,8 @@ class ProfileUpdateParams : Params() {
 
     var listedPublicly: Boolean by body("listedPublicly")
 
+    var showcaseClips: Boolean by body("showcaseClips")
+
     @Serializable
     data class Audience(
         /**

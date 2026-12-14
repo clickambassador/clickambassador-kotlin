@@ -26,12 +26,48 @@ class InvitationsCreateParams : Params() {
     var message: String by body("message")
 
     /**
+     * The title of the notification and email, with the same placeholders; absent: "{brand} invited you to join {campaign}"
+     */
+    var subject: String by body("subject")
+
+    /**
      * Send the invitation again this many days after it was created while it is unanswered, like \[3, 7\]; ascending, three at most
      */
     var followUpDays: List<Long> by body("followUpDays")
 
     /**
+     * Instead of followUpDays: the follow-up steps of a sequence, ascending by afterDays, five at most
+     */
+    var steps: List<InvitationsCreateParams.Step> by body("steps")
+
+    /**
+     * A second subject and/or first message. Recipients alternate between the two, so each half gets one; not for open links or handles
+     */
+    var variantB: InvitationsCreateParams.VariantB by body("variantB")
+
+    /**
      * Format: date-time.
      */
     var expiresAt: String by body("expiresAt")
+
+    @Serializable
+    data class Step(
+        /**
+         * Days after the invitation was created
+         */
+        val afterDays: Long,
+        /**
+         * This step's message, with the same placeholders; absent: the first message again
+         */
+        val message: String? = null,
+    )
+
+    /**
+     * A second subject and/or first message. Recipients alternate between the two, so each half gets one; not for open links or handles
+     */
+    @Serializable
+    data class VariantB(
+        val subject: String? = null,
+        val message: String? = null,
+    )
 }

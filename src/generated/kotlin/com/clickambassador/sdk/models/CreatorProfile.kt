@@ -45,6 +45,10 @@ data class CreatorProfile(
      */
     val listedPublicly: Boolean,
     /**
+     * Whether companies' public pages and campaign listings may show this creator's verified clips, with their name, the clip's views and a band of what they earned there (never the exact amount). Off unless the creator turns it on
+     */
+    val showcaseClips: Boolean,
+    /**
      * Whether the Stripe payout account, if any, can receive money
      */
     val payoutsEnabled: Boolean,
@@ -68,6 +72,10 @@ data class CreatorProfile(
          * Present when the figures were read from that platform's own analytics of the creator's connected account; absent: stated by the creator Always "youtube".
          */
         val verified: String? = null,
+        /**
+         * With `verified`: the day (YYYY-MM-DD) the figures were read; they are read again every week
+         */
+        val asOf: String? = null,
         /**
          * The largest age group One of: 13-17, 18-24, 25-34, 35-44, 45+.
          */

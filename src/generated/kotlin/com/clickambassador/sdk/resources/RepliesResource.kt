@@ -32,7 +32,7 @@ class RepliesResource internal constructor(private val transport: Transport) {
      * Stores a reusable message text for the whole organization. At most 30: delete one first when full. Free.
      *
      * Operation `replies.create`; audience business; scopes organization:write.
-     * Flags: mutates.
+     * Flags: mutates, dryRun.
      */
     suspend fun create(
         options: RequestOptions = RequestOptions.Default,
@@ -45,7 +45,7 @@ class RepliesResource internal constructor(private val transport: Transport) {
      * Replaces the title and body of the saved reply with this id (creates it when the id is unknown). Returns every saved reply.
      *
      * Operation `replies.update`; audience business; scopes organization:write.
-     * Flags: mutates, idempotent.
+     * Flags: mutates, idempotent, dryRun.
      */
     suspend fun update(
         replyId: String,
@@ -59,7 +59,7 @@ class RepliesResource internal constructor(private val transport: Transport) {
      * Removes the saved reply for the whole organization. Messages already sent with it are untouched. Returns the replies that remain.
      *
      * Operation `replies.delete`; audience business; scopes organization:write.
-     * Flags: mutates, idempotent, destructive.
+     * Flags: mutates, idempotent, destructive, dryRun.
      */
     suspend fun delete(
         replyId: String,

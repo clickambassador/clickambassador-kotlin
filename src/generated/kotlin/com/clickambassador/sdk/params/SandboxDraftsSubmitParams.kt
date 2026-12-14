@@ -29,7 +29,7 @@ class SandboxDraftsSubmitParams : Params() {
     var platform: String by body("platform")
 
     /**
-     * Any address: nothing is fetched Format: uri.
+     * Any address. Where it is a video file at a public https address, it is fetched once: its frames are kept to compare the post with, and what is said in it is checked against the brief Format: uri.
      */
     var url: String by body("url")
 

@@ -38,6 +38,10 @@ data class PublicCampaign(
      */
     val endsAt: String? = null,
     val orgName: String,
+    /**
+     * Whether the organization behind the campaign is verified
+     */
+    val orgVerified: Boolean,
     val brand: PublicCampaign.Brand? = null,
     val headline: JsonElement,
     /**
@@ -57,9 +61,25 @@ data class PublicCampaign(
      */
     val terms: JsonElement? = null,
     /**
+     * A change of terms that creators were given notice of: `terms` still shows what is in force, this what changes and when. Clips submitted before `effectiveAt` keep the current terms
+     */
+    val upcomingTerms: PublicCampaign.UpcomingTerms? = null,
+    /**
      * Cover, gallery, highlights, FAQ, application questions and perks
      */
     val presentation: PublicCampaign.Presentation,
+    /**
+     * Counts the business chose to show (`presentation.liveStats`): accepted creators, verified clips, cents paid out to creators. Each null when switched off or still zero
+     */
+    val stats: PublicCampaign.Stats? = null,
+    /**
+     * The translation applied to `name`, `description`, `presentation.highlights` and `presentation.faq` (see the `locale` query parameter); null: as the business first wrote them
+     */
+    val locale: String? = null,
+    /**
+     * The campaign's most viewed verified clips, only of creators who agreed to have their work shown; each with the range of what it earned. Empty when the listing hides its `clips` section
+     */
+    val exampleClips: List<PublicCampaign.ExampleClip>? = null,
 ) {
     @Serializable
     data class Brand(
@@ -76,7 +96,22 @@ data class PublicCampaign(
         val slug: String,
         val name: String,
         val verified: Boolean,
-    )
+        /**
+         * The company's brand guidelines (do's, don'ts, approved and banned claims) every brief is read with; null when it wrote none
+         */
+        val guidelines: PublicCampaign.Company.Guidelines? = null,
+    ) {
+        /**
+         * Brand guidelines, shown on the company page and linked from every campaign's brief
+         */
+        @Serializable
+        data class Guidelines(
+            val dos: List<String>,
+            val donts: List<String>,
+            val approvedClaims: List<String>,
+            val bannedClaims: List<String>,
+        )
+    }
 
     @Serializable
     data class Brief(
@@ -93,6 +128,10 @@ data class PublicCampaign(
          */
         val requiredMentions: List<String>,
         /**
+         * Names that must be said out loud in the video, checked against what is heard in a draft
+         */
+        val spokenMentions: List<String>,
+        /**
          * Hashtags every publication must carry
          */
         val hashtags: List<String>,
@@ -101,9 +140,9 @@ data class PublicCampaign(
          */
         val prohibitedClaims: List<String>,
         /**
-         * Content angles creators can pick from, like "before and after" or "day in the life"
+         * Content angles creators pick from when they send a draft or a clip, each with its own hooks, beats, examples and optionally its own rate. A plain string is an angle of that name and nothing more
          */
-        val angles: List<String>,
+        val angles: List<JsonElement>,
         /**
          * How long a clip should be, like 15 to 45 seconds
          */
@@ -154,21 +193,84 @@ data class PublicCampaign(
         val requireVerifiedAccount: Boolean,
     )
 
+    @Serializable
+    data class UpcomingTerms(
+        /**
+         * Format: date-time.
+         */
+        val effectiveAt: String,
+        val changes: Map<String, PublicCampaign.UpcomingTerms.Change>,
+    ) {
+        @Serializable
+        data class Change(
+            val from: JsonElement,
+            val to: JsonElement,
+        )
+    }
+
     /**
      * Cover, gallery, highlights, FAQ, application questions and perks
      */
     @Serializable
     data class Presentation(
+        val sections: PublicCampaign.Presentation.Sections,
+        /**
+         * The language the listing's own text is written in
+         */
+        val language: String,
+        /**
+         * The listing's text in other languages, keyed by locale (`es`, `pt-BR`): `headline`, `summary`, `highlights`, `faq`, written by the business. The public listing picks one from the visitor's browser languages, the creator workspace from the creator's languages; nothing is translated by machine
+         */
+        val translations: Map<String, PublicCampaign.Presentation.Translation>,
         /**
          * Format: uri.
          */
         val coverUrl: String? = null,
-        val gallery: List<String>,
+        /**
+         * Pictures and videos of the listing. Each is an image address, or {url, type, caption}: an address you host or the `url` assets.upload_url returned; a video is an uploaded file or a YouTube or TikTok link
+         */
+        val gallery: List<JsonElement>,
+        /**
+         * Counts the listing shows, computed from records: creators (accepted creators), clips (verified publications), paid (paid out to creators). Each appears once it is above zero
+         */
+        val liveStats: List<String>,
         val highlights: List<String>,
         val faq: List<PublicCampaign.Presentation.Faq>,
         val questions: List<PublicCampaign.Presentation.Question>,
         val perks: List<String>,
     ) {
+        @Serializable
+        data class Sections(
+            /**
+             * Sections in the order the listing shows them; ones left out follow in the usual order
+             */
+            val order: List<String>,
+            /**
+             * Sections the listing leaves out. `pay`, `brief` and `eligibility` are always shown. `clips`: example clips, the campaign's most viewed verified clips of creators who agreed to be shown
+             */
+            val hidden: List<String>,
+        )
+
+        @Serializable
+        data class Translation(
+            /**
+             * The listing's title, in place of the campaign name
+             */
+            val headline: String? = null,
+            /**
+             * In place of the campaign description
+             */
+            val summary: String? = null,
+            val highlights: List<String>? = null,
+            val faq: List<PublicCampaign.Presentation.Translation.Faq>? = null,
+        ) {
+            @Serializable
+            data class Faq(
+                val question: String,
+                val answer: String,
+            )
+        }
+
         @Serializable
         data class Faq(
             val question: String,
@@ -185,6 +287,51 @@ data class PublicCampaign(
             val type: String,
             val options: List<String>,
             val required: Boolean,
+        )
+    }
+
+    /**
+     * Counts the business chose to show (`presentation.liveStats`): accepted creators, verified clips, cents paid out to creators. Each null when switched off or still zero
+     */
+    @Serializable
+    data class Stats(
+        val creators: Long? = null,
+        val clips: Long? = null,
+        /**
+         * Integer cents
+         */
+        val paidCents: Long? = null,
+    )
+
+    @Serializable
+    data class ExampleClip(
+        val url: String,
+        val platform: String,
+        val views: Long,
+        val creator: PublicCampaign.ExampleClip.Creator,
+        val earnings: PublicCampaign.ExampleClip.EarningsBand? = null,
+        val currency: String,
+    ) {
+        @Serializable
+        data class Creator(
+            val displayName: String,
+            /**
+             * Null when the creator is not in the public directory
+             */
+            val username: String? = null,
+            val avatarUrl: String? = null,
+        )
+
+        @Serializable
+        data class EarningsBand(
+            /**
+             * Integer cents
+             */
+            val minCents: Long,
+            /**
+             * Null: no upper end
+             */
+            val maxCents: Long? = null,
         )
     }
 }

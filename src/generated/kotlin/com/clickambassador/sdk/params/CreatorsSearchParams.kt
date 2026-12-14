@@ -37,6 +37,11 @@ class CreatorsSearchParams : Params() {
      */
     var minAudiencePercent: Long by query("minAudiencePercent")
 
+    /**
+     * Only creators whose audience figures were read from a connected account's own analytics (`audience.verified`), not stated by the creator. With audienceCountry, the country filter then runs on verified figures only
+     */
+    var verifiedAudience: Boolean by query("verifiedAudience")
+
     var language: String by query("language")
 
     var verified: Boolean by query("verified")

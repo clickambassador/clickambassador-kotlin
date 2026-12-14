@@ -32,6 +32,11 @@ data class Asset(
      */
     val access: String,
     val usageNotes: String? = null,
+    val angleId: String? = null,
+    /**
+     * One of: tiktok, instagram, youtube, facebook, x.
+     */
+    val platform: String? = null,
     /**
      * Format: uuid.
      */

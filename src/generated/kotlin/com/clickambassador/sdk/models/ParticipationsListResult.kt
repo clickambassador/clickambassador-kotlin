@@ -10,8 +10,27 @@ import kotlinx.serialization.json.JsonElement
 @Serializable
 data class ParticipationsListResult(
     val participation: Participation,
+    val score: ParticipationsListResult.Score,
     val creator: ParticipationsListResult.Creator,
 ) {
+    @Serializable
+    data class Score(
+        /**
+         * 0 to 100: the points earned as a percent of the points possible
+         */
+        val score: Long,
+        val parts: Map<String, ParticipationsListResult.Score.Part>,
+    ) {
+        @Serializable
+        data class Part(
+            val points: Long,
+            /**
+             * 0 when the part does not apply: a campaign that names no category
+             */
+            val max: Long,
+        )
+    }
+
     @Serializable
     data class Creator(
         /**

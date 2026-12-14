@@ -22,7 +22,7 @@ data class CreatorParticipation(
      */
     val creatorId: String,
     /**
-     * One of: invited, applied, pending_approval, approved, active, suspended, rejected, completed, withdrawn.
+     * One of: invited, applied, pending_approval, waitlisted, approved, active, suspended, rejected, completed, withdrawn.
      */
     val status: String,
     val applicationNote: String? = null,
@@ -32,6 +32,7 @@ data class CreatorParticipation(
      */
     val invitationId: String? = null,
     val socialAccountIds: List<String>,
+    val source: String? = null,
     /**
      * Terms agreed with this creator that replace the campaign's, when the business set any
      */
@@ -43,6 +44,10 @@ data class CreatorParticipation(
      * Format: date-time.
      */
     val acceptedAt: String? = null,
+    /**
+     * Format: date-time.
+     */
+    val waitlistedAt: String? = null,
     /**
      * Format: date-time.
      */

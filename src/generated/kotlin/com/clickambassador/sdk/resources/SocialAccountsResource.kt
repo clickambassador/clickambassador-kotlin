@@ -18,6 +18,9 @@ class SocialAccountsResource internal constructor(private val transport: Transpo
     /** Operations under `social_accounts.verification`. */
     val verification: SocialAccountsVerificationResource = SocialAccountsVerificationResource(transport)
 
+    /** Operations under `social_accounts.message_code`. */
+    val messageCode: SocialAccountsMessageCodeResource = SocialAccountsMessageCodeResource(transport)
+
     /** Operations under `social_accounts.connect`. */
     val connect: SocialAccountsConnectResource = SocialAccountsConnectResource(transport)
 

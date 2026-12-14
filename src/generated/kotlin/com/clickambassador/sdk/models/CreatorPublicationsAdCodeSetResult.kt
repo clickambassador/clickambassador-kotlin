@@ -67,7 +67,26 @@ data class CreatorPublicationsAdCodeSetResult(
      */
     val adCodeAt: String? = null,
     /**
+     * Format: date-time.
+     */
+    val adCodeExpiresAt: String? = null,
+    /**
+     * Format: date-time.
+     */
+    val adCodeUsedAt: String? = null,
+    /**
+     * Format: date-time.
+     */
+    val adCodeRemindedAt: String? = null,
+    val hook: String? = null,
+    val approvedViews: Long? = null,
+    val termsVersion: Long? = null,
+    /**
      * Set when this is the same video as an earlier publication: it then waits for the brand's review and earns nothing meanwhile Format: uuid.
      */
     val duplicateOfId: String? = null,
+    /**
+     * Format: date-time.
+     */
+    val topPerformerAt: String? = null,
 )

@@ -34,7 +34,7 @@ class ReviewsResource internal constructor(private val transport: Transport) {
      * Rates a creator from 1 to 5 with a written review, once per completed participation or completed order. It becomes public on the creator's profile once the creator has reviewed the organization too, or after 14 days, so neither side can answer the other's rating; it cannot be edited afterwards. `privateNote` goes to the platform only. A second review of the same work answers 409.
      *
      * Operation `reviews.create`; audience business; scopes reviews:write.
-     * Flags: mutates.
+     * Flags: mutates, dryRun.
      */
     suspend fun create(
         options: RequestOptions = RequestOptions.Default,
@@ -47,7 +47,7 @@ class ReviewsResource internal constructor(private val transport: Transport) {
      * Flags a review a creator wrote about the organization for the platform's team, with the reason. The review stays visible until an administrator decides. Needs a member who manages the organization.
      *
      * Operation `reviews.report`; audience business; scopes reviews:write.
-     * Flags: mutates, idempotent.
+     * Flags: mutates, idempotent, dryRun.
      */
     suspend fun report(
         id: String,

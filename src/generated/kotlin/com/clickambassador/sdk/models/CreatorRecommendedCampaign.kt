@@ -38,6 +38,10 @@ data class CreatorRecommendedCampaign(
      */
     val endsAt: String? = null,
     val orgName: String,
+    /**
+     * Whether the organization behind the campaign is verified
+     */
+    val orgVerified: Boolean,
     val brand: CreatorRecommendedCampaign.Brand? = null,
     val headline: JsonElement,
     /**
@@ -46,7 +50,7 @@ data class CreatorRecommendedCampaign(
     val summary: String? = null,
     val coverUrl: String? = null,
     /**
-     * This creator's participation, if any One of: invited, applied, pending_approval, approved, active, suspended, rejected, completed, withdrawn.
+     * This creator's participation, if any One of: invited, applied, pending_approval, waitlisted, approved, active, suspended, rejected, completed, withdrawn.
      */
     val participationStatus: String? = null,
     /**

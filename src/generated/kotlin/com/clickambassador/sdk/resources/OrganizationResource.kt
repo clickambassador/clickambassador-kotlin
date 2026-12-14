@@ -17,6 +17,9 @@ class OrganizationResource internal constructor(private val transport: Transport
     /** Operations under `organization.page`. */
     val page: OrganizationPageResource = OrganizationPageResource(transport)
 
+    /** Operations under `organization.verification`. */
+    val verification: OrganizationVerificationResource = OrganizationVerificationResource(transport)
+
     /** Operations under `organization.campaign_defaults`. */
     val campaignDefaults: OrganizationCampaignDefaultsResource = OrganizationCampaignDefaultsResource(transport)
 
@@ -26,7 +29,7 @@ class OrganizationResource internal constructor(private val transport: Transport
     /**
      * The token's organization.
      *
-     * The organization's profile and public company page (tagline, cover, accent colour, links, featured campaign), its platform fee in basis points when it has its own, whether it is verified or suspended, the token holder's role and its public rating. Reads only.
+     * The organization's profile and public company page (tagline, cover, accent colour, links, featured campaigns, and `page`: its sections, media, theme, sharing and brand guidelines), its `verification` (status, method and when), its platform fee in basis points when it has its own, whether it is verified or suspended, the token holder's role and its public rating. Reads only.
      *
      * Operation `organization.get`; audience business; scopes organization:read.
      * Flags: idempotent.
@@ -41,7 +44,7 @@ class OrganizationResource internal constructor(private val transport: Transport
      * Changes the fields sent (website, industry, description, logo address, country, contact email) and leaves the rest; send null to clear one. The name cannot be changed here: it mirrors the sign-in platform. Needs a member who manages the organization.
      *
      * Operation `organization.update`; audience business; scopes organization:write.
-     * Flags: mutates, idempotent.
+     * Flags: mutates, idempotent, dryRun.
      */
     suspend fun update(
         options: RequestOptions = RequestOptions.Default,

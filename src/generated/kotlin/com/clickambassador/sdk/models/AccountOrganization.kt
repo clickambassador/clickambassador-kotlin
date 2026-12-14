@@ -19,6 +19,7 @@ data class AccountOrganization(
     val kind: String,
     val name: String,
     val slug: String,
+    val previousSlugs: List<String>,
     val website: String? = null,
     val industry: String? = null,
     val description: String? = null,
@@ -30,6 +31,8 @@ data class AccountOrganization(
      * Format: uuid.
      */
     val featuredCampaignId: String? = null,
+    val page: JsonElement,
+    val verification: JsonElement? = null,
     val country: String? = null,
     val contactEmail: String? = null,
     val platformFeeBps: Long? = null,
